@@ -91,7 +91,7 @@ Site copies live in `public/brand/`. Canonical org-wide assets (including `logo.
 
 * **Probes:** link:https://devcentr.org/status[/status] (`/health` redirects here) — client-side checks of public endpoints
 * **Hosted uptime:** link:https://status.devcentr.org[status.devcentr.org] (Better Stack) — linked from the probe page
-* Community surfaces (Help, Status, Slack, …) live under the header **Community** menu
+* Help, Status, and discussions live under the header **Help** menu; outbound links under **Links**
 
 === Skills
 
@@ -128,9 +128,9 @@ pnpm dev
 == Project Structure
 
 * `src/` — Source code (scaffolded)
-* `content/news/` — AsciiDoc news / blog posts
+* `content/news/` and `content/blog/` — outward news and inward blog (AsciiDoc)
 * `public/` — Static assets (includes generated feeds under `public/news/` and `public/blog/`)
-* `src/lib/news-posts.generated.json` / `changelog-entries.generated.json` — build outputs from `pnpm news:build`
+* `src/lib/news-posts.generated.json`, `blog-posts.generated.json`, `changelog-entries.generated.json` — build outputs from `pnpm news:build`
 * `app.config.ts` — SolidStart/Vinxi configuration
 * `docs/` — Antora component (published on link:https://docs.devcentr.org/platforms/devcentr-org/[docs.devcentr.org])
 * `DESIGN.md` — Design philosophy and guidelines
