@@ -4,6 +4,8 @@
 
 * README: Help / Links header wording; `content/blog/` and `blog-posts.generated.json` in project structure.
 * Antora: site architecture, news/blog pipeline, overview map, and local development re-synced with November Orchestrator and hero routes.
+* `scripts/site-routes.mjs`: `/resting-lanczos` added to the static prerender list (matches site-architecture and sitemap).
+* Antora overview and help planning pages: **Community** menu wording updated to **Help** / **Links**.
 
 == 2026-11-23 -- Antora channel and route sync
 

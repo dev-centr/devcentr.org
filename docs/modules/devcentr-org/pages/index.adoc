@@ -16,7 +16,7 @@ https://devcentr.org
 * **Marketing home** — Developer ecosystem positioning, apps catalogue, and the flagship suite at link:https://devcentr.org/orchestrator[Orchestrator].
 * **News** (`/news`) and **Blog** (`/blog`) — News: narrative AsciiDoc from `content/news/`. Blog: essays from `content/blog/`.
 * **Changelog** (`/changelog`) — Mirror index of Antora changelogs from sibling repos (built at CI time).
-* **Community** — Help hub (`/help`), status probes (`/status`), and toolchain surfaces.
+* **Help** — Hub (`/help`), status probes (`/status`), and support paths (header **Help** menu).
 * **Public tools** — Stack Advisor (`/stack-advisor`; `/toolchain-browser` and `/toolchain-advisor` redirect), agent skills (`/skills`), the extensions store (`/extensions`, including the rules-template filter), a picture of the desktop rules panel (`/demos/rules-templates`), resting-lanczos demo (`/resting-lanczos`), and apps catalogue (`/apps`). The rules editor is the desktop app.
 
 == Documentation map

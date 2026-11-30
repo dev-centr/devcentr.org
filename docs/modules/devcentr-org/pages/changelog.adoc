@@ -9,6 +9,7 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 * Repository README — Help / Links header IA and dual news + blog source trees in project structure.
 * Re-synced Antora site architecture, news/blog pipeline, and local development pages with November routes and hero layout (see also the 2026-11-23 entries below).
+* Prerender list includes `/resting-lanczos`; Antora overview and help planning pages drop stale Community menu wording.
 * Detail: xref:changelog-details/2026-11-30 - doc-automation-readme-and-antora.adoc[Doc automation: README and Antora sync].
 
 == 2026-11-23
