@@ -95,6 +95,7 @@ We orchestrate pins and health; they stress-test whether the shell can trust wha
 An install layout that hides binaries deep in `%ProgramFiles%` without a stable entrypoint is not "more secure"—it is **invisible**, which makes dispatch guesses and user hacks more likely, not fewer.
 
 If you care about structured shells, treat **shell-visible installs** as a first-class layout requirement, not a packaging afterthought.
+For how that plays out on real Windows machines where legacy installers already pushed `PATH` past Windows' truncation ceilings, see the follow-up post: link:https://devcentr.org/blog/2026-12-01-surviving-windows-path-truncation-with-overflow-shims[Surviving Windows PATH truncation with overflow shims].
 
 == Tooling as hypothesis, not billboard
 

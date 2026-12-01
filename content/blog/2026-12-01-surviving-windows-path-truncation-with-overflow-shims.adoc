@@ -1,0 +1,121 @@
+= Surviving Windows PATH truncation with overflow shims
+:author: Ryan Johnson
+:description: Why putting a canonical shim directory at the top of PATH—paired with an overflow-only auto subfolder managed by Pathman—rescues truncated Windows binaries without breaking where.exe or hijacking higher-priority commands.
+:revdate: 2026-12-01
+:keywords: blog, windows, PATH, truncation, shims, pathman, OpenShellOrg, ibex, cli
+:page-audience: Windows developers, CLI authors, installer maintainers, and AI coding harness builders
+:page-usage-context: Deep dive on the DevCentr blog connecting Windows PATH truncation, OpenShellOrg CLI Shims (SH-1..SH-17), and Pathman overflow discovery
+:page-orig-author: Ryan Johnson
+:page-last-author: Antigravity (Gemini 4 Neon) on behalf of Ryan Johnson
+:page-last-edited: 2026-12-01
+
+Every installer appending its own private folder to Windows `PATH` is an O(N) design failure with a hard ceiling.
+We documented the Windows shell internals behind that ceiling in link:https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/[Windows PATH truncation in AI harnesses], and we argued for honest, shell-visible install contracts in link:https://devcentr.org/blog/2026-09-18-installation-nightmares-and-how-to-avoid-them[Installation nightmares, and how to avoid them].
+
+The long-term fix is the link:https://docs.opensh.org/open-shell-org/standard-cli-shims/[OpenShellOrg CLI Shims standard (`SH-n`)]: stop appending private application directories to `PATH`, and instead register public commands inside one short canonical shim directory (`%USERPROFILE%\.local\bin` for User scope, `%ProgramData%\osh\bin` for Machine scope) using a single immutable signed dispatcher (`osh-shim.exe`) paired with a declarative `.shim.kdl` manifest.
+
+That solves new installers.
+It leaves two uncomfortable problems on real Windows developer machines:
+
+1. **Legacy installers will keep appending to `PATH` for years.** Your `PATH` is already 3,600+ characters long today, and dozens of tools (`tofu`, `gcloud`, `hub`, `dprint`, `synapseq`, `cursor-agent`, language toolchains) already sit past Windows' 2,047-character legacy truncation boundary—or vanish altogether once combined `Machine` + `User` `PATH` crosses `shell32!BuildEnvironmentPath`'s 4,094-character cliff.
+2. **If a shim directory is appended to the end of `PATH`, it gets truncated first.** Earlier versions of our own `register-osh-shim.ps1` and Ibex shim registrar appended `%USERPROFILE%\.local\bin` to the tail of Registry `PATH`—the exact spot legacy shells chop off.
+
+We just updated **Pathman** (`dev-centr/pathman`), **Ibex** (`dev-centr/ibex-install-builder`), the **OpenShellOrg CLI Shims** specification (`SH-1`, `SH-17`), and every conforming installer across our repositories to close both gaps cleanly.
+
+== Put the shim directories at the top of `PATH`
+
+If `PATH` is truncated from the right, anything you care about surviving truncation belongs at the **front**.
+
+Every conforming OpenShellOrg CLI Shim installer now creates and promotes **two** short entries to positions `0` and `1` (highest priority) of its scope's Registry `PATH`, deduplicating any lower occurrences and preserving `REG_EXPAND_SZ`:
+
+[cols="1,2",options="header"]
+|===
+| Scope | Top-of-`PATH` entries (strict order)
+
+| **User** (default, no elevation)
+| `%USERPROFILE%\.local\bin` then `%USERPROFILE%\.local\bin\auto`
+
+| **Machine** (elevated / system-wide)
+| `%ProgramData%\osh\bin` then `%ProgramData%\osh\bin\auto`
+|===
+
+Keeping explicit shims in the base directory (index `0`) and machine-discovered shims in the `auto` subfolder (index `1`) gives us two guarantees at once:
+
+* Neither directory can be sliced off by tail truncation (`setx` at 1,024 chars or legacy shell/UI buffers at 2,047 chars).
+* Explicit, installer-registered or user-pinned shims in the base folder **always** take precedence over auto-imported shims in `auto`.
+
+== Extending `PATH` via discovery (`pathman extend`)
+
+Pathman now exposes `pathman extend` to make binaries from overflowed `PATH` directories—and any extra directories you register without touching Registry `PATH` at all—discoverable through `<shim-dir>\auto`:
+
+[source,powershell]
+----
+# Default overflow-only sync: discovers bins from overflowed PATH dirs + extended dirs
+pathman extend sync
+
+# Event-driven Registry watcher (RegNotifyChangeKeyValue, SH-13) + lightweight dir mtime check
+pathman extend watch
+
+# Extend PATH with extra directories WITHOUT spending a single char of Registry PATH
+pathman extend add C:\Tools\Custom\bin
+pathman extend sync
+
+# Inspect duplicate or shadowed binaries caught during discovery
+pathman extend conflicts
+----
+
+Under the hood, every auto-imported command is deployed as the exact same immutable `osh-shim.exe` PE binary (hardlinked on NTFS/ReFS) paired with a `<cmd>.shim.kdl` manifest stamped with `owner "pathman-auto"` and `source-path`.
+Native `.exe` and `.com` binaries launch directly via `CreateProcessW` on their real path so sibling DLLs resolve natively; `.cmd` and `.bat` wrappers (like `npm.cmd` or `pnpm.cmd`) are only imported when no sibling `.exe` exists and dispatch cleanly via `cmd.exe /d /c`.
+
+== Why overflow-only mode beats mirroring all of `PATH`
+
+A tempting first instinct is to scan every directory on `PATH` and drop a shim for every binary into `auto\`.
+That works until someone runs `where.exe` or `which.exe`.
+
+Because `auto\` sits near the top of `PATH`, mirroring non-overflowed directories causes `where git` or `where node` to return `C:\Users\<you>\.local\bin\auto\git.exe` first for every command on the machine—cluttering output and tripping up scripts that inspect `dirname $(which tool)` expecting sibling assets.
+
+By defaulting `pathman extend sync` to **`--mode=overflow`**, Pathman walks Machine + User Registry `PATH` while tracking the exact cumulative expanded character offset:
+
+* Directories safely inside the first **2,047 characters** (and present in the live process `PATH`) are **left completely untouched**. `where.exe` and `which.exe` continue returning their exact real paths with zero shim involvement.
+* Only directories crossing the truncation threshold (or dropped from the live process `PATH`), plus directories explicitly registered via `pathman extend add`, are shimmed into `<shim-dir>\auto`.
+* When a directory is later moved back under the threshold or removed, the next `pathman extend sync` (or `pathman extend watch` cycle) prunes its `owner "pathman-auto"` shims automatically while never touching foreign shims (`SH-12`).
+
+If you truly want a full mirror across all non-system `PATH` entries, `--mode=all` is still one flag away.
+
+== Handling accidental duplicate binaries without hijacking `PATH`
+
+Putting `auto\` at index `1` introduces an immediate hazard if you are not careful: what if an overflowed directory at character 3,200 happens to contain a binary with the same name as a higher-priority tool at character 200?
+
+On my own workstation, our very first dry run of `pathman extend sync` against 25 overflowed directories caught **20 real-world duplicate collisions**, including:
+
+* `oleg-shilo.win-sudo`'s `sudo.exe` sitting at offset 3,163—which would have silently hijacked `C:\WINDOWS\system32\sudo.exe`.
+* A second Nushell install (`AppData\Local\Programs\nu\bin\nu.exe`) at offset 3,404—which would have hijacked `C:\Program Files\nu\bin\nu.exe`.
+* Secondary copies of `npm`, `npx`, `pip`, `dprint`, `biome`, `bw`, `nssm`, and `code-tunnel`.
+
+Pathman prevents every one of those with four deterministic rules:
+
+1. **Base shim wins:** If `<cmd>` already exists in `<shim-dir>`, `auto\` skips it.
+2. **Precedence-preserving higher-PATH guard:** In `overflow` mode, if `<cmd>` already resolves in any earlier, non-overflowed `PATH` directory (including `System32`), `auto\` refuses to create a shim that would invert priority and hijack it.
+3. **First-seen wins across overflowed dirs:** Target directories are scanned in exact `PATH` order; later duplicates are skipped and recorded as `shadowed-target` lines inside the winning `.shim.kdl` manifest and surfaced by `pathman extend conflicts`.
+4. **System roots and installer junk excluded:** `System32`, `SysWOW64`, `WindowsApps`, and noisy installer/uninstaller binaries (`unins000.exe`, `uninstall.exe`, `setup.exe`, `vc_redist*.exe`, `crashpad_handler.exe`) are excluded by default.
+
+When you *want* a specific duplicate to win, you make the choice explicitly with `pathman shim pin <cmd> <preferred-exe>`, which registers a deliberate shim in the base `<shim-dir>`.
+
+== Living with `where.exe` and `which.exe`
+
+Can we hook `C:\Windows\System32\where.exe` to translate shims automatically?
+Technically, yes—via DLL injection or Image File Execution Options—and practically, **no**.
+Hooking a Windows system binary requires elevation, triggers Defender and SmartScreen heuristics (violating `DevCentr.Pathman`'s zero-DLL-injection boundary), and breaks third-party scripts that parse `where.exe`'s one-path-per-line contract.
+
+Instead, we minimize the compromise from three angles:
+
+1. **Structural reduction:** Overflow-only mode keeps normal, non-overflowed commands completely out of `auto\`. For overflowed commands in a truncated shell, `where.exe` returns a working shim instead of failing with *Could not find files*.
+2. **Native shim-aware lookup:** `pathman which <cmd>` (and `pathman where <cmd>` / `path -- <cmd>`) inspects `.shim.kdl` manifests natively, showing the shim path, the dereferenced real target, whether each directory is live or `TRUNCATED`, ownership, and shadowed duplicates. Pass `--resolve` for scripts that need the bare real target path, or `--json` for tooling.
+3. **Opt-in TTY-safe shell hooks:** `pathman shell-hook pwsh` (or `bash` / `nushell`) prints a lightweight shell function that shows shim annotations interactively while falling back to `--resolve` when piped.
+
+== Related
+
+* link:https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/[Windows PATH truncation in AI harnesses] — the OS limits table (`1,024`, `2,047`, `4,094`, `32,767`) and harness auto-repair rules
+* link:https://docs.opensh.org/open-shell-org/standard-cli-shims/[OpenShellOrg CLI Shims (`SH-1`–`SH-17`)] — canonical specification for `<shim-dir>`, `<shim-dir>\auto`, `.shim.kdl`, and overflow discovery
+* link:https://devcentr.org/blog/2026-09-18-installation-nightmares-and-how-to-avoid-them[Installation nightmares, and how to avoid them] — earlier essay on install contracts, Ibex, and shell-visible entrypoints
+* link:https://github.com/dev-centr/pathman[DevCentr Pathman] — Windows `PATH` CLI, overflow shim extender, and standalone Explorer fix
