@@ -5,7 +5,23 @@
   <link>https://devcentr.org/blog</link>
   <description>Craft, investigations, and orientations from Dev-Centr.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 21 Nov 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Your GPU is not a single API</title>
+    <link>https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api</link>
+    <guid isPermaLink="true">https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>CUDA, WebGL, and VA-API answer three different requests. The confusion starts when a README treats them as rival ways to say &quot;use the graphics card.&quot;</description>
+    <category>blog</category>
+  </item>
+  <item>
+    <title>Surviving Windows PATH truncation with overflow shims</title>
+    <link>https://devcentr.org/blog/2026-12-01-surviving-windows-path-truncation-with-overflow-shims</link>
+    <guid isPermaLink="true">https://devcentr.org/blog/2026-12-01-surviving-windows-path-truncation-with-overflow-shims</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Why putting a canonical shim directory at the top of PATH—paired with an overflow-only auto subfolder managed by Pathman—rescues truncated Windows binaries without breaking where.exe or hijacking higher-priority commands.</description>
+    <category>blog</category>
+  </item>
   <item>
     <title>When your website talks like an agent</title>
     <link>https://devcentr.org/blog/2026-11-21-when-your-website-talks-like-an-agent</link>
