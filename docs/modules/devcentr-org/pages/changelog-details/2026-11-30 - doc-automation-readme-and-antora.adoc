@@ -1,0 +1,14 @@
+= 2026-11-30
+:navtitle: 2026-11-30 Doc automation
+
+== Doc automation: README and Antora sync
+
+The November site refresh (Orchestrator route, hero layout, separate Blog channel) had shipped on `main` while matching Antora pages and the repository README still described older header IA and a single `content/news/` tree.
+
+== Changed
+
+* `README.adoc` — header Help / Links wording (replaces stale Community menu note); project structure lists `content/blog/` and `blog-posts.generated.json`.
+* Carried forward unmerged documentation from the 2026-11-23 automation pass: `site-architecture`, `news-and-changelog`, `index`, `local-development`, new changelog detail pages, and the 2026-11-23 changelog index entries documenting hero tagline, orbit placement, and channel split.
+* `changelog.adoc` — this detail page and the 2026-11-30 index entry.
+* `scripts/site-routes.mjs` — `/resting-lanczos` in `STATIC_ROUTES` so documented routes match prerender and sitemap.
+* `index.adoc` and `help-and-support-plans.adoc` — header IA uses Help / Links, not Community.
