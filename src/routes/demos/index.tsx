@@ -18,7 +18,7 @@ export default function DemosIndex() {
             <a href="/demos/rules-templates" class="block py-6 no-underline">
               <span class="font-display text-xl font-semibold">Rules templates</span>
               <p class="mt-2 max-w-xl text-sm text-muted-foreground">
-                Static preview of the Rules panel in Orchestrator, showing local templates and the link to install more.
+                Static preview of the Rules panel in DevCentr Vibrato, showing local templates and the link to install more.
               </p>
             </a>
           </li>

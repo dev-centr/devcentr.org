@@ -12,14 +12,38 @@ export function SiteFooter() {
           <LogoMark class="size-7 text-primary" />
           <span class="font-display text-sm font-semibold tracking-tight">DevCentr</span>
         </div>
-        <div class="flex flex-wrap gap-x-10 gap-y-6 font-mono text-[11px] tracking-[0.04em]">
+        <div class="flex flex-wrap gap-x-10 gap-y-6 font-mono text-xs tracking-[0.04em]">
           <nav class="flex flex-col gap-2" aria-label="Product">
             <span class="text-muted-foreground/70">Product</span>
+            <a href="/vibrato" class={footLink}>
+              Vibrato
+            </a>
             <a href="/assets" class={footLink}>
               Assets
             </a>
             <a href="/apps" class={footLink}>
               Apps
+            </a>
+            <a href="/skills" class={footLink}>
+              Skills
+            </a>
+            <a href="/extensions" class={footLink}>
+              Extensions
+            </a>
+            <a href="/demos" class={footLink}>
+              Demos
+            </a>
+            <a href="/assets/standards" class={footLink}>
+              Standards
+            </a>
+            <a href="/stack-advisor" class={footLink}>
+              Stack Advisor
+            </a>
+          </nav>
+          <nav class="flex flex-col gap-2" aria-label="Docs">
+            <span class="text-muted-foreground/70">Docs</span>
+            <a href="https://docs.devcentr.org" class={footLink}>
+              Docs
             </a>
             <a href="/news" class={footLink}>
               News
@@ -30,35 +54,26 @@ export function SiteFooter() {
             <a href="/changelog" class={footLink}>
               Changelog
             </a>
-            <a href="/skills" class={footLink}>
-              Skills
-            </a>
-            <a href="/extensions" class={footLink}>
-              Extensions
-            </a>
-            <a href="/stack-advisor" class={footLink}>
-              Stack Advisor
-            </a>
-            <a href="https://docs.devcentr.org" class={footLink}>
-              Docs
-            </a>
-            <a href="https://github.com/dev-centr" class={footLink}>
-              GitHub
-            </a>
           </nav>
           <nav class="flex flex-col gap-2" aria-label="Help">
             <span class="text-muted-foreground/70">Help</span>
             <a href="/help" class={footLink}>
               Help
             </a>
-            <a href="mailto:support@devcentr.org" class={footLink}>
-              support@devcentr.org
-            </a>
             <a href="/status" class={footLink}>
               Status
             </a>
+            <a href="https://github.com/orgs/dev-centr/discussions" class={footLink}>
+              Discussions
+            </a>
+            <a href="https://github.com/dev-centr" class={footLink}>
+              GitHub
+            </a>
             <a href={SLACK_INVITE_URL} class={footLink} target="_blank" rel="noreferrer">
               Slack
+            </a>
+            <a href="mailto:support@devcentr.org" class={footLink}>
+              support@devcentr.org
             </a>
           </nav>
           <nav class="flex flex-col gap-2" aria-label="Related projects">
@@ -66,19 +81,10 @@ export function SiteFooter() {
             <a href="https://repolab.dev" class={footLink}>
               RepoLab
             </a>
-            <a href="https://openshellorg.github.io/" class={footLink}>
+            <a href="https://opensh.org" class={footLink}>
               OpenShellOrg
             </a>
-            <a
-              href="https://openshellorg.github.io/open-shell-org/"
-              class={footLink}
-            >
-              OSO Docs
-            </a>
-            <a href="https://github.com/openshellorg" class={footLink}>
-              OSO GitHub
-            </a>
-            <a href="https://github.com/dlang-supplemental" class={footLink}>
+            <a href="https://dlang-supplemental.github.io" class={footLink}>
               dlang-supplemental
             </a>
           </nav>

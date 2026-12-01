@@ -47,10 +47,10 @@ export const products: CatalogItem[] = [
     tags: "Tooling · Config",
   },
   {
-    id: "devcentr",
-    name: "Orchestrator",
+    id: "vibrato",
+    name: "DevCentr Vibrato",
     summary: "Our flagship Development Orchestration Suite for managing environments, toolchains, and workspaces.",
-    href: "/orchestrator",
+    href: "/vibrato",
     logo: "/brand/logo-on-dark.svg",
   },
   {
@@ -192,7 +192,7 @@ export const ideas: IdeaPage[] = [
     title: "UniConfig Config Panel",
     category: "products",
     overview:
-      "A general-purpose settings panel for configuration files that lack their own interface. Open INI, YAML, TOML, SDLang, JSON, or tfvars files, apply JSON Schema overlays from an SDLang profile catalog, and track managed paths automatically. The core D library (uniconfig-core) is decoupled from the desktop app so Orchestrator and other tools can reuse it.",
+      "A general-purpose settings panel for configuration files that lack their own interface. Open INI, YAML, TOML, SDLang, JSON, or tfvars files, apply JSON Schema overlays from an SDLang profile catalog, and track managed paths automatically. The core D library (uniconfig-core) is decoupled from the desktop app so DevCentr Vibrato and other tools can reuse it.",
     repos: [
       {
         name: "uniconfig",
@@ -273,7 +273,7 @@ export const ideas: IdeaPage[] = [
     title: "Equivalence Engine",
     category: "products",
     overview:
-      "A rule-driven engine that resolves shortest-path adaptations across software versions, operating system path conventions, and CLI installers. Rules live in SDLang catalogs so Orchestrator and CI pipelines can migrate code, map paths, and provision tools with repeatable results.",
+      "A rule-driven engine that resolves shortest-path adaptations across software versions, operating system path conventions, and CLI installers. Rules live in SDLang catalogs so DevCentr Vibrato and CI pipelines can migrate code, map paths, and provision tools with repeatable results.",
     repos: [
       {
         name: "equivalence-engine",
@@ -297,7 +297,7 @@ export const ideas: IdeaPage[] = [
       },
       {
         name: "equivalence-rules-cli",
-        summary: "CLI tool installation catalog used by Orchestrator.",
+        summary: "CLI tool installation catalog used by DevCentr Vibrato.",
         href: "https://github.com/dev-centr/equivalence-rules-cli",
       },
       {

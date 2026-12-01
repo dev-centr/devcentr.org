@@ -65,8 +65,8 @@ const SERVICES: Omit<ProbeResult, "state" | "statusText" | "ms">[] = [
   },
   {
     id: "app",
-    name: "Orchestrator",
-    url: "https://devcentr.org/orchestrator",
+    name: "DevCentr Vibrato",
+    url: "https://devcentr.org/vibrato",
     detail: "Development Orchestration Suite",
   },
   {

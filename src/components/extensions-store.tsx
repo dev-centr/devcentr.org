@@ -37,9 +37,9 @@ export function ExtensionsStore() {
     <div>
       <h1 class="font-display text-4xl font-semibold tracking-tight">Extensions store</h1>
       <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-        Browse extensions and rules templates for Orchestrator. Search by name or tag, then save a
+        Browse extensions and rules templates for DevCentr Vibrato. Search by name or tag, then save a
         template link here; source files stay in their upstream repositories and appear in the Rules
-        panel inside Orchestrator.
+        panel inside Vibrato.
       </p>
 
       <form class="mt-8 flex flex-col gap-3 sm:flex-row" onSubmit={(event) => event.preventDefault()}>
@@ -102,7 +102,7 @@ export function ExtensionsStore() {
         </ul>
       </Show>
       <p class="mt-6 text-sm text-muted-foreground">
-        To edit or apply installed templates, open the Rules panel in Orchestrator.
+        To edit or apply installed templates, open the Rules panel in DevCentr Vibrato.
       </p>
     </div>
   );

@@ -13,7 +13,7 @@ https://devcentr.org
 
 == What lives here
 
-* **Marketing home** — Developer ecosystem positioning, apps catalogue, and the flagship suite at link:https://devcentr.org/orchestrator[Orchestrator].
+* **Marketing home** — Developer ecosystem positioning, apps catalogue, and the flagship suite at link:https://devcentr.org/vibrato[DevCentr Vibrato].
 * **News** (`/news`) and **Blog** (`/blog`) — News: narrative AsciiDoc from `content/news/`. Blog: essays from `content/blog/`.
 * **Changelog** (`/changelog`) — Mirror index of Antora changelogs from sibling repos (built at CI time).
 * **Community** — Help hub (`/help`), status probes (`/status`), and toolchain surfaces.
@@ -53,5 +53,5 @@ https://devcentr.org
 == Related docs
 
 * xref:home::where-docs-live.adoc[Where documentation lives] — org-wide docs portal map
-* xref:platforms:devcentr:index.adoc[DevCentr app docs] — flagship Development Orchestration Suite
+* xref:platforms:devcentr:index.adoc[DevCentr Vibrato docs] — flagship Development Orchestration Suite
 * link:https://docs.devcentr.org[docs.devcentr.org] — aggregated Antora site

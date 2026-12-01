@@ -12,7 +12,7 @@ export default function StackAdvisorPage() {
       <Title>Stack Advisor · DevCentr</Title>
       <Meta
         name="description"
-        content="Choose a compatible host, target, language, and toolchain stack. Start from the sample path or filter freely using the same SDL definitions as Orchestrator."
+        content="Choose a compatible host, target, language, and toolchain stack. Start from the sample path or filter freely using the same SDL definitions as DevCentr Vibrato."
       />
       <div class="mx-auto max-w-7xl px-6 pb-12 pt-2 md:px-10">
         <header class="mb-10 md:mb-12">
@@ -23,7 +23,7 @@ export default function StackAdvisorPage() {
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
             Choose a compatible host, target, language, and toolchain stack. A sample path is loaded
             to get you started: remove any step with × or add a new one with +. Unselected steps
-            stay open, backed by the same SDL definitions that power Orchestrator.
+            stay open, backed by the same SDL definitions that power DevCentr Vibrato.
           </p>
           <div class="mt-6 flex flex-wrap gap-2">
             <Button

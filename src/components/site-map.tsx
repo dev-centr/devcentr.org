@@ -234,14 +234,14 @@ export function SiteMap() {
 
       <a
         class="solsys-star"
-        href="/orchestrator"
-        aria-label="DevCentr Orchestrator"
+        href="/vibrato"
+        aria-label="DevCentr Vibrato"
       >
         <span class="solsys-star-halo" aria-hidden="true" />
         <span class="solsys-star-core" />
         <span class="solsys-star-label">
           <span class="solsys-star-name">DevCentr</span>
-          <span class="solsys-star-role">Orchestrator</span>
+          <span class="solsys-star-role">Vibrato</span>
         </span>
       </a>
 
