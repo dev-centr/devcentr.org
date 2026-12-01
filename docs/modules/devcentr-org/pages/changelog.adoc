@@ -3,6 +3,12 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-01
+
+=== Essay on the GPU API split
+
+* Published link:https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api[Your GPU is not a single API]. The map, lookup, tutorial, and how-tos are in General Knowledge.
+* Detail: xref:changelog-details/2026-12-01 - gpu-api-essay.adoc[Essay on the GPU API split].
 == 2026-11-21
 
 === Download actions rebalanced

@@ -1,0 +1,81 @@
+= Your GPU is not a single API
+:author: Ryan Johnson
+:description: CUDA, WebGL, and VA-API answer three different requests. The confusion starts when a README treats them as rival ways to say "use the graphics card."
+:revdate: 2026-12-01
+:keywords: blog, GPU, CUDA, WebGL, Vulkan, VA-API, WebGPU
+:page-audience: Developers
+:page-usage-context: Essay on the DevCentr blog. The lookup tables and the first program live in the General Knowledge docs.
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-12-01
+
+A README says CUDA.
+A browser demo says WebGL.
+A Linux playback command says VA-API.
+I used to read those as three speeds of the same request: please use the graphics card.
+They are three different requests, and the card is the only noun they share.
+
+== The afternoon the installers piled up
+
+You clone a small model repo and it wants the CUDA toolkit.
+The window that should show the result is a WebGL canvas, so you install nothing else and wonder why a second machine, a laptop with no NVIDIA chip, refuses the same file.
+Later a video test on Linux prints that VA-API has no device, which sends you into a driver wiki that never mentions `nvcc`.
+Four hours in, you have three installers and one graphics card, and every log names a different layer.
+
+The names felt like rivals because each project speaks as if its name were the GPU.
+CUDA documentation says "the GPU" and means NVIDIA's compute stack.
+A WebGL article says "the GPU" and means a canvas that may be translated into Direct3D before a pixel lands.
+`ffmpeg -hwaccel vaapi` says "the GPU" and means a fixed-function decoder that never compiles a shader.
+
+Once you sort them by job, the pile flattens.
+
+Drawing wants a frame.
+OpenGL, WebGL, Vulkan's graphics pipeline, Direct3D, Metal, and a WebGPU render pass do that.
+Compute wants a buffer of numbers.
+CUDA and ROCm are platforms for that job, with compilers and math libraries.
+A compute shader in Vulkan or WebGPU is the same job with less of a platform attached: you get the dispatch, and you bring your own libraries.
+Video wants a picture decoded or encoded.
+VA-API, NVDEC, VideoToolbox, and WebCodecs do that.
+They will not run the kernel you wrote for the matrix.
+
+"GPU acceleration" is what you say before you have picked which of those three you mean.
+
+== The layer the README skipped
+
+Even after the job is clear, the name in the build file is often one layer above the driver.
+
+I have watched a WebGL triangle on Windows get credit for "running on OpenGL" while ANGLE was handing Direct3D 11 to the NVIDIA driver.
+The triangle was still my triangle.
+The API the driver saw was not the API I typed.
+Dawn and wgpu do the same favor for WebGPU, landing on Direct3D 12, Metal, or Vulkan.
+On a Mac, Vulkan source often spends its life as Metal, via MoltenVK or via wgpu's Metal backend.
+The install follows the top of the stack.
+The driver bug lives at the bottom.
+
+That is also why a guest Linux can grow a GPU without growing a PCI device.
+A page can offer the guest a WebGL context, a WebGPU device, and a WebCodecs decoder, and the guest's OpenGL, Vulkan, and VA-API calls land on those three doors.
+Node, sitting next to the browser with no canvas, has none of the three.
+The guest's CPU is still there.
+The card is a property of the page.
+
+The long version, with the diagrams, is the General Knowledge explanation link:https://docs.devcentr.org/general-knowledge/explanation/graphics/one-gpu-several-apis/[One GPU, several APIs].
+The names, languages, and translators are the link:https://docs.devcentr.org/general-knowledge/reference/graphics/gpu-api-lookup/[GPU API lookup].
+
+== What I do with a new machine
+
+I write three lines before I pick a tutorial.
+
+Draw: does `vulkaninfo` name a device, or only a software renderer?
+Compute: does `nvidia-smi` or `rocminfo` answer?
+Video: does `vainfo` list the codec I actually have?
+
+Then the first program is allowed to be boring.
+In a browser I draw one triangle with WebGL 2 and add one to a hundred integers with a WebGPU compute shader.
+Same card, two contexts, and the second one is the CUDA kernel's shape without the toolkit.
+That lesson is link:https://docs.devcentr.org/general-knowledge/tutorials/draw-a-triangle-then-add-on-the-gpu/[Draw a triangle, then add on the GPU].
+The NVIDIA file, the HIP file, the Vulkan dispatch, and the FFmpeg one-liner are the how-tos hanging off that page.
+
+I stop treating the next README as a personality test between CUDA and Vulkan.
+I ask what it wants back: a frame, a buffer, or a picture.
+The API is the door for that answer on this machine.
+The graphics card was never the part that was confused.

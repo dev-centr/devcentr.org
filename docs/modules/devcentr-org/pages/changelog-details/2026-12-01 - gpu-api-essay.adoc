@@ -1,0 +1,8 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Essay on the GPU API split
+
+* Published Your GPU is not a single API. CUDA, WebGL, and VA-API are three jobs, and the General Knowledge pages hold the map, the lookup, and the first programs.
