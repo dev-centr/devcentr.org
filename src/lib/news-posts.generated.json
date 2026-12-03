@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "slug": "2026-12-03-publishers-host-an-identity-file",
+      "title": "Publishers host an identity file",
+      "description": "A publisher can put one JSON file on their own site. An app fetches that file and pins one drawing of a mark.",
+      "date": "2026-12-03",
+      "tags": [
+        "news",
+        "identity",
+        "well-known",
+        "mark"
+      ],
+      "html": "<div id=\"preamble\">\n<div class=\"sectionbody\">\n<div class=\"paragraph\">\n<p>An app that needs a mark can ask the publisher for it.\nThe file is <code><a href=\"https://&lt;host&gt;/.well-known/identity.json\" class=\"bare\">https://&lt;host&gt;/.well-known/identity.json</a></code>.\nThe app chooses one tagged drawing, checks the SHA-256, and uses those bytes.\nA directory of logos is not part of that request.</p>\n</div>\n</div>\n</div>\n<div class=\"sect1\">\n<h2 id=\"_the_request_stays_with_the_publisher\">The request stays with the publisher</h2>\n<div class=\"sectionbody\">\n<div class=\"paragraph\">\n<p>Picture a button that should show someone else&#8217;s symbol.\nThe old habit is a copied SVG, or a URL on a service that can change the file later.\nThe file published today stays on the publisher&#8217;s own host.\nThe app records the origin, the document URL, the variant, the tag, and the hash.\nIf the bytes do not match, the app does not use them.</p>\n</div>\n<div class=\"paragraph\">\n<p>People still get a page.\nThat page links the raw JSON and the tagged files.\nApps do not read the page.\nThey fetch the JSON.</p>\n</div>\n<div class=\"paragraph\">\n<p>The same pin is what a build step, a website, a desktop app, and a phone app are supposed to mean.\nThe build command in the protocol repository is <code>identity-pin</code>.\nIt downloads the pinned file and verifies the hash.\nIt does not scrape HTML.</p>\n</div>\n<div class=\"paragraph\">\n<p>Companies can link a product&#8217;s own identity file without copying that product&#8217;s artwork into the company file.\nAn app that already knows the product fetches the product&#8217;s document directly.</p>\n</div>\n<div class=\"paragraph\">\n<p>The spec, the JSON Schema, fictional examples, and a conformance suite are in the <a href=\"https://github.com/dev-centr/identity\">identity repository</a>.\nGuides are on <a href=\"https://docs.devcentr.org/identity/\">the docs hub</a>.\nDevCentr&#8217;s own file is the first publisher document, at <code><a href=\"https://devcentr.org/.well-known/identity.json\" class=\"bare\">https://devcentr.org/.well-known/identity.json</a></code>, once that site deploy includes it.</p>\n</div>\n</div>\n</div>",
+      "source": "authored",
+      "channel": "news"
+    },
+    {
       "slug": "2026-11-21-orchestrator-moves-to-devcentr-org",
       "title": "Orchestrator moves to devcentr.org",
       "description": "The flagship Development Orchestration Suite is now named Orchestrator and lives at devcentr.org/orchestrator, with devcentr.app forwarding there and rewritten copy across devcentr.org.",

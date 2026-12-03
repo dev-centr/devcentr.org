@@ -41,6 +41,24 @@ export default function NewsPostPage() {
         >
           {(p) => (
             <article>
+              <script type="application/ld+json">
+                {JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "NewsArticle",
+                  headline: p.title,
+                  description: p.description || p.title,
+                  datePublished: p.date,
+                  dateModified: p.date,
+                  author: { "@type": "Person", name: "Ryan Johnson" },
+                  publisher: {
+                    "@type": "Organization",
+                    name: "DevCentr",
+                    url: "https://devcentr.org",
+                  },
+                  mainEntityOfPage: `https://devcentr.org/news/${p.slug}`,
+                  url: `https://devcentr.org/news/${p.slug}`,
+                })}
+              </script>
               <PageTrail crumbs={[{ label: "News", href: "/news" }, { label: p.title }]} />
               <p class="eyebrow mt-3 text-primary">{p.date}</p>
               <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">

@@ -5,7 +5,15 @@
   <link>https://devcentr.org/news</link>
   <description>Shipped work, partnerships, and openings from Dev-Centr.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 21 Nov 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Publishers host an identity file</title>
+    <link>https://devcentr.org/news/2026-12-03-publishers-host-an-identity-file</link>
+    <guid isPermaLink="true">https://devcentr.org/news/2026-12-03-publishers-host-an-identity-file</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+    <description>A publisher can put one JSON file on their own site. An app fetches that file and pins one drawing of a mark.</description>
+    <category>news</category>
+  </item>
   <item>
     <title>Orchestrator moves to devcentr.org</title>
     <link>https://devcentr.org/news/2026-11-21-orchestrator-moves-to-devcentr-org</link>

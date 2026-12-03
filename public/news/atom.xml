@@ -4,8 +4,16 @@
   <link href="https://devcentr.org/news" rel="alternate"/>
   <link href="https://devcentr.org/news/atom.xml" rel="self"/>
   <id>https://devcentr.org/news</id>
-  <updated>2026-11-21T12:00:00Z</updated>
+  <updated>2026-12-03T12:00:00Z</updated>
   <subtitle>Shipped work, partnerships, and openings from Dev-Centr.</subtitle>
+  <entry>
+    <title>Publishers host an identity file</title>
+    <link href="https://devcentr.org/news/2026-12-03-publishers-host-an-identity-file" rel="alternate"/>
+    <id>https://devcentr.org/news/2026-12-03-publishers-host-an-identity-file</id>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <summary>A publisher can put one JSON file on their own site. An app fetches that file and pins one drawing of a mark.</summary>
+    <category term="news"/>
+  </entry>
   <entry>
     <title>Orchestrator moves to devcentr.org</title>
     <link href="https://devcentr.org/news/2026-11-21-orchestrator-moves-to-devcentr-org" rel="alternate"/>

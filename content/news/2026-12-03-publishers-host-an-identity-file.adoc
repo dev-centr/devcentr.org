@@ -1,0 +1,39 @@
+= Publishers host an identity file
+:description: A publisher can put one JSON file on their own site. An app fetches that file and pins one drawing of a mark.
+:revdate: 2026-12-03
+:keywords: news, identity, well-known, mark
+:page-audience: Developers
+:page-usage-context: News item on devcentr.org.
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-12-03
+
+An app that needs a mark can ask the publisher for it.
+The file is `https://<host>/.well-known/identity.json`.
+The app chooses one tagged drawing, checks the SHA-256, and uses those bytes.
+A directory of logos is not part of that request.
+
+== The request stays with the publisher
+
+Picture a button that should show someone else's symbol.
+The old habit is a copied SVG, or a URL on a service that can change the file later.
+The file published today stays on the publisher's own host.
+The app records the origin, the document URL, the variant, the tag, and the hash.
+If the bytes do not match, the app does not use them.
+
+People still get a page.
+That page links the raw JSON and the tagged files.
+Apps do not read the page.
+They fetch the JSON.
+
+The same pin is what a build step, a website, a desktop app, and a phone app are supposed to mean.
+The build command in the protocol repository is `identity-pin`.
+It downloads the pinned file and verifies the hash.
+It does not scrape HTML.
+
+Companies can link a product's own identity file without copying that product's artwork into the company file.
+An app that already knows the product fetches the product's document directly.
+
+The spec, the JSON Schema, fictional examples, and a conformance suite are in the link:https://github.com/dev-centr/identity[identity repository].
+Guides are on link:https://docs.devcentr.org/identity/[the docs hub].
+DevCentr's own file is the first publisher document, at `https://devcentr.org/.well-known/identity.json`, once that site deploy includes it.
