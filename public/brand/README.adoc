@@ -33,3 +33,19 @@ Until `logo.riv` is committed, recreate the mark in Rive to match `logo.svg` / `
 Do **not** require the Rive player for READMEs, avatars, or docs chrome — use SVG there.
 
 Site mirror: `devcentr.org/public/brand/`. Org harbor: `.github/profile/` and `.github-private/profile/`.
+
+== Identity
+
+The brand page is the human door. The well-known JSON is the package.
+`/brand/` links to the raw document and to each immutable resource URL.
+Apps pin the origin, resource id, tag, and sha256, then fetch the JSON and the tagged file.
+They do not scrape the HTML page.
+
+A person or a company publishes that document at `https://<domain>/.well-known/identity.json`.
+DevCentr's document is `https://devcentr.org/.well-known/identity.json`.
+It gives a display name, the canonical site, and named resources.
+A brand mark is one resource.
+Resource `mark` tag `1` is `logo-favicon.svg`, purpose `mark.button`, at `/.well-known/identity/mark/1.svg`.
+That tag's bytes do not change. A new drawing is a new tag.
+
+A DNS TXT record can later point at a domain that does not serve this website. This document does not use DNS.

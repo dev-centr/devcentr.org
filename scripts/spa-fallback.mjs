@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getPrerenderRoutes } from "./site-routes.mjs";
@@ -35,3 +35,8 @@ for (const route of getPrerenderRoutes()) {
   if (existsSync(target)) writeFileSync(target, enhanced);
 }
 writeFileSync(join(pub, "404.html"), enhanced);
+
+const wellKnown = join(root, "public", ".well-known");
+if (existsSync(wellKnown)) {
+  cpSync(wellKnown, join(pub, ".well-known"), { recursive: true });
+}

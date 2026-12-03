@@ -126,6 +126,12 @@ jobs:
           test -f .output/public/help/index.html
           test -f .output/public/support/index.html
 
+      - name: Verify identity document
+        run: |
+          test -f .output/public/.well-known/identity.json
+          test -f .output/public/.well-known/identity/mark/1.svg
+          test -f .output/public/brand/index.html
+
       - name: Add .nojekyll for GitHub Pages
         run: touch .output/public/.nojekyll
 

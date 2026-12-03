@@ -3,6 +3,14 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-03
+
+=== Identity document
+
+* DevCentr publishes `https://devcentr.org/.well-known/identity.json` with a display name, the canonical site, and tagged resources. The button mark is resource `mark`, tag `1`, purpose `mark.button`.
+* `/brand/` is the human door and links to that document. Apps fetch the JSON. They do not scrape the page.
+* Detail: xref:changelog-details/2026-12-03 - identity-document.adoc[Identity document].
+
 == 2026-12-02
 
 === Essay on a compiler that skips the sentence

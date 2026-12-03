@@ -1,0 +1,13 @@
+= 2026-12-03
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Identity document
+
+* A person or a company can publish an identity document at `https://<domain>/.well-known/identity.json` on their own site.
+* The document has a display name, a canonical site, and named resources. Each resource has an id, a purpose, a media type, and immutable tags. A tag has a URL and a sha256.
+* DevCentr's button mark is resource `mark`, tag `1`, purpose `mark.button`. The bytes are the small favicon.
+* A consumer pins the origin, the resource id, the tag, and the sha256, then fetches the publisher directly.
+* The brand page (`/brand/`) is the human door. The well-known JSON is the package. That page links to the document and the tagged mark. Apps do not scrape the HTML.
+* A DNS TXT record can later point at a domain that does not serve this website. This document does not use DNS.
