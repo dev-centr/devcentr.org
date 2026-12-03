@@ -9,16 +9,17 @@ A person or a company publishes `https://<domain>/.well-known/identity.json` on 
 The brand page is the human door. The well-known JSON is the package.
 Apps fetch the JSON and the tagged file. They do not scrape the HTML page.
 
-The document has `name`, `url` (the canonical site), `resources`, and `use`.
+The document has `spec` (`"1"`), `name`, `url` (the canonical site), `resources`, and `use`.
 `use.default` is the role a consumer picks when they only need the icon for other people's products.
 `use.note` is an optional short sentence per role.
 
-Each resource has `id`, `role`, `colorway`, `tag`, `mediaType`, `url`, and `sha256`.
-`id` is the role when the colorway is `full`, and the role, a dot, and the colorway otherwise (`mark.mono`).
-`tag` is an immutable revision. `url` is the immutable URL for that tag. `sha256` is the hex of those bytes.
-A missing `colorway` means `full`. A publisher does not have to ship every colorway.
+Each resource is a slot with `id`, `role`, `colorway`, and `variants`.
+Each variant has `id`, `tag`, `mediaType`, `url`, and `sha256`.
+`tag` is an immutable revision. `url` is the immutable URL for that tag. `sha256` is the lowercase hex of those bytes.
+At most one variant in a slot has `default` true. If none does, the first variant is the default.
+A publisher does not have to ship every colorway.
 
-Roles are a closed set. Unknown extra roles are allowed, and clients that do not know them ignore them.
+Unknown roles are allowed. A typed client ignores them. A catalog can still index them.
 
 * `mark` — symbol only. Default for another app's button, a favicon-like slot, or 16–24px UI.
 * `wordmark` — the name as a graphic, no symbol.
@@ -29,7 +30,7 @@ Colorways are `full`, `mono`, `on-light`, and `on-dark`.
 
 A consumer may fall back in this order: the exact role and colorway, the same role with colorway `full`, then `use.default`.
 
-DevCentr publishes `mark` / `full` / tag `1` (the small favicon). `use.default` is `mark`.
+DevCentr publishes one slot, role `mark`, colorway `full`, variant id `mark`, tag `1` (the small favicon), with `default` true. `use.default` is `mark`.
 `/brand/` links to the document and to that file, and says other products should use the mark.
 The lockup is DevCentr's own logo and is not the file for someone else's button.
 

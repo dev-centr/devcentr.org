@@ -7,10 +7,18 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 === Identity document
 
-* DevCentr publishes `https://devcentr.org/.well-known/identity.json`. Resources are split by role (`mark`, `wordmark`, `lockup`, `app-icon`) and colorway. Other products use `mark`. The lockup is DevCentr's own logo.
+* DevCentr publishes `https://devcentr.org/.well-known/identity.json` as spec 1. The mark is one slot with a `variants` array. Other products use `mark`. The lockup is DevCentr's own logo.
 * `/brand/` is the human door. It links to the document and says to use the mark. Apps fetch the JSON. They do not scrape the page.
 * The root document's `includes` links to Rundock's identity file. It does not copy Rundock's assets. A known pin fetches its own document and does not walk `includes`.
 * Detail: xref:changelog-details/2026-12-03 - identity-document.adoc[Identity document].
+
+=== Publishers host an identity file
+
+* News: link:https://devcentr.org/news/2026-12-03-publishers-host-an-identity-file[Publishers host an identity file].
+
+=== The catalog is not where the icon lives
+
+* Essay: link:https://devcentr.org/blog/2026-12-03-the-catalog-is-not-where-the-icon-lives[The catalog is not where the icon lives].
 
 == 2026-12-02
 

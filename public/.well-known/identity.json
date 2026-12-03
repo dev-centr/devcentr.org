@@ -1,4 +1,5 @@
 {
+  "spec": "1",
   "name": "DevCentr",
   "url": "https://devcentr.org",
   "use": {
@@ -13,10 +14,16 @@
       "id": "mark",
       "role": "mark",
       "colorway": "full",
-      "tag": "1",
-      "mediaType": "image/svg+xml",
-      "url": "https://devcentr.org/.well-known/identity/mark/1.svg",
-      "sha256": "1a6ebf69fa42afd3edbaf5f896763437414783ce230441f2e04ac823326a2946"
+      "variants": [
+        {
+          "id": "mark",
+          "tag": "1",
+          "mediaType": "image/svg+xml",
+          "url": "https://devcentr.org/.well-known/identity/mark/1.svg",
+          "sha256": "1a6ebf69fa42afd3edbaf5f896763437414783ce230441f2e04ac823326a2946",
+          "default": true
+        }
+      ]
     }
   ],
   "includes": [

@@ -41,19 +41,18 @@ The brand page (`/brand/`) is the human door. The well-known JSON is the package
 The page links to the raw document and to each immutable resource URL, and says which file other people should use.
 Apps fetch the JSON and the tagged file. They do not scrape the HTML page.
 
-The document has `name`, `url` (the canonical site), `resources`, and `use`.
+The document has `spec` (`"1"`), `name`, `url` (the canonical site), `resources`, and `use`.
 `use.default` is the role to pick when a consumer only needs the icon for other people's products.
 `use.note` is an optional short sentence per role.
 
-Each resource is one file for one job:
+Each resource is one slot: one role and one colorway.
+The files for that slot are its `variants` array.
+An app that rotates drawings stays inside that array.
 
-* `id` — the role when the colorway is `full`, otherwise the role, a dot, and the colorway (`mark.mono`)
-* `role` — `mark`, `wordmark`, `lockup`, or `app-icon`. A publisher may add a lowercase dot-separated role. Clients that do not know it ignore it.
-* `colorway` — `full`, `mono`, `on-light`, or `on-dark`. Omit means `full`. A publisher does not have to ship every colorway.
-* `tag` — immutable revision token. A new drawing is a new tag.
-* `mediaType`
-* `url` — immutable URL for that tag
-* `sha256` — hex of those bytes
+* `id` — stable slot id
+* `role` — `mark`, `wordmark`, `lockup`, or `app-icon`. A publisher may add another role. A typed client ignores a role it does not know.
+* `colorway` — `full`, `mono`, `on-light`, or `on-dark`.
+* `variants` — each entry has `id`, `tag`, `mediaType`, `url`, and `sha256`. `tag` is an immutable revision. `url` is the immutable URL for that tag. `sha256` is the lowercase hex of those bytes. At most one variant has `default` true. If none does, the first variant is the default.
 
 Roles, the closed set:
 
