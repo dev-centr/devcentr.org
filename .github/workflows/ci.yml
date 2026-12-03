@@ -130,6 +130,7 @@ jobs:
         run: |
           test -f .output/public/.well-known/identity.json
           test -f .output/public/.well-known/identity/mark/1.svg
+          test -f .output/public/.well-known/identity/rundock.json
           test -f .output/public/brand/index.html
 
       - name: Add .nojekyll for GitHub Pages

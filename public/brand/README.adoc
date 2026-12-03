@@ -64,6 +64,17 @@ Roles, the closed set:
 
 A consumer may fall back in this order: the exact role and colorway, the same role with colorway `full`, then `use.default`.
 
+`includes` lists other identity documents. It does not copy their files.
+Each entry has `id` (a stable slug), `name`, `relation`, and `url` (the absolute URL of that other `identity.json`).
+`relation` starts with `product`. Unknown relations are allowed, and clients that do not know them ignore them.
+A product with its own domain hosts the file there. Otherwise the company hosts it.
+A consumer that already knows the product pins that document and fetches it directly. It does not walk `includes`.
+`includes` is for a person, a brand page, or a catalog asking what else belongs to this publisher.
+A child document uses this same schema. It may have its own `includes`. It does not repeat a parent's bytes.
+
+The company brand page links to the root document.
+A product brand page links to that product's identity file.
+
 DevCentr's `use.default` is `mark`.
 Tag `1` is `logo-favicon.svg` at `/.well-known/identity/mark/1.svg`.
 The lockup note says that logo stays on DevCentr's own site.

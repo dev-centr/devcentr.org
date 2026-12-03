@@ -33,4 +33,15 @@ DevCentr publishes `mark` / `full` / tag `1` (the small favicon). `use.default` 
 `/brand/` links to the document and to that file, and says other products should use the mark.
 The lockup is DevCentr's own logo and is not the file for someone else's button.
 
+`includes` lists other identity documents. Each entry has `id`, `name`, `relation`, and `url`.
+`relation` starts with `product`. Clients ignore a relation they do not know.
+The `url` is that document's own `identity.json`: the product's domain when it has one, or a file the company hosts when it does not.
+A consumer that already knows the product pins that document and fetches it directly. It does not walk `includes`.
+`includes` is how a person, a brand page, or a catalog finds what else belongs to the publisher.
+A child document uses the same schema and does not repeat a parent's bytes.
+
+DevCentr's root document includes Rundock at `https://devcentr.org/.well-known/identity/rundock.json`.
+Rundock has no site of its own, so the company hosts that file. The root does not copy a Rundock asset.
+`/brand/` links to the root document and to that Rundock file.
+
 A DNS TXT record can later point at a domain that does not serve this website. This document does not use DNS.

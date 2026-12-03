@@ -18,5 +18,13 @@
       "url": "https://devcentr.org/.well-known/identity/mark/1.svg",
       "sha256": "1a6ebf69fa42afd3edbaf5f896763437414783ce230441f2e04ac823326a2946"
     }
+  ],
+  "includes": [
+    {
+      "id": "rundock",
+      "name": "Rundock",
+      "relation": "product",
+      "url": "https://devcentr.org/.well-known/identity/rundock.json"
+    }
   ]
 }
