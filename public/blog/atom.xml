@@ -4,8 +4,16 @@
   <link href="https://devcentr.org/blog" rel="alternate"/>
   <link href="https://devcentr.org/blog/atom.xml" rel="self"/>
   <id>https://devcentr.org/blog</id>
-  <updated>2026-12-02T12:00:00Z</updated>
+  <updated>2026-12-03T12:00:00Z</updated>
   <subtitle>Craft, investigations, and orientations from Dev-Centr.</subtitle>
+  <entry>
+    <title>The catalog is not where the icon lives</title>
+    <link href="https://devcentr.org/blog/2026-12-03-the-catalog-is-not-where-the-icon-lives" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-12-03-the-catalog-is-not-where-the-icon-lives</id>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <summary>The icon belongs on the publisher&apos;s site. A catalog that lists publishers is not the place an app should fetch it from.</summary>
+    <category term="blog"/>
+  </entry>
   <entry>
     <title>The compiler can skip your sentence</title>
     <link href="https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence" rel="alternate"/>

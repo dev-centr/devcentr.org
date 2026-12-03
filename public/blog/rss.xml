@@ -5,7 +5,15 @@
   <link>https://devcentr.org/blog</link>
   <description>Craft, investigations, and orientations from Dev-Centr.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>The catalog is not where the icon lives</title>
+    <link>https://devcentr.org/blog/2026-12-03-the-catalog-is-not-where-the-icon-lives</link>
+    <guid isPermaLink="true">https://devcentr.org/blog/2026-12-03-the-catalog-is-not-where-the-icon-lives</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+    <description>The icon belongs on the publisher&apos;s site. A catalog that lists publishers is not the place an app should fetch it from.</description>
+    <category>blog</category>
+  </item>
   <item>
     <title>The compiler can skip your sentence</title>
     <link>https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence</link>

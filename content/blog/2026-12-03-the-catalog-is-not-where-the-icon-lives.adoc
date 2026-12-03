@@ -1,0 +1,52 @@
+= The catalog is not where the icon lives
+:author: Ryan Johnson
+:description: The icon belongs on the publisher's site. A catalog that lists publishers is not the place an app should fetch it from.
+:revdate: 2026-12-03
+:keywords: blog, identity, icons, publishers
+:page-audience: Developers
+:page-usage-context: Essay on the DevCentr blog about where a pinned icon is fetched from.
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-12-03
+
+You already know the company's site.
+The icon should come from that site.
+A directory in the middle feels helpful, and it is the wrong place to fetch the file.
+
+== The URL that changed under the button
+
+I have pasted a logo URL from a third-party host into a button more than once.
+The button looked right on the day I copied it.
+A month later the host had swapped the drawing, or the account that owned the file was gone, and the button was lying.
+Nothing in the app had changed.
+The bytes at the end of someone else's URL had.
+
+That is the whole failure.
+The app did not know which bytes it had agreed to.
+It knew a path on a service that was free to answer with a different file.
+
+== Host it where the name already points
+
+If the publisher is the one who drew the mark, the publisher is the one who should serve it.
+One JSON file on their host names the drawings, and each drawing has a hash.
+The app stores that hash with the URL.
+A new drawing is a new tag.
+The old tag stays.
+
+A catalog can still be useful later.
+It can list who publishes a file, the way a search engine lists sites.
+The app that needs the mark does not ask the catalog for the bytes.
+It asks the publisher.
+If a catalog keeps a copy, that copy is not the pin.
+The hash either matches the publisher's file or the app refuses it.
+
+The same refusal has to happen in a build script and on a phone.
+Those are different programs, and they have to mean one pin: this origin, this document, this variant, this tag, these bytes.
+A second parser written by hand in each language is how that pin starts to drift.
+One document model, read by one converter, is how the languages stay on the same rules.
+The converter is a separate piece of work.
+It is not this essay, and it is not a tutorial for emitting libraries.
+
+What matters here is the fetch.
+The publisher hosts the file.
+The catalog does not stand in the middle of it.

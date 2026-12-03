@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "slug": "2026-12-03-the-catalog-is-not-where-the-icon-lives",
+      "title": "The catalog is not where the icon lives",
+      "description": "The icon belongs on the publisher's site. A catalog that lists publishers is not the place an app should fetch it from.",
+      "date": "2026-12-03",
+      "tags": [
+        "blog",
+        "identity",
+        "icons",
+        "publishers"
+      ],
+      "html": "<div id=\"preamble\">\n<div class=\"sectionbody\">\n<div class=\"paragraph\">\n<p>You already know the company&#8217;s site.\nThe icon should come from that site.\nA directory in the middle feels helpful, and it is the wrong place to fetch the file.</p>\n</div>\n</div>\n</div>\n<div class=\"sect1\">\n<h2 id=\"_the_url_that_changed_under_the_button\">The URL that changed under the button</h2>\n<div class=\"sectionbody\">\n<div class=\"paragraph\">\n<p>I have pasted a logo URL from a third-party host into a button more than once.\nThe button looked right on the day I copied it.\nA month later the host had swapped the drawing, or the account that owned the file was gone, and the button was lying.\nNothing in the app had changed.\nThe bytes at the end of someone else&#8217;s URL had.</p>\n</div>\n<div class=\"paragraph\">\n<p>That is the whole failure.\nThe app did not know which bytes it had agreed to.\nIt knew a path on a service that was free to answer with a different file.</p>\n</div>\n</div>\n</div>\n<div class=\"sect1\">\n<h2 id=\"_host_it_where_the_name_already_points\">Host it where the name already points</h2>\n<div class=\"sectionbody\">\n<div class=\"paragraph\">\n<p>If the publisher is the one who drew the mark, the publisher is the one who should serve it.\nOne JSON file on their host names the drawings, and each drawing has a hash.\nThe app stores that hash with the URL.\nA new drawing is a new tag.\nThe old tag stays.</p>\n</div>\n<div class=\"paragraph\">\n<p>A catalog can still be useful later.\nIt can list who publishes a file, the way a search engine lists sites.\nThe app that needs the mark does not ask the catalog for the bytes.\nIt asks the publisher.\nIf a catalog keeps a copy, that copy is not the pin.\nThe hash either matches the publisher&#8217;s file or the app refuses it.</p>\n</div>\n<div class=\"paragraph\">\n<p>The same refusal has to happen in a build script and on a phone.\nThose are different programs, and they have to mean one pin: this origin, this document, this variant, this tag, these bytes.\nA second parser written by hand in each language is how that pin starts to drift.\nOne document model, read by one converter, is how the languages stay on the same rules.\nThe converter is a separate piece of work.\nIt is not this essay, and it is not a tutorial for emitting libraries.</p>\n</div>\n<div class=\"paragraph\">\n<p>What matters here is the fetch.\nThe publisher hosts the file.\nThe catalog does not stand in the middle of it.</p>\n</div>\n</div>\n</div>",
+      "source": "authored",
+      "channel": "blog"
+    },
+    {
       "slug": "2026-12-02-the-compiler-can-skip-your-sentence",
       "title": "The compiler can skip your sentence",
       "description": "A paragraph can hold a program if the compiler keeps the words it was taught and skips the rest. A misspelled word that quietly becomes English is how that idea hides bugs.",
