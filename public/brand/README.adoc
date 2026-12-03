@@ -36,16 +36,36 @@ Site mirror: `devcentr.org/public/brand/`. Org harbor: `.github/profile/` and `.
 
 == Identity
 
-The brand page is the human door. The well-known JSON is the package.
-`/brand/` links to the raw document and to each immutable resource URL.
-Apps pin the origin, resource id, tag, and sha256, then fetch the JSON and the tagged file.
-They do not scrape the HTML page.
+A person or a company publishes `https://<domain>/.well-known/identity.json` on their own site.
+The brand page (`/brand/`) is the human door. The well-known JSON is the package.
+The page links to the raw document and to each immutable resource URL, and says which file other people should use.
+Apps fetch the JSON and the tagged file. They do not scrape the HTML page.
 
-A person or a company publishes that document at `https://<domain>/.well-known/identity.json`.
-DevCentr's document is `https://devcentr.org/.well-known/identity.json`.
-It gives a display name, the canonical site, and named resources.
-A brand mark is one resource.
-Resource `mark` tag `1` is `logo-favicon.svg`, purpose `mark.button`, at `/.well-known/identity/mark/1.svg`.
-That tag's bytes do not change. A new drawing is a new tag.
+The document has `name`, `url` (the canonical site), `resources`, and `use`.
+`use.default` is the role to pick when a consumer only needs the icon for other people's products.
+`use.note` is an optional short sentence per role.
+
+Each resource is one file for one job:
+
+* `id` — the role when the colorway is `full`, otherwise the role, a dot, and the colorway (`mark.mono`)
+* `role` — `mark`, `wordmark`, `lockup`, or `app-icon`. A publisher may add a lowercase dot-separated role. Clients that do not know it ignore it.
+* `colorway` — `full`, `mono`, `on-light`, or `on-dark`. Omit means `full`. A publisher does not have to ship every colorway.
+* `tag` — immutable revision token. A new drawing is a new tag.
+* `mediaType`
+* `url` — immutable URL for that tag
+* `sha256` — hex of those bytes
+
+Roles, the closed set:
+
+* `mark` — symbol only. Default for another app's button, a favicon-like slot, or 16–24px UI.
+* `wordmark` — the name as a graphic, no symbol.
+* `lockup` — symbol plus name. The company's own logo. Often the one that should not be dropped into someone else's UI.
+* `app-icon` — square product icon. It may include a background the mark does not have.
+
+A consumer may fall back in this order: the exact role and colorway, the same role with colorway `full`, then `use.default`.
+
+DevCentr's `use.default` is `mark`.
+Tag `1` is `logo-favicon.svg` at `/.well-known/identity/mark/1.svg`.
+The lockup note says that logo stays on DevCentr's own site.
 
 A DNS TXT record can later point at a domain that does not serve this website. This document does not use DNS.

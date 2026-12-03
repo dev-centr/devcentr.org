@@ -81,5 +81,5 @@ Custom domain `devcentr.org` is configured in the repository's Pages settings.
 * `content/news/` — authored news (see xref:explanation/news-and-changelog.adoc[News & changelog pipeline])
 * `public/brand/` — SVG logo marks (canonical org assets live in `.github` profile repos)
 * `public/brand/index.html` — human page for brand assets; links to the identity document
-* `public/.well-known/identity.json` — identity document apps fetch (display name, canonical site, tagged resources)
+* `public/.well-known/identity.json` — identity document apps fetch (`name`, `url`, resources by role and colorway)
 * `scripts/` — news/changelog build, advisor and bootstrap-profile sync, SPA fallback, logo rasterize
