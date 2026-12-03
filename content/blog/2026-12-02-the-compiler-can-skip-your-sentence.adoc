@@ -1,0 +1,149 @@
+= The compiler can skip your sentence
+:author: Ryan Johnson
+:description: A paragraph can hold a program if the compiler keeps the words it was taught and skips the rest. A misspelled word that quietly becomes English is how that idea hides bugs.
+:revdate: 2026-12-02
+:keywords: blog, programming languages, parsers, English, context-sensitive
+:page-audience: Developers
+:page-usage-context: Essay on the DevCentr blog about a programming language whose source is a paragraph.
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-12-02
+
+You write a paragraph about a list of numbers.
+About a fifth of the words are the program.
+The rest is the way you would say it to someone at the next desk.
+A compiler that demands a token in every position, and errors on anything else, cannot read that paragraph.
+A compiler that was taught a small set of words, and skips the ones it was not taught, can.
+
+== The sentence on the desk
+
+Here is the shape I keep writing on paper:
+
+[source,text]
+----
+<for> every <item> <<n>> in the <list of> <<numbers>> we are going to <add> <<n>> to <<total>>.
+----
+
+The angle brackets are the words the compiler keeps.
+A single pair names an action or a kind of thing.
+A double pair names a value, the thing the action works on.
+"Every", "in the", and "we are going to" are left on the page for the human.
+The program is the bracketed words.
+The sentence is still a sentence.
+
+People have already made languages out of English.
+COBOL reads like a memo, and the memo is the syntax.
+HyperTalk and Inform 7 read like instructions to a person, and a word that is not in the phrase book is an error.
+Those languages took a strict subset of English and forbade the extra words.
+The bet here is the other one.
+The extra words are allowed.
+They are not the program.
+
+== What the compiler is allowed to notice
+
+The useful words are a short list, and each one has to map onto one change in the compiler's state.
+`<for>` starts a loop.
+`<item>` says the next value has a name.
+`<add>` is an operation.
+`<list>` is a collection.
+
+`<of>` is the interesting one.
+After `<list>`, `<of>` does nothing.
+It is there because "list of numbers" is how the sentence sounds, and "list numbers" sounds broken.
+The compiler sees `<list>`, then `<of>`, and the second word does not open a slot for a value.
+It leaves the compiler in the same state.
+You should not name a list `of`.
+That is a fair price.
+Nobody wants a list with that name, for the same reason the sentence would become nonsense.
+
+The same test decides every other small word.
+If its ordinary English meaning does not tell the compiler to do one clear thing, it is not a token.
+Ambiguous words stay out of the phrase book.
+"Set" can mean a collection or an assignment, so it does not get to be a token until one of those meanings is thrown away.
+
+That rule is what keeps the paragraph readable by a machine without turning the paragraph into a locked phrase.
+The compiler is not understanding English.
+It is recognizing a handful of words it was taught, and ignoring a large set it was told to ignore.
+
+== Context-free is the usual bargain
+
+Most programming languages are parsed with a context-free grammar.
+A rule says what may follow, and it does not look backward at a particular earlier word to decide.
+`<list of>` breaks that bargain if `<of>` is its own word and its meaning depends on `<list>` having come first.
+After some other token, `<of>` might be noise, or it might be illegal.
+The rule for `<of>` looks at the previous token.
+That is a context-sensitive step.
+
+You can hide the step in the lexer by gluing the two words into one token, `<list of>`, and then the grammar looks context-free again.
+That works for one pair.
+It stops working when the same small word has to follow several tokens and do a different small thing after each, or when the same word is noise in one place and a real token in another.
+At that point you are writing a context-sensitive language, even if the sensitive part is only "remember the last real token."
+
+Context-sensitive languages are still decidable.
+A machine can always say yes or no.
+The general recognition problem is expensive, in the class of problems that need a polynomial amount of memory and may take a very long time.
+That is a bad thing to hand a syntax highlighter if the sensitive part is unbounded, and a fine thing to hand it if the memory is one token long.
+A highlighter can paint brackets and the words inside them, and it can dim everything else, with a state machine that remembers whether it is inside a value, inside a string, or just walking through prose.
+It does not need to accept every context-sensitive language.
+It needs this one, with a short memory.
+
+== A typo that becomes English
+
+The danger is not that the language is compact.
+A compact program is easier to read when a wrong program is rejected.
+The danger is the skip rule.
+
+If every unrecognized word is prose, then a misspelled token is also prose.
+`<add>` with one letter wrong is a word the compiler skips, and the addition never happens, and the file still parses.
+The paragraph looks complete.
+The bug is a word that fell out of the phrase book by a single keystroke.
+
+So the skip rule needs a fence.
+A word in brackets that is not a token is an error, not prose.
+A word in brackets that is one edit away from a token is an error that names the token you probably meant.
+Words outside brackets may be skipped.
+The brackets are the signal that this word was meant to count.
+Without that fence, the language hides bugs by turning them into sentences.
+With it, the paragraph can still be a paragraph, and a broken token still looks broken.
+
+== Comments inside the call
+
+I first reached for quotes to mark the human parts.
+A `'` or `"` outside a real token would start a comment, and the same mark inside a call would start a string argument.
+That works until you want a comment between two arguments.
+The quote is busy being a string, so the comment has nowhere to sit.
+
+The skip rule already answers that, once the brackets are what make a word count.
+Inside a call, a double pair of brackets is an argument.
+A quoted span is a string, in a call and out of it.
+The words that sit between those, with no brackets, are the comment.
+You can write them between arguments.
+You do not need a second meaning for the quote.
+
+== Three jobs, a few words
+
+Under the English, a program is still doing a small number of jobs to memory.
+It creates a place to put something.
+It reads what is there.
+It changes or drops what is there.
+The place might be a register, RAM, a file, or a machine across the network, and that is a second word, not a new kind of sentence.
+`<for>` is not a fourth kind of memory.
+It is a pattern that repeats the other three.
+
+The phrase book can stay short because the English is a surface over those jobs.
+A word gets in only when it maps to one of them, or when it only exists so the sentence still sounds like English and the compiler can ignore it on purpose, the way it ignores `<of>`.
+
+== What I would build first
+
+Not a compiler for a whole language.
+A highlighter that paints the bracketed words and leaves the rest of the paragraph in the body face, and a parser that rejects a bracketed word it does not know.
+The paragraph in the first section is the test file.
+If a typo inside the brackets disappears into the sentence, the fence is missing.
+If a typo outside the brackets turns red, the skip rule is missing.
+
+The same test decides whether this is a smaller language or only a looser one.
+Smaller, if the phrase book stays short and illegal tokens still fail.
+Looser, if any word is allowed to fail quietly.
+I want the first one.
+The sentence can be long.
+The program inside it should not be allowed to go missing.

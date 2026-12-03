@@ -3,12 +3,27 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-02
+
+=== Essay on a compiler that skips the sentence
+
+* Published link:https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence[The compiler can skip your sentence]. A paragraph can hold a program if the compiler keeps a short list of words and skips the rest, and a misspelled token still has to fail.
+* Detail: xref:changelog-details/2026-12-02 - compiler-can-skip-your-sentence.adoc[Essay on a compiler that skips the sentence].
+
 == 2026-12-01
 
 === Essay on the GPU API split
 
 * Published link:https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api[Your GPU is not a single API]. The map, lookup, tutorial, and how-tos are in General Knowledge.
 * Detail: xref:changelog-details/2026-12-01 - gpu-api-essay.adoc[Essay on the GPU API split].
+
+== 2026-11-22
+
+=== Homepage Entrypoint Dispatch link updated
+
+* Pointed the homepage Entrypoint Dispatch link to `https://docs.opensh.org/shell-architecture/entrypoint-dispatch/` instead of the old `opensh.org/open-shell-org/...` path.
+* Detail: xref:changelog-details/2026-11-22 - entrypoint-dispatch-link.adoc[Homepage Entrypoint Dispatch link updated].
+
 == 2026-11-21
 
 === Download actions rebalanced
@@ -16,6 +31,17 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 * The homepage Download button uses the secondary style, so it sits with the other hero actions instead of reading as the main one.
 * On Orchestrator, Download stays the primary button and sits next to Read the docs. The platform picker stays under that pair and no longer opens a gap between them.
 * Detail: xref:changelog-details/2026-11-21 - download-actions-rebalanced.adoc[Download actions rebalanced].
+
+=== Footer links updated
+
+* Pointed OpenShellOrg to `opensh.org` (removing the old GitHub Pages and OSO GitHub links) and pointed dlang-supplemental to its site at `dlang-supplemental.github.io`.
+* Added Orchestrator, Demos, Standards, and Discussions to the footer, split Docs out into its own column, and moved `support@devcentr.org` to the end of Help.
+* Detail: xref:changelog-details/2026-11-21 - footer-links-refresh.adoc[Footer links updated].
+
+=== Footer text raised to 12px
+
+* The footer links and column labels now use `text-xs` (12px) instead of `11px`, so all footer text is at least 12px.
+* Detail: xref:changelog-details/2026-11-21 - footer-text-12px.adoc[Footer text raised to 12px].
 
 === Hero orbit sits right of center
 

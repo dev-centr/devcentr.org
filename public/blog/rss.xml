@@ -5,7 +5,15 @@
   <link>https://devcentr.org/blog</link>
   <description>Craft, investigations, and orientations from Dev-Centr.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>The compiler can skip your sentence</title>
+    <link>https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence</link>
+    <guid isPermaLink="true">https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence</guid>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+    <description>A paragraph can hold a program if the compiler keeps the words it was taught and skips the rest. A misspelled word that quietly becomes English is how that idea hides bugs.</description>
+    <category>blog</category>
+  </item>
   <item>
     <title>Your GPU is not a single API</title>
     <link>https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api</link>

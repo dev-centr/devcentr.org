@@ -1,0 +1,8 @@
+= 2026-12-02
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Essay on a compiler that skips the sentence
+
+* Published The compiler can skip your sentence. The essay is about a language whose source is a paragraph: bracketed words are the program, the other words are skipped, and a bracketed word the compiler does not know is still an error.

@@ -4,8 +4,16 @@
   <link href="https://devcentr.org/blog" rel="alternate"/>
   <link href="https://devcentr.org/blog/atom.xml" rel="self"/>
   <id>https://devcentr.org/blog</id>
-  <updated>2026-12-01T12:00:00Z</updated>
+  <updated>2026-12-02T12:00:00Z</updated>
   <subtitle>Craft, investigations, and orientations from Dev-Centr.</subtitle>
+  <entry>
+    <title>The compiler can skip your sentence</title>
+    <link href="https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-12-02-the-compiler-can-skip-your-sentence</id>
+    <updated>2026-12-02T12:00:00Z</updated>
+    <summary>A paragraph can hold a program if the compiler keeps the words it was taught and skips the rest. A misspelled word that quietly becomes English is how that idea hides bugs.</summary>
+    <category term="blog"/>
+  </entry>
   <entry>
     <title>Your GPU is not a single API</title>
     <link href="https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api" rel="alternate"/>
