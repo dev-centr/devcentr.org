@@ -3,6 +3,13 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-05
+
+=== Footer nav links raised to 16px
+
+* Footer navigation links are 16px at body contrast, with no underline at rest and an underline plus a signal-color shift on hover and focus. Column labels stay 12px and muted, so they stay smaller and quieter than the links.
+* Detail: xref:changelog-details/2026-12-05 - footer-nav-16px.adoc[Footer nav links raised to 16px].
+
 == 2026-12-03
 
 === Identity document

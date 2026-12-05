@@ -18,6 +18,8 @@
 - **Display / body:** Space Grotesk
 - **Buttons:** Source Code Pro, 12px, tracking `0.16em`. Capitals come from the `caps` class. The words stay in sentence case.
 - **Meta / nav:** Source Code Pro, tracked
+- **Footer nav links:** Source Code Pro, 16px, body contrast, tracking `0.04em`. No underline at rest; underline and a shift to the signal color on hover and focus-visible.
+- **Footer column labels:** Source Code Pro, 12px, muted, same tracking. Smaller than the links so the links stay louder. Sentence case, not capitals.
 - **Letter case:** source strings stay in sentence case. `--text-case` (currently `uppercase`) is what the `caps` class applies. The footer does not use that class, so it stays in normal case.
 
 ## Brand mark

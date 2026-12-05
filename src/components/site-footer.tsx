@@ -2,7 +2,7 @@ import { LogoMark } from "~/components/logo-mark";
 import { SLACK_INVITE_URL } from "~/lib/site-links";
 
 const footLink =
-  "text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+  "text-base text-foreground no-underline underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:text-primary focus-visible:underline";
 
 export function SiteFooter() {
   return (
@@ -10,11 +10,11 @@ export function SiteFooter() {
       <div class="flex flex-col gap-8 border-t border-border/70 pt-8 sm:flex-row sm:items-start sm:justify-between">
         <div class="flex items-center gap-3">
           <LogoMark class="size-7 text-primary" />
-          <span class="font-display text-sm font-semibold tracking-tight">DevCentr</span>
+          <span class="font-display text-base font-semibold tracking-tight">DevCentr</span>
         </div>
-        <div class="flex flex-wrap gap-x-10 gap-y-6 font-mono text-xs tracking-[0.04em]">
+        <div class="flex flex-wrap gap-x-10 gap-y-6 font-mono tracking-[0.04em]">
           <nav class="flex flex-col gap-2" aria-label="Product">
-            <span class="text-muted-foreground/70">Product</span>
+            <span class="text-xs text-muted-foreground/70">Product</span>
             <a href="/vibrato" class={footLink}>
               Vibrato
             </a>
@@ -41,7 +41,7 @@ export function SiteFooter() {
             </a>
           </nav>
           <nav class="flex flex-col gap-2" aria-label="Docs">
-            <span class="text-muted-foreground/70">Docs</span>
+            <span class="text-xs text-muted-foreground/70">Docs</span>
             <a href="https://docs.devcentr.org" class={footLink}>
               Docs
             </a>
@@ -56,7 +56,7 @@ export function SiteFooter() {
             </a>
           </nav>
           <nav class="flex flex-col gap-2" aria-label="Help">
-            <span class="text-muted-foreground/70">Help</span>
+            <span class="text-xs text-muted-foreground/70">Help</span>
             <a href="/help" class={footLink}>
               Help
             </a>
@@ -77,7 +77,7 @@ export function SiteFooter() {
             </a>
           </nav>
           <nav class="flex flex-col gap-2" aria-label="Related projects">
-            <span class="text-muted-foreground/70">Related</span>
+            <span class="text-xs text-muted-foreground/70">Related</span>
             <a href="https://repolab.dev" class={footLink}>
               RepoLab
             </a>
