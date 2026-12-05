@@ -9,7 +9,7 @@
 
 All twelve PlayTime diagrams from `dev-centr/scriptbook` commit `97534371f0da8d81e495cb4cc069704902dbdd69` now publish as standalone-adaptive and host artifacts under the existing `/news/media/` URLs. The former hand-authored copies remain available as `.fixed.svg` assets.
 
-Source-marked AsciiDoc images progressively load their sanitized `.host.svg` siblings through `@dev-centr/themed-svg` 0.1.1. The host SVGs inherit the site's existing manual light/dark palette; adaptive images remain as direct-navigation, disabled-JavaScript, and load-failure fallbacks.
+Source-marked AsciiDoc images progressively load their sanitized `.host.svg` siblings through `@devcentr/themed-svg` 0.1.1. The host SVGs inherit the site's existing manual light/dark palette; adaptive images remain as direct-navigation, disabled-JavaScript, and load-failure fallbacks.
 
 == Semantic architecture diagrams
 
