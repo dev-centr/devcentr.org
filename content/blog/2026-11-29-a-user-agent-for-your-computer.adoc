@@ -1,0 +1,238 @@
+= A User-Agent for your computer
+:author: Ryan Johnson
+:description: Browsers tell web servers what they are in every request. Computers have no way to tell an installer what they are, so every app probes the machine itself. A thinking-in-public proposal for the Platonic protocol: a platform descriptor a machine publishes once, an install handoff that turns it into the right package command or binary, and the privacy and trust rules that would keep it from becoming another fingerprint.
+:revdate: 2026-11-29
+:keywords: blog, Platonic protocol, platonic-protocol, installers, package managers, platform detection, User-Agent, Client Hints, content negotiation, Package URL, install-coordinator, PackageHub, AI agents, CI, plugins, bug reports, proposal, devcentr
+:page-audience: Developers who ship desktop apps, command-line tools, or install scripts, and anyone who maintains a package manager or download page
+:page-usage-context: Thinking-in-public essay on the DevCentr blog
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=grok-bot
+:page-last-edited: 2026-11-29
+:page-status: Draft
+
+When you click *Download* on a website, your browser has already introduced itself.
+Its `User-Agent` header told the server which browser and operating system it is, and the server used that to put the right button in front of you.
+When an app on your computer wants to install another app, nothing introduces anything.
+The app has to probe the machine itself: run `uname`, read `/etc/os-release`, look for `winget` or `brew` or `apt`, and guess.
+
+In link:/blog/2026-11-29-every-install-button-starts-with-a-guess[Every install button starts with a guess], I described how I ran into that while designing one *Install DevCentr* button, and why the guess is harder than it looks.
+This post is the other half: what I would build instead.
+
+Here is the proposal in one sentence.
+*A computer should describe itself once, in a shared vocabulary, and installers should read that description instead of probing; and the description should never leave the machine unless the person at the keyboard starts an install.*
+
+That is two pieces: a description and a handoff.
+I am calling the pair the Platonic protocol, and its reference implementation will live in `dev-centr/platonic-protocol` as a small D tool with a `platonic` command.
+I will take them in order, then get to the part that matters most, which is how to keep the description from turning into the same tracking tool the browser `User-Agent` became.
+
+== The description
+
+Call it a platform descriptor.
+It is a small structured document that answers the questions every install script asks today, in one vocabulary, from one well-tested source.
+
+A descriptor for a Linux Mint laptop might look like this:
+
+[source,json]
+----
+{
+  "descriptorVersion": "0.1",
+  "os": { "family": "linux", "id": "linuxmint", "idLike": ["ubuntu", "debian"], "version": "22" },
+  "arch": { "native": "x86_64", "process": "x86_64" },
+  "libc": { "family": "glibc", "version": "2.39" },
+  "packageManagers": [
+    { "id": "flatpak", "scopes": ["user", "machine"] },
+    { "id": "apt", "scopes": ["machine"] }
+  ],
+  "scopes": { "user": "allowed", "machine": "needs-elevation" },
+  "context": { "wsl": false, "container": false }
+}
+----
+
+Most of those fields exist today in some form.
+`os.id` and `idLike` come straight from `os-release`, which already did the hard work of naming Linux families.
+The new parts are the ones every script currently reinvents.
+
+`arch` carries two values, because the CPU the machine has and the CPU the asking process runs as are not always the same.
+On an Apple silicon Mac, a shell under Rosetta 2 would report `"native": "arm64"` and `"process": "x86_64"`, and the installer can decide which one it cares about instead of being fooled.
+
+`packageManagers` is a list in preference order, and the order is the owner's, not the detector's.
+The descriptor can find that Flatpak and `apt` are both present.
+Only the person can say that apps should come from Flatpak first.
+That makes the descriptor partly detected and partly configured, which is the point: the preference finally has somewhere to live that every installer can read.
+
+`scopes` says what kind of install is possible without surprises.
+Installing for the current user is allowed.
+Installing for the whole machine needs elevation, which means a password or an administrator prompt.
+An install button that reads this field knows, before it starts, whether it is about to put a prompt in front of someone.
+
+Where does the descriptor come from?
+Ideally the operating system would maintain it, the way it maintains `os-release`.
+Realistically, the first version would be a small userland tool with one job: run the detection that everyone currently writes, get the edge cases right once (Rosetta, Windows on ARM emulation, musl, `ID_LIKE`, WSL), and print the result.
+With the planned `platonic` command, that is `platonic describe --json`.
+Every app that today carries its own detection code could call that instead, and the detection would be fixed in one place when the next CPU transition arrives.
+
+== The handoff
+
+A description alone does nothing.
+The second piece is a way to turn _I want DevCentr_ plus _this is my machine_ into _run this exact command_ or _download this exact file_.
+
+On the publisher's side, that means a resolution manifest: one document listing every supported way to install a package.
+The `winget` identifier and which scopes it supports.
+The Homebrew cask.
+The Flatpak ID.
+The `apt` repository.
+The tarballs, keyed by CPU and libc, each with a hash.
+Most of this information already exists, scattered across winget manifests, Homebrew formulas, and release pages.
+The manifest collects it in one place and says what each entry requires.
+
+For naming the package itself, there is a spec I would rather reuse than compete with.
+My first instinct was a `pkg://devcentr` style address, and it turns out the Package URL spec, usually shortened to purl, already uses the `pkg:` scheme to identify packages across ecosystems, as in `pkg:npm/left-pad` or `pkg:pypi/requests`.
+Purl answers _which package?_.
+It does not answer _which artifact, for this machine, installed how?_.
+That second question is the one this proposal is about.
+
+Resolution can then happen in one of two places.
+
+The first and preferred place is on the machine.
+A local resolver fetches the publisher's resolution manifest, matches it against the descriptor, and produces a plan.
+The publisher learns only that someone downloaded their manifest, the same thing they learn when anyone views a download page.
+Nothing about the machine leaves it.
+This is not exotic: it is how `pip` already chooses a wheel, by downloading the list of files and picking the compatible one locally.
+
+The second place is on a server, for the case where all you have is a web page.
+Here the shape looks like HTTP content negotiation, with a request header carrying a reduced descriptor and a response that is the right artifact or the right command.
+That path should stay narrow: OS family, CPU, and libc at most, sent only after the person clicks.
+The full list of package managers and preferences never needs to travel, because the server can return every matching option and let the local side choose.
+
+Either way, the output is a plan, not an action.
+A plan reads something like _install DevCentr 1.4 through winget, for the current user only, from this publisher, verified by this signature_.
+It is something a person can read before anything runs.
+
+== Where DevCentr already has pieces
+
+I am not starting from nothing, and I would rather this connect to tools we already have than become one more standalone thing.
+
+link:https://github.com/dev-centr/install-coordinator[Install Coordinator] is a D daemon that runs on `localhost` and collects install jobs.
+It exists because Windows blocks parallel MSI installs and people hit error 1618 when two installers collide.
+Its job manifests already carry a `scope` of `perUser` or `perMachine`, and its Unity Install Layout contract describes where an install puts binaries, shortcuts, and `PATH` entries.
+That makes it a natural executor for a resolved plan: the resolver decides _what_, the coordinator queues it, explains any wait, and runs it.
+It also means the descriptor's scope vocabulary should match the coordinator's rather than inventing a third spelling.
+
+link:https://github.com/dev-centr/packagehub[PackageHub] and its publisher console, pkgpublish, sit on the other side of the handoff.
+They are built to help a project publish to npm, PyPI, Crates.io, and other registries from one dashboard, through trusted publishing instead of stored API keys.
+A tool that already knows everywhere a package was published is in a good position to generate its resolution manifest as a side effect.
+That is a direction I want to test, not something either tool does today.
+
+And there is an older thread on this blog about attacking the same download page from the binary side.
+link:/blog/2026-08-18-is-it-possible-to-ship-just-one-download[Is it possible to ship just one download?] asks whether one file could carry every OS and CPU slice.
+Even if that works, something still has to know which slice to keep.
+The descriptor is that something.
+
+Back in Rundock, the button I started with would shrink to three steps: ask the resolver for DevCentr, show the person the plan, hand the plan to Install Coordinator.
+No detection code in the app at all.
+
+== Not only install buttons
+
+I started with an install button, but the descriptor pays for itself well before anyone installs anything.
+Plenty of programs already ask the machine what it is, and each one asks in its own way.
+
+Coding agents are the most frequent askers on my machine.
+Every new session in an agent harness rediscovers the same facts: which OS this is, which shell, whether it is running inside WSL or a container, and whether I prefer `winget` or Scoop.
+My shared rules repository, `agent-rules`, spends real space teaching agents how to probe the machine they landed on, from shell quirks to `PATH` problems on Windows, and background helpers like `hive-watch` or a local MCP server would otherwise need their own copy of the same checks.
+If they could read one descriptor at the start of a session, the rules could say _read the descriptor_ instead of teaching detection, and my stated preferences would reach every agent the same way.
+
+Build and test runners ask a slightly different question.
+They want to know what this host can do: which CPU features it has, whether a GPU is present and reachable through CUDA or VA-API, which libc it runs, and whether a container runtime is available.
+Today a CI job or a local test script works that out with its own probes and then picks a prebuilt toolchain, an SDK, or a slice of the test matrix.
+The same descriptor, extended with capability fields, would let a runner match a host to the right prebuilt artifacts and skip the tests the machine cannot run, with a reason it can print instead of a confusing failure.
+
+Plugin and extension loaders need the architecture question answered precisely.
+A documentation generator like Antora, an editor, or a desktop app that hosts native plugins has to download a plugin built for the process that will load it, not just the machine it runs on.
+That is exactly the `native` versus `process` split in the `arch` field, and the libc and ABI fields beside it.
+A loader that checks those before downloading avoids the classic failure where a plugin installs cleanly and then refuses to load.
+
+Bug reports are the last and most human case.
+Support threads still begin with _please paste the output of `uname -a` and `/etc/os-release`_, and the answers arrive incomplete, mistyped, or full of details nobody needed.
+A reporter could instead attach a capability snapshot: the descriptor, redacted down to the fields that matter, shown to the owner and approved before it is sent.
+The maintainer gets the same facts in the same shape every time, and the reporter knows exactly what they shared.
+
+Every one of these consumers falls under the same rules as the installer.
+Reading the descriptor locally is fine.
+Sending any of it off the machine, whether to a CI service, a plugin registry, or an issue tracker, is a choice the owner makes, one snapshot at a time.
+
+== Learning from the User-Agent
+
+The browser `User-Agent` is the model for this proposal and also the warning.
+It started as a polite introduction and became two things nobody intended.
+It became a pile of compatibility lies, because servers sniffed it badly and browsers had to impersonate each other to get served.
+And it became a fingerprinting surface, because a detailed enough description of a browser helps identify the person using it.
+Browsers have spent years walking that back, freezing parts of the string and moving detail into Client Hints that a server must explicitly request.
+
+A computer's self-description is far more revealing than a browser's.
+Exact OS build, CPU, libc version, installed package managers, and whether the owner is an administrator are a fingerprint and a reconnaissance report at once.
+So the rules have to come first.
+
+The descriptor is never ambient.
+It is not attached to web requests, not readable by any page that asks, and not broadcast on the network.
+The local resolver reads it, and nothing else needs to.
+
+Sharing is triggered by a person.
+The only moment any part of the descriptor leaves the machine is when someone starts an install, and they should be able to see exactly which fields are being sent.
+Local resolution sends none, which is why it is the default.
+
+Disclosure is minimal.
+When a server does need input, it gets the coarse fields required to pick an artifact and nothing that describes the owner's habits or permissions.
+
+Resolution is verifiable.
+A resolution manifest should be signed by the publisher, every artifact in it pinned by hash, and the resolver should refuse a plan whose source it cannot verify.
+A manifest that suddenly points at an unknown host should fail closed, not fall back to downloading whatever it was handed.
+
+Execution is a separate step.
+The resolver never runs anything on its own.
+It produces a plan, the person approves it, and an installer runner such as Install Coordinator executes it with the scope the plan stated.
+That is the opposite of `curl | sh`, where detection, download, and execution happen in one breath with whatever privileges the shell has.
+
+== What I would test before calling this a standard
+
+I do not know yet whether this should be a standard, a convention, or just a good shared tool.
+A few questions would settle that, and each one is testable.
+
+Who owns the vocabulary?
+Rust triples, Go's `GOOS` and `GOARCH`, `os-release`, winget's architecture names, and Python's wheel tags already exist and have users.
+The descriptor should map between them rather than add a sixth spelling, and I want to see whether one mapping table can cover all of them without losing information.
+
+Which architecture does a resolver honor by default, the machine's or the process's?
+For a native app the answer is probably the machine's.
+For a plugin that has to load into an emulated host, it is the process's.
+I would like to find out whether a single default is safe or whether the request has to say which one it means.
+
+How does preference get recorded, and who respects it?
+If I tell my descriptor that apps come from Flatpak first, I want installers and my coding agents to honor that.
+The format is the easy part.
+Getting tools to read the field instead of guessing is the hard part.
+
+What about machines inside machines and machines next to this one?
+WSL, containers, and remote development hosts are all places someone might mean to install into.
+A descriptor may need to describe a target other than the computer running the resolver.
+
+How do you start without everyone agreeing first?
+The descriptor tool can generate its output from the probes that exist today, and a converter can build resolution manifests from existing winget, Homebrew, and Flatpak metadata, so no publisher has to write anything new to be resolvable.
+If the idea only works once every vendor adopts it, it will not work.
+
+How big is the fingerprint, really?
+Before anything leaves a machine, I want to measure how identifying the coarse server-side fields are across real machines, and cut any field that narrows the crowd more than it helps pick a file.
+
+The first experiment is small.
+Build `platonic describe`, write one resolution manifest for DevCentr, and resolve it on Windows, macOS, Ubuntu, and Alpine.
+If the Rundock button really does shrink to _resolve, show, hand off_, the idea has earned a longer conversation.
+If it does not, I will have learned exactly which part of the guess refuses to go away.
+
+ifndef::page-context-active[]
+[.page-context.page-context-footer]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]

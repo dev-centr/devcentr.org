@@ -1,0 +1,185 @@
+= Every install button starts with a guess
+:author: Ryan Johnson
+:description: Before an app can install anything for you, it has to work out which operating system, CPU, Linux distribution, and package manager you have. Every app writes that guess from scratch. Browsers introduce themselves to web servers in every request, but computers still have no way to introduce themselves to an installer.
+:revdate: 2026-11-29
+:keywords: blog, installers, package managers, platform detection, User-Agent, winget, Homebrew, apt, os-release, cross-platform, devcentr
+:page-audience: Developers who ship desktop apps, command-line tools, or install scripts that have to work on more than one operating system
+:page-usage-context: Thinking-in-public essay on the DevCentr blog
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=grok-bot
+:page-last-edited: 2026-11-29
+:page-status: Draft
+
+If you have ever shipped a program to people on more than one operating system, you have written a small, fragile routine that everyone else has also written.
+It asks the computer what it is.
+Windows, macOS, or Linux?
+Intel or ARM?
+Which Linux, and is it built on glibc or musl?
+Is `winget` here, or `brew`, or `apt`?
+Is this person allowed to install for the whole machine, or only for themselves?
+Then it turns the answers into one download link or one install command and hopes.
+
+My claim is that this guess should not be every app's job.
+A web browser tells a server what it is in every request it sends.
+A computer has no equivalent it can hand to an installer, so every installer interrogates the machine from scratch, and each one gets it wrong in its own way.
+
+== One button
+
+I noticed this while designing a single button.
+
+I am building Rundock, a small desktop tool that keeps track of the dev servers and other programs my coding agents start on my machine.
+Each running program gets a card.
+Clicking a card opens a details page with the program's icon, its name, and its local URL along the top.
+On the right of that row I wanted one more button: *Open in DevCentr*, which jumps to the same project inside DevCentr, the larger desktop app Rundock is meant to plug into.
+
+Then the obvious follow-up: what should the button do when DevCentr is not installed?
+Offer to install it, of course.
+Show a short invitation, a link to the website, and an *Install* button that does the right thing for whatever computer you happen to be on.
+
+I started writing down what "the right thing" meant, and the note kept growing.
+
+On Windows, look for `winget`.
+If it is missing, maybe look for Scoop or Chocolatey, but only if the person actually uses them.
+Decide whether to install for the current user or for every user, and find out whether we are allowed to ask for administrator rights.
+
+On macOS, look for Homebrew, and remember that `brew` lives under `/opt/homebrew` on Apple silicon and under `/usr/local` on Intel Macs.
+
+On Linux, read `/etc/os-release`.
+Map Ubuntu and Debian to `apt`, Fedora to `dnf`, Arch to `pacman`, Alpine to `apk`.
+Then work out whether a distribution package even exists, or whether to fall back to Flatpak, an AppImage, or a tarball, and which tarball.
+
+If nothing matches, send the person to the download page and let them figure it out.
+
+About twenty lines into that note I stopped, because I had written it before.
+Not for this app.
+For an install script two years ago, for a build tool before that, and in my head every time I have stood in front of a GitHub releases page reading file names like `linux-amd64`, `Linux_x86_64`, and `x86_64-unknown-linux-musl` and wondering which one was meant for me.
+
+I described the note to the AI assistant I was working with and said, half joking, that platforms should have to introduce themselves the way browsers do.
+It took the joke seriously.
+It laid the problem out more cleanly than I had: every app and install script reimplements the same detection, then maps the answers onto its own private download matrix, and none of that work is shared.
+That summary is what this post is about.
+The proposal gets its own post.
+
+== What a browser gets to skip
+
+Every HTTP request a browser sends carries a `User-Agent` header, a line of text that names the browser, its version, and the operating system under it.
+Next to it travel headers like `Accept` and `Accept-Language`, which say what kinds of content the browser can handle and which languages the person reads.
+The server reads those headers and picks a response.
+That is content negotiation, and it is why a download page can greet you with a big *Download for macOS* button without asking.
+
+Even on the web, the introduction is shakier than it looks.
+The `User-Agent` string is famously full of lies told for compatibility; nearly every browser still opens it with `Mozilla/5.0`.
+Browsers on Apple silicon Macs still report `Intel Mac OS X` in it, because changing that string broke too many sites.
+So the download page knows you are on a Mac but cannot tell from that header alone whether you need the ARM build or the Intel one.
+Chromium-based browsers added User-Agent Client Hints partly to fix this, with headers such as `Sec-CH-UA-Platform` and `Sec-CH-UA-Arch` that a server has to ask for explicitly.
+
+Still, the browser at least shows up with a name tag.
+Step outside the browser, into a shell script or an app's own *Install* button, and there is no name tag at all.
+The program has to go looking.
+
+== Asking the machine is harder than it sounds
+
+The first problem is vocabulary.
+`uname -m` prints `x86_64` on Linux and macOS Intel, `aarch64` on ARM Linux, and `arm64` on Apple silicon.
+Go calls the same Intel CPUs `amd64`.
+Rust calls them `x86_64` and wraps them in a target triple like `x86_64-unknown-linux-gnu`.
+Windows reports `AMD64` in `PROCESSOR_ARCHITECTURE`.
+Every project that publishes binaries picks one of these spellings for its file names, and every installer has to translate.
+
+The second problem is that the machine can answer truthfully and still mislead you.
+Run a shell under Rosetta 2 on an Apple silicon Mac and `uname -m` says `x86_64`, because the shell itself is an Intel program being translated.
+You have to ask `sysctl` whether the process is translated to learn the real CPU.
+An x64 program running under emulation on Windows on ARM sees an `AMD64` architecture unless it calls a newer API such as `IsWow64Process2`.
+The question was never just "what CPU is this?"
+It was "what CPU is this, and what CPU is the thing asking?", and most scripts only ask the first half.
+
+The third problem is Linux itself.
+`/etc/os-release` is a genuinely good standard: it gives you an `ID` such as `ubuntu` or `fedora` and an `ID_LIKE` field that names the family a derivative descends from.
+A script that only checks `ID` will send a Linux Mint or Pop!_OS user to the download page even though `apt` is sitting right there.
+Under the distribution sits the C library.
+Alpine uses musl instead of glibc, and a glibc binary copied onto Alpine fails with a "not found" error for a file you can see in the directory listing.
+Even among glibc systems, an older distribution can lack the glibc version a binary was built against.
+Python encodes this in wheel tags like `manylinux_2_17_x86_64`, a promise about the oldest glibc the wheel accepts.
+
+The fourth problem is that presence is not preference.
+Finding `choco` on a Windows machine tells you that some tool once installed Chocolatey.
+It does not tell you the person wants new software installed through it.
+A Mac with Homebrew might belong to someone who manages everything through Nix.
+A Linux desktop might have `apt` and Flatpak and an owner with strong opinions about which one apps should come from.
+That preference lives in the person's head, and no amount of probing finds it.
+
+The fifth problem is permission.
+Installing for one user and installing for the whole machine are different operations with different paths, different prompts, and different consequences.
+`winget` manifests record a `Scope` of user or machine for exactly this reason.
+Scoop installs per user by design.
+On Linux, the system package manager usually means `sudo`.
+An install button has to know which of these it is allowed to attempt before it triggers a password prompt the person did not expect.
+
+And then there are the machines inside machines.
+A Linux shell under WSL reports a kernel string containing `microsoft`, and an installer running there has to decide whether you meant to install into Linux or into the Windows host around it.
+A container may have no package manager at all, or one that was never meant to be used at runtime.
+
+None of these problems is hard on its own.
+Together they are a few hundred lines of shell or a few hundred lines of application code, and they have to be right on machines the author has never seen.
+
+== Every ecosystem already solved its own slice
+
+The frustrating part is that this has been solved many times, just never once.
+
+Inside Python, `pip` describes the machine with compatibility tags and picks the matching wheel.
+Inside Rust, a target triple names the platform, and `rustup` installs the matching toolchain.
+Inside Go, `GOOS` and `GOARCH` do the same job.
+Homebrew picks a prebuilt bottle keyed by macOS release and CPU.
+`winget` picks an installer entry by architecture and scope.
+Node.js programs read `process.platform` and `process.arch`.
+
+Each of these works well inside its own walls, in its own vocabulary.
+The moment one program wants to install a different program, not a library in its own language, it has to stand in the gap between all of them.
+That gap is where the `curl | sh` installers live.
+`rustup`'s shell installer, a widely copied example, spends hundreds of lines working out the platform before it downloads anything.
+Tools such as `eget` exist entirely to guess which release asset matches your machine by matching file names against your OS and CPU.
+They are good tools.
+They are also proof that nobody can simply ask.
+
+== What the guess costs
+
+The person at the keyboard pays first.
+A wrong guess means the wrong download, an install that fails with an error unrelated to the real cause, or the fallback that every detection routine eventually reaches: a download page that hands the hardest decision to the person least equipped to make it.
+
+The developer pays next.
+Detection code rots.
+Apple silicon, Windows on ARM, new distribution releases, and new package managers each broke someone's assumptions in the last few years, and each fix was made separately in thousands of scripts.
+I do not want Rundock to carry a copy of that code, and I do not want DevCentr, its installer, and every tool around them to each carry their own slightly different copy either.
+
+Security pays quietly.
+A detection script that ends in a download and an install is code you run with whatever privileges you have, written by someone guessing at your machine.
+The less of that guessing every app has to do on its own, the less surface there is to get wrong.
+
+My coding agents pay too, in a smaller way.
+Every fresh agent session that needs to install something starts by running `uname`, reading `os-release`, and checking for package managers, rebuilding knowledge the machine could have stated once.
+
+== The missing piece is a contract, not another library
+
+It would be easy to conclude that the answer is one more detection library, a really good one.
+I do not think that is enough.
+A library still has to be bundled into every app, in every language, and kept current in each of them.
+What the web has and the desktop lacks is a contract: the client describes itself in a shared format, and the other side chooses based on that description.
+
+The web also shows how that contract goes wrong.
+The `User-Agent` string became a fingerprinting tool for trackers and a pile of compatibility lies, which is why browsers froze much of it and moved toward hints a server has to request.
+A computer that describes itself to installers would be handing over far more than a browser does: its exact OS version, its CPU, its libc, which package managers it has, and what its owner is allowed to do.
+That description has to be designed with those lessons built in from the first draft, not bolted on later.
+
+So the Rundock button will ship with the long note for now.
+I would like it to be the last time I write that note.
+In the companion post, link:/blog/2026-11-29-a-user-agent-for-your-computer[A User-Agent for your computer], I sketch what the contract could look like, which I am calling the Platonic protocol: a machine that describes itself once, an install handoff that reads that description instead of probing, and the privacy and trust rules that would have to hold before anyone should adopt it.
+
+ifndef::page-context-active[]
+[.page-context.page-context-footer]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]

@@ -1,0 +1,228 @@
+= When code review moves to localhost
+:author: Ryan Johnson
+:description: When coding agents stop pushing every change, the pull request page stops being where you review. The review happens on localhost, among identical node.exe processes, folder servers, app windows, and CLI runs. A look at what that review surface needs: a declared name for each running thing, a list of who is watching it, a push button that hands back to an agent, and permission to sit idle without being killed.
+:revdate: 2026-11-29
+:keywords: blog, AI agents, local-first, dev servers, git worktrees, Rundock, memory, scale-to-zero, Tauri, D programming language, devcentr
+:page-audience: Developers who review coding-agent work on their own machine before anything is pushed
+:page-usage-context: Thinking-in-public essay on the DevCentr blog
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=grok-bot
+:page-last-edited: 2026-11-29
+:page-status: Draft
+
+For years, reviewing someone else's change meant opening a pull request.
+The page told you which branch you were looking at, who had asked for review, which checks had passed, and where the preview deployment lived.
+Then I asked my coding agents to stop pushing every change, because a push is a public act and most agent work is not ready to be public.
+The review step did not disappear.
+It moved onto my own machine, and my machine has none of the things the pull request page used to hand me.
+
+What it has instead is Task Manager.
+I open the Details tab, sort by name, and the list fills with `node.exe`.
+Each row looks like the one above it.
+Widen the Command line column and the rows still end in the same few words: `vite dev`, `next dev`, `vite dev`.
+Somewhere among them is a folder server an agent started to show me a rebuilt documentation site.
+Behind another window is a desktop app an agent launched to show me a fix.
+In a terminal I closed an hour ago was the CLI run that proved a bug was gone, and I no longer remember which folder it ran in or what the command was.
+One of these is the thing an agent wants me to approve.
+I cannot tell which.
+
+My claim is simple to state and annoying to build.
+*Once review moves to localhost, localhost needs what the pull request page gave us for free: a declared name for each running thing, a list of who is watching it, a push button that knows who should do the pushing, and a way to sit idle without either eating the machine or being killed behind your back.*
+Everything below is me working out what that takes.
+I am calling the result Rundock, on a simple rule: if it runs, it can dock there.
+
+== The folder is not the project
+
+The obvious way to name a running dev server is to look at where it was started.
+Find the process, read its working directory, walk up to the nearest `package.json` or `.git`, and call the server by that folder's name.
+Most dashboards and most quick scripts do exactly this, and for a single project in a single checkout it works.
+
+It stops working the day you keep two variants of one product.
+I have a project that lives as `FTN-solid` and `FTN-nextjs`: the same idea built twice, once on SolidStart and once on Next.js, so I can compare them honestly.
+A folder heuristic sees two unrelated projects.
+A `package.json` heuristic may see two packages with the same name.
+Neither one knows the sentence I actually need on the card, which is _FTN, Solid variant_.
+
+Git worktrees break the heuristic from the other side.
+A worktree is a second checkout of the same repository in another folder, on another branch.
+Agents love them, because two agents can work on two branches without fighting over one checkout.
+Now the folder name is whatever the worktree was called, the repository is the same, and the branch is the only thing that tells the running copies apart.
+A dashboard that reads the folder will show you `fix-nav` and `main` as if they were different products, or show you two cards both called `FTN` and leave you to guess.
+
+The port does not help either.
+Port 5173 was the Solid variant this morning and a docs site this afternoon.
+A browser tab pinned to `localhost:5173` happily shows the wrong app after a restart, and an agent with a hard-coded port tests the wrong one with full confidence.
+And the desktop app and the CLI run never had a port in the first place.
+
+So the identity has to be declared, not inferred.
+The thing that starts the process should say, in plain fields: this is project `FTN`, variant `solid`, worktree `fix-nav` on branch `fix/nav-overflow`, and this is its icon.
+A project can keep those fields in the config file it already has, and a command line can pass them directly.
+Inference can still fill gaps, but a card should say when its name was guessed, the same way you would want a reviewer to say "I think" when they are not sure.
+
+== Agents start servers the way people open tabs
+
+The second problem is that nobody owns the list.
+
+An agent that needs to check its work runs `pnpm dev`.
+It does not know that another chat started the same server an hour ago, so it starts a second one on the next free port.
+If it hits a port conflict, it may decide the polite thing is to kill whatever is holding the port, which is how a preview vanishes in the middle of a review.
+Worse, an agent that needs a different branch will sometimes check that branch out in the main working tree, under a server that another agent, or I, was still using.
+
+None of this is malice.
+The agent simply has no way to ask the machine what is already running, who started it, and who is still relying on it.
+
+The pull request had an answer for that too: reviewers.
+A change knew who had asked to see it, and it remembered them after they closed the tab.
+A running instance should do the same.
+When an agent starts or reuses one, it joins that instance's subscriber list with the harness it runs in and the chat it belongs to.
+The list keeps every name until I destroy the instance myself.
+What changes is each subscriber's status: _connected_ while that chat is alive and checking in, _disconnected_ when it goes quiet.
+
+That one list changes the agent's options.
+It can reuse a server that is already up for its branch instead of starting a duplicate.
+It can see that `main` has three subscribers and start a separate worktree server for its own branch instead of switching the branch underneath them.
+And it changes mine.
+An instance whose subscribers have all disconnected moves into an _Unused_ section on my screen.
+It is not killed.
+The agent that started it may come back tomorrow, and the decision to throw it away belongs to me, not to a timer.
+
+== The push button belongs to an agent
+
+The pull request page ended with a merge button.
+A local review should end with a push button, and the interesting question is who presses it.
+
+Not the dashboard.
+A push from a local-first workflow is rarely a bare `git push`.
+The branch may need a rebase onto work another agent landed this morning, a conflict may need judgment, and my own rules about commit messages and changelogs live in the agent's context, not in a status panel.
+The chat that did the work is the right place to finish it.
+
+So the Push button on an instance does not push.
+It marks the instance _push-waiting_ and offers a push lock to one subscriber at a time.
+The first offer goes to the connected subscriber that was active most recently, because that chat is the one most likely to still hold the context.
+If that chat does not claim the lock, or claims it and fails, the offer moves to the next connected subscriber.
+One agent pushes, the others see that the lock is taken, and I approve the result in the chat where the reasoning happened.
+
+== What already exists
+
+None of the pieces here are new, and some of the existing tools are very good.
+What I could not find is one that holds all of them at once.
+
+https://portless.sh/[Portless] is the closest to the identity problem.
+It runs a local HTTPS proxy, hands each dev server a free port through `PORT`, and gives it a stable name such as `myapp.localhost`.
+It even notices linked git worktrees and puts the branch in a subdomain, so `fix-ui.myapp.localhost` and `myapp.localhost` can run side by side.
+It ships an agent skill and an MCP server that lists routes.
+What it does not try to be is a registry of who is relying on each server, a home for desktop apps and CLI runs, or a way to put idle servers to sleep.
+
+https://github.com/puma/puma-dev[puma-dev] solved the sleeping half a decade ago for Ruby apps.
+You request `myapp.test`, puma-dev boots the app if it is not running, holds the request until the app answers, and shuts the app down after fifteen idle minutes.
+That wake-on-request behavior is exactly right, minus the Rack-only scope.
+Caddy and Traefik are excellent proxies with dynamic routing and local certificates, but they route traffic; they do not start, stop, or name processes.
+
+https://tilt.dev/[Tilt] and the https://aspire.dev/dashboard/overview/[Aspire dashboard] are the best dashboards in the space.
+Tilt already treats a long-running server and a one-shot command as the same kind of resource in one UI, which is the right instinct.
+Aspire shows resources next to their logs and traces, and its standalone mode is a fine OpenTelemetry viewer for any language.
+Both, though, describe one project's world from that project's own config file.
+They are not a machine-wide list that many projects, many worktrees, and many agents write into.
+
+PM2, Foreman, Overmind, and Process Compose are process managers.
+PM2 is the closest to a machine-wide registry, with one daemon, one list, and a CLI.
+Process Compose adds readiness probes, a REST API, and a terminal UI.
+Their names are free strings, though, and none of them knows what a variant or a worktree is, or who asked for a process.
+
+Underneath all of these sits the operating system's own on-demand trick.
+systemd socket activation and launchd hold a listening socket on a service's behalf and start the service on the first connection.
+It is the cleanest wake-on-request design there is, and dev servers mostly cannot use it, because Vite and Next.js want to open their own port.
+So a proxy in front, puma-dev style, is the practical form of the same idea, and it works on Windows, which has no general equivalent.
+
+== Why the kernel will not share your heaps
+
+Ten copies of `node.exe` feel like they ought to share memory, and some of it they do share.
+
+The executable itself is mapped from disk.
+Every Node process on the machine uses the same physical pages for that code, and the same goes for shared libraries.
+Windows also has memory combining, which periodically scans private pages and merges any that are byte-for-byte identical, with copy-on-write if one side later changes.
+Linux has kernel samepage merging, which does the same for memory a process opts in to, and since kernel 6.4 a process can opt in for everything at once.
+
+The trouble is what a dev server's memory is actually made of.
+Most of it is a JavaScript heap: objects full of pointers to other objects.
+Two processes running the same bundler build the same module graph, but they allocate it at different addresses, in a different order, and the garbage collector keeps moving it.
+A page that differs from its twin by one pointer is not a duplicate.
+The JIT compiles hot functions into each process's own code pages, on its own schedule.
+The bundler's module graph, transformed source, and source maps are built fresh in each process.
+The shared executable is a small slice of each process; the private heap is most of it, and nothing in the kernel will fold the heap of one server into another.
+
+That is the honest conclusion: you cannot dedup your way out of five idle dev servers.
+The memory comes back only when an idle server stops holding it.
+
+== Idle without being killed
+
+Browsers already taught everyone the right behavior.
+Chrome's Memory Saver and Edge's sleeping tabs keep an idle tab in the tab strip, with its title and icon, while the page itself gives its memory back.
+Click the tab and it reloads.
+Nobody thinks the tab was closed.
+
+An instance in the Unused section can work the same way, and the gentlest version does not stop anything.
+Rundock can freeze it: suspend its processes and ask the operating system to page their memory out.
+Windows can trim a suspended process's working set, and Linux can push a sleeping process's pages out with `process_madvise`.
+The process is still there, the bundler's warm cache survives, and thawing takes seconds instead of a full rebuild.
+The card keeps its name, icon, branch, and a last screenshot, marked as asleep.
+
+Stopping the process outright is the step further, and it stays a choice I make.
+A stopped instance keeps its card, its subscriber list, and its last screenshot, so waking it is one click or one request.
+For servers, the request can do the waking: a small proxy that owns the stable `*.localhost` name holds the first request, starts or thaws the server, waits for it to answer, and forwards it, the way puma-dev does.
+
+The one honest caveat is time.
+A frozen file watcher may miss the edits an agent made while it slept, so an instance that wakes into a working tree that moved on should restart rather than serve something stale.
+
+== Where Rundock stops
+
+It would be easy to let this grow into a test lab.
+Once every server, folder server, app session, and CLI run sits in one list, the next idea is a place to build servers from chosen inputs, drive them, and launch whole suites against them.
+That is a real tool, and it deserves its own design.
+I am keeping it out of Rundock on purpose and putting it on DevCentr's roadmap as a separate Testbench, which will talk to the same engine when it arrives.
+
+Rundock stays the dock: it knows what is running, who it belongs to, and who should push it.
+A one-shot run still gets a card, because "I already ran that CLI in the right folder, with the right flags" is exactly the kind of fact I lose.
+The card remembers the command and the folder, shows the output and the exit status, and says when the working tree has changed since it ran.
+That is enough to stop me retyping `cd` ten times, and small enough to leave the lab to the tool built for it.
+
+== The shape I am building toward
+
+The design follows from refusing to let any one window own the truth.
+
+At the center is a headless engine written in D.
+It holds the list: every instance, its declared identity, its subscribers and their status, its state, its last screenshot.
+That list lives in a session file that survives every process, so the engine can restart, and so can anything that displays it, without losing a card.
+The engine has no window of its own.
+It speaks a small, versioned local API: a named pipe on Windows and a Unix socket elsewhere for commands, local HTTP for anything that prefers it, and a live event stream that pushes every change in state as it happens.
+A D client library wraps that API, so other programs can talk to the engine without shelling out to a command line.
+
+Everything with a screen is a thin client of that stream.
+The first one is the Rundock desktop app, built on Tauri: a home grid of cards, each with its icon or a plain fallback, a state badge, a pill for the variant and worktree, and the instance's URL along the bottom.
+Clicking a card does not launch anything.
+It opens the instance's status page: who launched it, which subscribers are connected or disconnected, how long it has been running, the live output, and the log file when there is one.
+Opening the site is a separate button, because looking at an instance and touching it are different acts.
+DevCentr is the second client, showing the same status as small indicators on its own project grid, and every status page has a way to jump there.
+A tray icon can be a third, and an agent's CLI is a fourth.
+None of them owns the instances.
+If I decide in a year that the grid belongs in a different UI engine, I replace one client and the engine never notices.
+The desktop app will ship with the engine inside it, and the engine will also ship on its own, for machines that never need a window.
+
+The agent CLI follows the link:https://docs.opensh.org/open-shell-org/standard-service-manager/[OpenShellOrg service-manager standard], which covers any program that can run more than once.
+Starting a server detaches by default and prints its short id, how to stop it, and where its log is.
+Listing shows every instance and which terminal spawned it.
+On top of that sit the commands agents actually need: _is there an instance for this project, variant, and branch?_, _subscribe me to it_, _start one in its own worktree if there is not_, and _is there a push lock waiting for me?_
+
+I have not written the engine yet.
+I have written down the fields a card needs, the order in which an icon gets found, and what an agent must ask before it is allowed to start a server.
+The next step is the smallest version that would have saved me this afternoon: one list, one command that answers _is it already running?_, and one grid that tells the Solid variant from the Next.js one at a glance.
+
+ifndef::page-context-active[]
+[.page-context.page-context-footer]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
