@@ -27,7 +27,7 @@
     <link>https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api</link>
     <guid isPermaLink="true">https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api</guid>
     <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
-    <description>CUDA, WebGL, and VA-API answer three different requests. The confusion starts when a README treats them as rival ways to say &quot;use the graphics card.&quot;</description>
+    <description>CUDA, WebGL 2, WebGPU, Vulkan, and VA-API are not rival switches for &quot;use the graphics card.&quot; They answer three different jobs -- drawing, compute, and video -- behind layers of translators.</description>
     <category>blog</category>
   </item>
   <item>

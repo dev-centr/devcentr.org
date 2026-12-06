@@ -3,6 +3,13 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-05
+
+=== GPU API essay rewrite
+
+* Rewrote link:https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api[Your GPU is not a single API] with full scene-and-explanation prose, first-class WebGPU coverage, and updated links to the three-part GPU programming series, lookup reference, and browser tutorial in General Knowledge.
+* Detail: xref:changelog-details/2026-12-05 - gpu-api-essay-rewrite.adoc[GPU API essay rewrite].
+
 == 2026-12-03
 
 === Identity document

@@ -1,0 +1,10 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== GPU API essay rewrite
+
+* Rewrote `content/blog/2026-12-01-your-gpu-is-not-a-single-api.adoc` (*Your GPU is not a single API*) to replace the terse first draft with scene-and-explanation blog prose and first-class WebGPU coverage.
+* Updated outbound docs links to the rewritten General Knowledge series: *GPU programming*, *Graphics programming*, *GPU compute*, *GPU API lookup*, and *Draw a triangle and run a compute shader*.
+* Rebuilt `src/lib/blog-posts.generated.json`, `public/blog/rss.xml`, and `public/blog/atom.xml` for the updated essay.
