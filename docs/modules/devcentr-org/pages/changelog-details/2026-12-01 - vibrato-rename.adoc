@@ -1,0 +1,29 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== DevCentr Vibrato rename
+
+Commit `7844c86` rebrands the flagship Development Orchestration Suite from **Orchestrator** to **DevCentr Vibrato** and moves the product sheet to `/vibrato`.
+
+=== Routes
+
+* **Canonical:** `src/routes/vibrato.tsx` — product hero, WinGet install line, `DownloadCta` wired to `dev-centr/vibrato` releases, capability grid.
+* **Legacy:** `src/routes/orchestrator.tsx` — `window.location.replace("/vibrato")` plus a short fallback link for no-JS clients.
+* **Prerender/sitemap:** Both `/vibrato` and `/orchestrator` are in `scripts/site-routes.mjs` `STATIC_ROUTES`. The legacy route prerenders the noindex redirect shell in `orchestrator.tsx`; `/vibrato` is the canonical product sheet in the sitemap.
+
+=== Site-wide copy
+
+Updated references across the marketing shell:
+
+* Homepage hero and ecosystem diagram (`src/routes/index.tsx`, `src/components/site-map.tsx`)
+* Footer product link (`src/components/site-footer.tsx`)
+* Apps catalog entry (`src/lib/apps-catalog.ts` — id `vibrato`, href `/vibrato`)
+* Extensions store, demos, stack advisor, help issues URL, and status probes (`dev-centr/vibrato` / `/vibrato`)
+
+Download URLs in `src/lib/product-downloads.ts` now point at the `vibrato` GitHub repo (`Vibrato-windows-x64-setup.exe` / `.zip`).
+
+=== Historical changelog entries
+
+November 2026 changelog detail pages still describe **Orchestrator** and `/orchestrator` as they read at launch time. See xref:changelog-details/2026-11-21 - orchestrator-on-the-org-site.adoc[Orchestrator on the org site] for that rollout.
