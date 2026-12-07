@@ -3,6 +3,15 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-07
+
+=== Vibrato product page polish
+
+* Added the Vibrato mark (`public/apps/logos/vibrato.svg`) and a product screenshot (`public/apps/screenshots/vibrato.png`). The `/vibrato` hero shows the mark; scroll progress tilts the screenshot section with a `rotateX` transform.
+* Pointed the apps catalog logo at the new mark SVG.
+* Mirrored stable release `0.2.3` in `public/updates/vibrato/latest.json`, including SHA-256 on the Windows setup artifact.
+* Detail: xref:changelog-details/2026-12-07 - vibrato-product-page-polish.adoc[Vibrato product page polish].
+
 == 2026-12-05
 
 === GPU API essay rewrite
@@ -35,6 +44,13 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 * Detail: xref:changelog-details/2026-12-02 - compiler-can-skip-your-sentence.adoc[Essay on a compiler that skips the sentence].
 
 == 2026-12-01
+
+=== DevCentr Vibrato rename
+
+* Rebranded the flagship desktop suite from Orchestrator to **DevCentr Vibrato**. The canonical product page is link:https://devcentr.org/vibrato[/vibrato].
+* link:https://devcentr.org/orchestrator[/orchestrator] remains a client redirect for bookmarks and the November 2026 launch news.
+* Updated homepage, footer, solar-system map, apps catalog, extensions store, demos, help, status, and GitHub release downloads (`dev-centr/vibrato`).
+* Detail: xref:changelog-details/2026-12-01 - vibrato-rename.adoc[DevCentr Vibrato rename].
 
 === Essay on the GPU API split
 

@@ -1,0 +1,27 @@
+= 2026-12-07
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Vibrato product page polish
+
+Commits `32b1310` and `c432999` extend the December Vibrato marketing page with dedicated imagery and an update-feed mirror.
+
+=== Mark and screenshot
+
+* `public/apps/logos/vibrato.svg` — product mark shown in the `/vibrato` hero and referenced from `src/lib/apps-catalog.ts`.
+* `public/apps/screenshots/vibrato.png` — Windows home screen used in the screenshot band below the hero.
+
+=== Scroll tilt
+
+`src/routes/vibrato.tsx` measures scroll position relative to the screenshot section and maps it through `tiltFromProgress()` into a `rotateX` transform (starts tipped back, settles upright as the user scrolls). The section uses CSS `perspective` on the stage wrapper.
+
+=== Update feed mirror
+
+`public/updates/vibrato/latest.json` tracks the stable channel:
+
+* `version` `0.2.3`
+* Windows x64 setup and portable artifact URLs under `dev-centr/vibrato` release `v0.2.3`
+* `sha256` on the setup executable (`c727b7ad…0c77e`)
+
+Apps and installers can fetch this file without scraping the marketing page.

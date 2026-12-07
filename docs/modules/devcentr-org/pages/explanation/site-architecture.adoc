@@ -39,11 +39,26 @@ devcentr.org is a **static** SolidStart (Vinxi) application.
 | `/ideas/:slug`
 | Idea pages for catalogue entries with `ideaSlug`
 
+| `/vibrato`
+| DevCentr Vibrato product sheet — mark, WinGet line, GitHub release downloads (`src/lib/product-downloads.ts`), capability list, and scroll-tilt screenshot (`src/routes/vibrato.tsx`)
+
+| `/orchestrator`
+| Legacy alias — client redirect to `/vibrato` for bookmarks and November 2026 news links
+
+| `/extensions`
+| Extensions and rules-template store (browser saves install links; apply inside Vibrato)
+
+| `/demos`, `/demos/rules-templates`
+| Static UI previews (Rules panel in DevCentr Vibrato)
+
 | `/stack-advisor`
 | Interactive stack decision flow (browse + advice modes; SDL from `stack-advisor` repo). `/toolchain-browser` and `/toolchain-advisor` redirect here.
 
 | `/skills`
 | Agent skills catalog (bootstrap-org SDL plus shipped skill inventory). `/templates` redirects here.
+
+| `/themed-svg-studio`
+| Themed SVG authoring demo (`@devcentr/themed-svg`)
 
 | `/resting-lanczos`
 | Image resampling comparison demo. Access trail is Apps / Products / resting-lanczos; “Tooling · Image pipeline” is a topic tag, not a crumb.
@@ -82,4 +97,6 @@ Custom domain `devcentr.org` is configured in the repository's Pages settings.
 * `public/brand/` — SVG logo marks (canonical org assets live in `.github` profile repos)
 * `public/brand/index.html` — human page for brand assets; links to the identity document
 * `public/.well-known/identity.json` — identity document apps fetch (`spec` 1, slots with a `variants` array)
+* `public/apps/logos/`, `public/apps/screenshots/` — catalogue and product-page imagery (for example `vibrato.svg`, `vibrato.png`)
+* `public/updates/vibrato/latest.json` — mirrored stable-channel release metadata for the Windows updater (SHA-256 on setup artifacts)
 * `scripts/` — news/changelog build, advisor and bootstrap-profile sync, SPA fallback, logo rasterize
