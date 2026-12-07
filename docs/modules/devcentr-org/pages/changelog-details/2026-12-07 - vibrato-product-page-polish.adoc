@@ -25,3 +25,7 @@ Commits `32b1310` and `c432999` extend the December Vibrato marketing page with 
 * `sha256` on the setup executable (`c727b7ad…0c77e`)
 
 Apps and installers can fetch this file without scraping the marketing page.
+
+=== Agent and design references
+
+`DESIGN.md` and `SITE-GENERATION-PROMPT.md` now name DevCentr Vibrato at `/vibrato` so site-generation and typography notes match the live routes.

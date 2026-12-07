@@ -8,13 +8,13 @@ Vision and content for the official **DevCentr** organization landing page.
 - **Hosting:** GitHub Pages (static SolidStart build; custom domain)
 - **Organization:** DevCentr / Dev-Centr
 - **Identity:** Cultural resource for developers—with a flagship Development Orchestration Suite (not “just a tool”)
-- **Product:** Orchestrator at https://devcentr.org/orchestrator — DOS
+- **Product:** DevCentr Vibrato at https://devcentr.org/vibrato — DOS (`/orchestrator` redirects)
 - **Mission:** A development path—become a better developer, from 0 to pro
 - **Lab identity:** Lives elsewhere (separate surface), Google-Labs style—not this site’s public title or hero
 
 ## Naming stance
 
-- **Umbrella (product):** Development Orchestration Suite (DOS), named Orchestrator, at `/orchestrator`
+- **Umbrella (product):** Development Orchestration Suite (DOS), branded DevCentr Vibrato, canonical at `/vibrato`
 - **DevOps:** One **facet** of the flagship suite—list it in body pillars; allude in literature; do not brand the org hero as “DevOps GUI”
 - **“Dev OS”:** Optional light mention in body copy for mental association only—never the hero headline
 
@@ -30,9 +30,9 @@ Vision and content for the official **DevCentr** organization landing page.
 
 ## Messaging funnel
 
-1. **org hero (path + outcome):** eyebrow “Developer ecosystem and support”; H1 **DevCentr**; slogan “From first setup to full command.”; body is the writing, catalogs, and support, and points at Orchestrator — **no DevOps or Dev OS in the hero**; primary CTA “Download” → `/orchestrator`
+1. **org hero (path + outcome):** eyebrow “Developer ecosystem and support”; H1 **DevCentr**; slogan “From first setup to full command.”; body is the writing, catalogs, and support, and points at DevCentr Vibrato — **no DevOps or Dev OS in the hero**; primary CTA “Download” → `/vibrato`
 2. **org body:** Four practical ideas including DevOps; light Dev OS association in section lead if useful
-3. **Orchestrator page:** `/orchestrator` — eyebrow “Development Orchestration Suite”, title Orchestrator, “Stop managing tools. Orchestrate ecosystems.” Capabilities stay in the two-column list. The person conducts; the suite orchestrates.
+3. **Vibrato page:** `/vibrato` — eyebrow “Development Orchestration Suite”, title DevCentr Vibrato, “Stop managing tools. Orchestrate ecosystems.” Capabilities stay in the two-column list; product mark and scroll-tilt screenshot below the hero.
 4. **Quiet claims:** Footer / details only when needed—not competing with the path/outcome hero
 
 ## Content pillars
@@ -44,7 +44,7 @@ Vision and content for the official **DevCentr** organization landing page.
 
 ## Links
 
-- https://devcentr.org/orchestrator — flagship product
+- https://devcentr.org/vibrato — flagship product
 - https://docs.devcentr.org — docs
 - /stack-advisor — stack decision (legacy `/toolchain-browser` and `/toolchain-advisor` redirect)
 - https://github.com/dev-centr — org

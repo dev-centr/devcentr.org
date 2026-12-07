@@ -11,7 +11,7 @@ Commit `7844c86` rebrands the flagship Development Orchestration Suite from **Or
 
 * **Canonical:** `src/routes/vibrato.tsx` — product hero, WinGet install line, `DownloadCta` wired to `dev-centr/vibrato` releases, capability grid.
 * **Legacy:** `src/routes/orchestrator.tsx` — `window.location.replace("/vibrato")` plus a short fallback link for no-JS clients.
-* **Prerender/sitemap:** `/vibrato` is listed in `scripts/site-routes.mjs` `STATIC_ROUTES` ( `/orchestrator` is not prerendered as a separate page because it redirects client-side).
+* **Prerender/sitemap:** Both `/vibrato` and `/orchestrator` are in `scripts/site-routes.mjs` `STATIC_ROUTES`. The legacy route prerenders the noindex redirect shell in `orchestrator.tsx`; `/vibrato` is the canonical product sheet in the sitemap.
 
 === Site-wide copy
 

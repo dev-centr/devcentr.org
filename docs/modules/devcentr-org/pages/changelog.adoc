@@ -10,6 +10,7 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 * Added the Vibrato mark (`public/apps/logos/vibrato.svg`) and a product screenshot (`public/apps/screenshots/vibrato.png`). The `/vibrato` hero shows the mark; scroll progress tilts the screenshot section with a `rotateX` transform.
 * Pointed the apps catalog logo at the new mark SVG.
 * Mirrored stable release `0.2.3` in `public/updates/vibrato/latest.json`, including SHA-256 on the Windows setup artifact.
+* Synced `DESIGN.md` and `SITE-GENERATION-PROMPT.md` with the Vibrato route and product name.
 * Detail: xref:changelog-details/2026-12-07 - vibrato-product-page-polish.adoc[Vibrato product page polish].
 
 == 2026-12-05
