@@ -7,14 +7,13 @@
     "windows-x64": {
       "setup": {
         "name": "Vibrato-windows-x64-setup.exe",
-        "url": "https://github.com/dev-centr/vibrato/releases/latest/download/Vibrato-windows-x64-setup.exe",
-        "sha256": ""
+        "url": "https://github.com/dev-centr/vibrato/releases/download/v0.2.3/Vibrato-windows-x64-setup.exe",
+        "sha256": "c727b7ad654fc01885ef349068a8a1d657bbc143344503d8c8d46bac15d0c77e"
       },
       "portable": {
         "name": "Vibrato-windows-x64.zip",
-        "url": "https://github.com/dev-centr/vibrato/releases/latest/download/Vibrato-windows-x64.zip"
+        "url": "https://github.com/dev-centr/vibrato/releases/download/v0.2.3/Vibrato-windows-x64.zip"
       }
     }
-  },
-  "note": "Canonical feed is also published as the GitHub Release asset latest.json (releases/latest/download/latest.json). This marketing mirror is updated with each ship; sha256 fills in after CI attaches the asset."
+  }
 }
