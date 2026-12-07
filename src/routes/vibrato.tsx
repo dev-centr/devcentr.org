@@ -1,4 +1,5 @@
 import { Meta, Title } from "@solidjs/meta";
+import { createSignal, onCleanup, onMount } from "solid-js";
 
 import { DownloadCta } from "~/components/download-cta";
 import { SiteFooter } from "~/components/site-footer";
@@ -32,7 +33,39 @@ const capabilities = [
   },
 ] as const;
 
+/** Map scroll progress of the shot into a rotateX tilt (deg). Starts tipped back, settles upright. */
+function tiltFromProgress(progress: number): number {
+  const p = Math.min(1, Math.max(0, progress));
+  // Ease-out cubic so the last stretch settles smoothly.
+  const eased = 1 - (1 - p) ** 3;
+  return 18 * (1 - eased);
+}
+
 export default function Vibrato() {
+  const [tilt, setTilt] = createSignal(18);
+  let shotRef: HTMLElement | undefined;
+
+  onMount(() => {
+    const update = () => {
+      const el = shotRef;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // 0 when the top of the shot is below the fold; 1 when the shot center reaches mid-viewport.
+      const start = vh * 0.92;
+      const end = vh * 0.45;
+      const progress = (start - rect.top) / (start - end);
+      setTilt(tiltFromProgress(progress));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    onCleanup(() => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    });
+  });
+
   return (
     <main>
       <Title>Vibrato — DevCentr</Title>
@@ -43,10 +76,21 @@ export default function Vibrato() {
 
       <section class="border-b border-border/60">
         <div class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
-          <p class="eyebrow text-primary">Development Orchestration Suite</p>
-          <h1 class="mt-5 max-w-3xl font-display text-4xl font-semibold tracking-tight text-foreground md:text-6xl">
-            DevCentr Vibrato
-          </h1>
+          <div class="flex items-start gap-5 md:gap-7">
+            <img
+              src="/apps/logos/vibrato.svg"
+              alt=""
+              width="72"
+              height="72"
+              class="mt-1 size-14 shrink-0 rounded-[1.1rem] shadow-[0_12px_40px_-18px_hsl(var(--primary)/0.55)] md:size-[4.5rem]"
+            />
+            <div class="min-w-0">
+              <p class="eyebrow text-primary">Development Orchestration Suite</p>
+              <h1 class="mt-5 max-w-3xl font-display text-4xl font-semibold tracking-tight text-foreground md:text-6xl">
+                DevCentr Vibrato
+              </h1>
+            </div>
+          </div>
           <p class="mt-6 max-w-xl font-display text-xl font-medium leading-snug tracking-tight text-foreground/90 md:text-2xl">
             Stop managing tools. Orchestrate ecosystems.
           </p>
@@ -78,6 +122,39 @@ export default function Vibrato() {
               </code>
             </p>
           </div>
+        </div>
+      </section>
+
+      <section
+        class="border-b border-border/60"
+        aria-label="Vibrato product screenshot"
+      >
+        <div
+          ref={shotRef}
+          class="vibrato-shot-stage mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-20"
+          style={{ perspective: "1400px" }}
+        >
+          <div
+            class="vibrato-shot-plane origin-center will-change-transform"
+            style={{
+              transform: `rotateX(${tilt()}deg) translateZ(0)`,
+              "transform-style": "preserve-3d",
+              transition: "transform 80ms linear",
+            }}
+          >
+            <img
+              src="/apps/screenshots/vibrato.png"
+              alt="DevCentr Vibrato home screen with capability cards and update status"
+              width="1280"
+              height="820"
+              class="block w-full rounded-lg border border-border/70 shadow-[0_28px_80px_-36px_rgba(0,0,0,0.65)]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <p class="mt-6 text-center font-mono text-[11px] caps tracking-[0.18em] text-muted-foreground">
+            Current Vibrato · Windows x64
+          </p>
         </div>
       </section>
 

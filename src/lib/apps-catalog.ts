@@ -51,7 +51,7 @@ export const products: CatalogItem[] = [
     name: "DevCentr Vibrato",
     summary: "Our flagship Development Orchestration Suite for managing environments, toolchains, and workspaces.",
     href: "/vibrato",
-    logo: "/brand/logo-on-dark.svg",
+    logo: "/apps/logos/vibrato.svg",
   },
   {
     id: "equivalence-engine",

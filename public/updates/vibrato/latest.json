@@ -1,0 +1,20 @@
+{
+  "name": "DevCentr Vibrato",
+  "version": "0.2.3",
+  "channel": "stable",
+  "releaseNotes": "https://github.com/dev-centr/vibrato/releases/tag/v0.2.3",
+  "artifacts": {
+    "windows-x64": {
+      "setup": {
+        "name": "Vibrato-windows-x64-setup.exe",
+        "url": "https://github.com/dev-centr/vibrato/releases/latest/download/Vibrato-windows-x64-setup.exe",
+        "sha256": ""
+      },
+      "portable": {
+        "name": "Vibrato-windows-x64.zip",
+        "url": "https://github.com/dev-centr/vibrato/releases/latest/download/Vibrato-windows-x64.zip"
+      }
+    }
+  },
+  "note": "Canonical feed is also published as the GitHub Release asset latest.json (releases/latest/download/latest.json). This marketing mirror is updated with each ship; sha256 fills in after CI attaches the asset."
+}
