@@ -100,13 +100,13 @@ You live in the attic. You write `install gh`. The basement is argv. When winget
 [.themed-svg]
 image::https://devcentr.org/news/media/playtime-attic-basement.svg[alt="House: intents in the attic, PlayTime stairs, catalog in the basement"]
 
-PlayTime *sounds* like an OpenShellOrg concern: argv honesty, host identity, not lying about which process you spawned. It might belong there someday. It is being built in `scriptbook` right now. We are not relocating the kitchen mid-service.
+PlayTime *sounds* like a FreeCLI concern: argv honesty, host identity, not lying about which process you spawned. It might belong there someday. It is being built in `scriptbook` right now. We are not relocating the kitchen mid-service.
 
 .Aligned, not moved
 [.themed-svg]
-image::https://devcentr.org/news/media/playtime-sibling-home.svg[alt="PlayTime in the Dev-Centr workshop; dotted maybe-later path to OpenShellOrg"]
+image::https://devcentr.org/news/media/playtime-sibling-home.svg[alt="PlayTime in the Dev-Centr workshop; dotted maybe-later path to FreeCLI"]
 
 The details -- directives, sidecar fields, probe kinds, `--to` must stay a host alias -- live in the docs. This page is the orientation: **intents, not shell translation**. Same book. This computer fills in the verbs.
 
 * link:https://docs.devcentr.org/general-knowledge/latest/explanation/infrastructure/abstract-playbooks.html[Abstract playbooks] (encyclopedia)
-* link:https://github.com/dev-centr/scriptbook[scriptbook] · link:https://docs.opensh.org/shell-architecture/playtime-at-the-shell-boundary.html[PlayTime at the shell boundary]
+* link:https://github.com/dev-centr/scriptbook[scriptbook] · link:https://docs.freecli.org/shell-architecture/playtime-at-the-shell-boundary/[PlayTime at the shell boundary]

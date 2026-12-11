@@ -81,8 +81,8 @@ export function SiteFooter() {
             <a href="https://repolab.dev" class={footLink}>
               RepoLab
             </a>
-            <a href="https://opensh.org" class={footLink}>
-              OpenShellOrg
+            <a href="https://freecli.org" class={footLink}>
+              FreeCLI
             </a>
             <a href="https://dlang-supplemental.github.io" class={footLink}>
               dlang-supplemental

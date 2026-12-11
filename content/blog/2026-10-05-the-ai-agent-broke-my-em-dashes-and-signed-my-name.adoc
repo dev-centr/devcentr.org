@@ -101,7 +101,7 @@ A shell in 2026 that reads a UTF-8 file as a 1990s code page, without a warning,
 It is a trap that agents fall into far more often than humans did, because agents edit through the shell all day and never glance at the result.
 Humans had the editor as a buffer. Agents have stdout.
 
-That is why this is going into the OpenShellOrg standard work as an AI-compatibility concern, not just into my repositories as a hook. OpenShellOrg makes the shell-side case in link:https://opensh.org/news/agents-trust-the-shell-to-read-a-file-correctly.html[Agents trust the shell to read a file correctly], and the normative text lives in the SOS link:https://docs.opensh.org/open-shell-org/standard-design-considerations/[Design Considerations].
+That is why this is going into the FreeCLI standard work as an AI-compatibility concern, not just into my repositories as a hook. FreeCLI makes the shell-side case in link:https://freecli.org/news/agents-trust-the-shell-to-read-a-file-correctly.html[Agents trust the shell to read a file correctly], and the normative text lives in the SOS link:https://docs.freecli.org/freecli/standard-design-considerations/[Design Considerations].
 UTF-8 should be the default for reads, writes, pipes and the console.
 Legacy encodings should be a loud, explicit opt-in.
 And when a decode does go wrong, the shell should say so in a form an agent can parse, instead of handing back garbage that looks like success.

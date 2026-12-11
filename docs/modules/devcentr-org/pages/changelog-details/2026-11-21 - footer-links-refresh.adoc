@@ -1,0 +1,18 @@
+= 2026-11-21
+
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: maintainers
+:page-usage-context: Changelog detail
+:page-orig-author: Antigravity Gemini 4 Neon on behalf of Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Antigravity; model=gemini-4-neon
+
+== Footer links updated
+
+Refreshed all footer navigation groups in `src/components/site-footer.tsx`:
+
+* **Related**: Replaced the old `openshellorg.github.io`, `OSO Docs`, and `OSO GitHub` links with a single OpenShellOrg link to `https://opensh.org`, and pointed `dlang-supplemental` to its site at `https://dlang-supplemental.github.io` instead of GitHub.
+* **Product & Docs**: Added `Orchestrator`, `Demos`, and `Standards`, and separated `Docs`, `News`, `Blog`, and `Changelog` into their own `Docs` column to match the header.
+* **Help**: Added `Discussions`, moved `GitHub` alongside `Slack`, and placed `support@devcentr.org` last.
+
+Contact:: DevCentr.org — support@devcentr.org

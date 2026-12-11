@@ -39,6 +39,38 @@
     <category term="blog"/>
   </entry>
   <entry>
+    <title>When code review moves to localhost</title>
+    <link href="https://devcentr.org/blog/2026-11-29-when-code-review-moves-to-localhost" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-11-29-when-code-review-moves-to-localhost</id>
+    <updated>2026-11-29T12:00:00Z</updated>
+    <summary>When coding agents stop pushing every change, the pull request page stops being where you review. The review happens on localhost, among identical node.exe processes, folder servers, app windows, and CLI runs. A look at what that review surface needs: a declared name for each running thing, a list of who is watching it, a push button that hands back to an agent, and permission to sit idle without being killed.</summary>
+    <category term="blog"/>
+  </entry>
+  <entry>
+    <title>The agent can keep a secret</title>
+    <link href="https://devcentr.org/blog/2026-11-29-the-agent-can-keep-a-secret" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-11-29-the-agent-can-keep-a-secret</id>
+    <updated>2026-11-29T12:00:00Z</updated>
+    <summary>Ask a coding agent to rotate an API token and it will often print the .env file, or wait for you to paste the value into the chat. The secret then lives in the transcript. It does not have to. The agent can decide where a secret goes without ever seeing the bytes.</summary>
+    <category term="blog"/>
+  </entry>
+  <entry>
+    <title>Every install button starts with a guess</title>
+    <link href="https://devcentr.org/blog/2026-11-29-every-install-button-starts-with-a-guess" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-11-29-every-install-button-starts-with-a-guess</id>
+    <updated>2026-11-29T12:00:00Z</updated>
+    <summary>Before an app can install anything for you, it has to work out which operating system, CPU, Linux distribution, and package manager you have. Every app writes that guess from scratch. Browsers introduce themselves to web servers in every request, but computers still have no way to introduce themselves to an installer.</summary>
+    <category term="blog"/>
+  </entry>
+  <entry>
+    <title>A User-Agent for your computer</title>
+    <link href="https://devcentr.org/blog/2026-11-29-a-user-agent-for-your-computer" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-11-29-a-user-agent-for-your-computer</id>
+    <updated>2026-11-29T12:00:00Z</updated>
+    <summary>Browsers tell web servers what they are in every request. Computers have no way to tell an installer what they are, so every app probes the machine itself. A thinking-in-public proposal for the Platonic protocol: a platform descriptor a machine publishes once, an install handoff that turns it into the right package command or binary, and the privacy and trust rules that would keep it from becoming another fingerprint.</summary>
+    <category term="blog"/>
+  </entry>
+  <entry>
     <title>When your website talks like an agent</title>
     <link href="https://devcentr.org/blog/2026-11-21-when-your-website-talks-like-an-agent" rel="alternate"/>
     <id>https://devcentr.org/blog/2026-11-21-when-your-website-talks-like-an-agent</id>

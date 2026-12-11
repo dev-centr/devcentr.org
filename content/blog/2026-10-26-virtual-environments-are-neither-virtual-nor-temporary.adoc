@@ -89,12 +89,12 @@ What is missing is one vocabulary that works across every level, so that a venv,
 == Why a shell cares
 
 I am working on this because of a shell.
-In the OpenShellOrg design, commands register into a hierarchical namespace instead of being found on `PATH`, and a session can add a layer on top of that namespace.
+In the FreeCLI design, commands register into a hierarchical namespace instead of being found on `PATH`, and a session can add a layer on top of that namespace.
 That layer is an overlay in exactly the sense above, and its lifetime is a choice you make out loud: this command, this session, this folder, kept.
 When the shell shows what is attached, it should say "kept overlay: .venv, attached to this session", not "(venv)".
 
 The same vocabulary can drive a single front door - one command that lists and attaches overlays, partitions and guests across every backend, and tells you in these words what it is about to do.
 
 The glossary with all of the terms and the mechanics behind each is at link:https://docs.devcentr.org/general-knowledge/reference/shells/isolation-levels.html[Isolation levels].
-The shell side is at link:https://docs.opensh.org/open-shell-org/concept-command-namespace.html[Command namespace and context requests].
+The shell side is at link:https://docs.freecli.org/freecli/concept-command-namespace/[Command namespace and context requests].
 I would rather argue about these four words now than keep calling a folder "virtual".

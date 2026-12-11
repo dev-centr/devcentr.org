@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "sourceRepository": "https://github.com/openshellorg/shell-architecture",
-  "sourceCommit": "81ce4d46341be304830b1e80cf2c687b9fe47c52",
+  "sourceRepository": "https://github.com/FreeCLI/shell-architecture",
+  "sourceCommit": "2958fdc2158cbca49fa9e148cca03078da9b394d",
   "artifacts": [
     {
       "path": "public/media/diagrams/toolchain-architecture.svg",
       "sourcePath": "docs/modules/ROOT/images/toolchain-architecture.svg",
-      "sha256": "f25178b45ddafe264968bcd8578085343f8b47114ac81955038f6ea4fd4cd0b2"
+      "sha256": "57e97584eba48a3f96a5bce63677fa6a2d620af9c80d1d6e76f720bbefd7075a"
     },
     {
       "path": "public/media/diagrams/toolchain-architecture.host.svg",
       "sourcePath": "docs/modules/ROOT/images/toolchain-architecture.host.svg",
-      "sha256": "b5df5941154e4366ecbc8082ee87fc0b6d0d48e5eda1ce10c9ad98829bc62d68"
+      "sha256": "d922c77e1588470992b8e15840941feb81eafd2d4995d930a1f21a9662f5a364"
     },
     {
       "path": "public/media/diagrams/sibling-ownership.svg",
       "sourcePath": "docs/modules/ROOT/images/sibling-ownership.svg",
-      "sha256": "a0f99fb22e70b943f4483240382b3d5a0441b26e980fdf7691cdad735fe1d381"
+      "sha256": "b781f3d2d8eafb89886378c9d70759422191c993201b85b1a8342abce7124c65"
     },
     {
       "path": "public/media/diagrams/sibling-ownership.host.svg",
       "sourcePath": "docs/modules/ROOT/images/sibling-ownership.host.svg",
-      "sha256": "725351d729d1fd4c6014162dff20cc2f2c17dc4f17beb5731b9a0036d737f5c9"
+      "sha256": "8f8cd34629ce167da14896393498c27eac8dae858566d33f259f7daba0501bcf"
     }
   ]
 }

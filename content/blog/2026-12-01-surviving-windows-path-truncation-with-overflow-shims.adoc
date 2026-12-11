@@ -2,9 +2,9 @@
 :author: Ryan Johnson
 :description: Why putting a canonical shim directory at the top of PATH—paired with an overflow-only auto subfolder managed by Pathman—rescues truncated Windows binaries without breaking where.exe or hijacking higher-priority commands.
 :revdate: 2026-12-01
-:keywords: blog, windows, PATH, truncation, shims, pathman, OpenShellOrg, ibex, cli
+:keywords: blog, windows, PATH, truncation, shims, pathman, FreeCLI, ibex, cli
 :page-audience: Windows developers, CLI authors, installer maintainers, and AI coding harness builders
-:page-usage-context: Deep dive on the DevCentr blog connecting Windows PATH truncation, OpenShellOrg CLI Shims (SH-1..SH-17), and Pathman overflow discovery
+:page-usage-context: Deep dive on the DevCentr blog connecting Windows PATH truncation, FreeCLI CLI Shims (SH-1..SH-17), and Pathman overflow discovery
 :page-orig-author: Ryan Johnson
 :page-last-author: Antigravity (Gemini 4 Neon) on behalf of Ryan Johnson
 :page-last-edited: 2026-12-01
@@ -12,7 +12,7 @@
 Every installer appending its own private folder to Windows `PATH` is an O(N) design failure with a hard ceiling.
 We documented the Windows shell internals behind that ceiling in link:https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/[Windows PATH truncation in AI harnesses], and we argued for honest, shell-visible install contracts in link:https://devcentr.org/blog/2026-09-18-installation-nightmares-and-how-to-avoid-them[Installation nightmares, and how to avoid them].
 
-The long-term fix is the link:https://docs.opensh.org/open-shell-org/standard-cli-shims/[OpenShellOrg CLI Shims standard (`SH-n`)]: stop appending private application directories to `PATH`, and instead register public commands inside one short canonical shim directory (`%USERPROFILE%\.local\bin` for User scope, `%ProgramData%\osh\bin` for Machine scope) using a single immutable signed dispatcher (`osh-shim.exe`) paired with a declarative `.shim.kdl` manifest.
+The long-term fix is the link:https://docs.freecli.org/freecli/standard-cli-shims/[FreeCLI CLI Shims standard (`SH-n`)]: stop appending private application directories to `PATH`, and instead register public commands inside one short canonical shim directory (`%USERPROFILE%\.local\bin` for User scope, `%ProgramData%\osh\bin` for Machine scope) using a single immutable signed dispatcher (`osh-shim.exe`) paired with a declarative `.shim.kdl` manifest.
 
 That solves new installers.
 It leaves two uncomfortable problems on real Windows developer machines:
@@ -20,13 +20,13 @@ It leaves two uncomfortable problems on real Windows developer machines:
 1. **Legacy installers will keep appending to `PATH` for years.** Your `PATH` is already 3,600+ characters long today, and dozens of tools (`tofu`, `gcloud`, `hub`, `dprint`, `synapseq`, `cursor-agent`, language toolchains) already sit past Windows' 2,047-character legacy truncation boundary—or vanish altogether once combined `Machine` + `User` `PATH` crosses `shell32!BuildEnvironmentPath`'s 4,094-character cliff.
 2. **If a shim directory is appended to the end of `PATH`, it gets truncated first.** Earlier versions of our own `register-osh-shim.ps1` and Ibex shim registrar appended `%USERPROFILE%\.local\bin` to the tail of Registry `PATH`—the exact spot legacy shells chop off.
 
-We just updated **Pathman** (`dev-centr/pathman`), **Ibex** (`dev-centr/ibex-install-builder`), the **OpenShellOrg CLI Shims** specification (`SH-1`, `SH-17`), and every conforming installer across our repositories to close both gaps cleanly.
+We just updated **Pathman** (`dev-centr/pathman`), **Ibex** (`dev-centr/ibex-install-builder`), the **FreeCLI CLI Shims** specification (`SH-1`, `SH-17`), and every conforming installer across our repositories to close both gaps cleanly.
 
 == Put the shim directories at the top of `PATH`
 
 If `PATH` is truncated from the right, anything you care about surviving truncation belongs at the **front**.
 
-Every conforming OpenShellOrg CLI Shim installer now creates and promotes **two** short entries to positions `0` and `1` (highest priority) of its scope's Registry `PATH`, deduplicating any lower occurrences and preserving `REG_EXPAND_SZ`:
+Every conforming FreeCLI CLI Shim installer now creates and promotes **two** short entries to positions `0` and `1` (highest priority) of its scope's Registry `PATH`, deduplicating any lower occurrences and preserving `REG_EXPAND_SZ`:
 
 [cols="1,2",options="header"]
 |===
@@ -116,6 +116,6 @@ Instead, we minimize the compromise from three angles:
 == Related
 
 * link:https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/[Windows PATH truncation in AI harnesses] — the OS limits table (`1,024`, `2,047`, `4,094`, `32,767`) and harness auto-repair rules
-* link:https://docs.opensh.org/open-shell-org/standard-cli-shims/[OpenShellOrg CLI Shims (`SH-1`–`SH-17`)] — canonical specification for `<shim-dir>`, `<shim-dir>\auto`, `.shim.kdl`, and overflow discovery
+* link:https://docs.freecli.org/freecli/standard-cli-shims/[FreeCLI CLI Shims (`SH-1`–`SH-17`)] — canonical specification for `<shim-dir>`, `<shim-dir>\auto`, `.shim.kdl`, and overflow discovery
 * link:https://devcentr.org/blog/2026-09-18-installation-nightmares-and-how-to-avoid-them[Installation nightmares, and how to avoid them] — earlier essay on install contracts, Ibex, and shell-visible entrypoints
 * link:https://github.com/dev-centr/pathman[DevCentr Pathman] — Windows `PATH` CLI, overflow shim extender, and standalone Explorer fix

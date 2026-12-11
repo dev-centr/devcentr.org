@@ -6,8 +6,8 @@ import { dirname, join, resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const output = join(root, "public", "media", "diagrams");
 const provenancePath = join(output, "canonical.provenance.json");
-const sourceRepository = "https://github.com/openshellorg/shell-architecture";
-const sourceCommit = "81ce4d46341be304830b1e80cf2c687b9fe47c52";
+const sourceRepository = "https://github.com/FreeCLI/shell-architecture";
+const sourceCommit = "2958fdc2158cbca49fa9e148cca03078da9b394d";
 const files = [
   "toolchain-architecture.svg",
   "toolchain-architecture.host.svg",
@@ -27,11 +27,11 @@ function git(repository, ...args) {
 function findSource() {
   const candidates = [
     process.env.SHELL_ARCHITECTURE_REPO,
-    join(root, "..", "..", "openshellorg", "shell-architecture"),
+    join(root, "..", "..", "freecli", "shell-architecture"),
   ];
   try {
     const common = String(git(root, "rev-parse", "--path-format=absolute", "--git-common-dir")).trim();
-    candidates.push(join(dirname(dirname(dirname(common))), "openshellorg", "shell-architecture"));
+    candidates.push(join(dirname(dirname(dirname(common))), "freecli", "shell-architecture"));
   } catch {
     // Committed checksums are sufficient for ordinary CI.
   }

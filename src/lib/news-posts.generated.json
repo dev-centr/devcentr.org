@@ -113,16 +113,17 @@
     },
     {
       "slug": "2026-07-28-partnership-with-openshellorg",
-      "title": "Partnership with OpenShellOrg",
-      "description": "DevCentr and OpenShellOrg lock the sibling story: toolchain ownership here, shell entrypoint honesty there.",
+      "title": "Partnership with OpenShellOrg (now FreeCLI)",
+      "description": "DevCentr and OpenShellOrg (now FreeCLI) lock the sibling story: toolchain ownership here, shell entrypoint honesty there.",
       "date": "2026-07-28",
       "tags": [
         "news",
+        "FreeCLI",
         "OpenShellOrg",
         "partnership",
         "shell"
       ],
-      "html": "<div class=\"paragraph\">\n<p>DevCentr and OpenShellOrg formalized a sibling partnership: toolchain ownership on the DevCentr side, shell entrypoint honesty on theirs.</p>\n</div>\n<div class=\"paragraph\">\n<p>The split keeps install and development tools from pretending to be the user&#8217;s shell — and keeps the shell from pretending to own the toolchain.</p>\n</div>\n<div class=\"imageblock\">\n<div class=\"content\">\n<img src=\"/media/diagrams/toolchain-architecture.svg\" alt=\"Official entrypoint owns pin resolve, install, re-exec, and lifecycle\">\n</div>\n</div>\n<div class=\"imageblock\">\n<div class=\"content\">\n<img src=\"/media/diagrams/sibling-ownership.svg\" alt=\"DevCentr lifecycle vs OpenShellOrg entrypoint dispatch\">\n</div>\n<div class=\"title\">Figure 1. Sibling ownership</div>\n</div>\n<div class=\"paragraph\">\n<p>Links worth bookmarking: <a href=\"https://openshellorg.github.io/\">OpenShellOrg</a>, <a href=\"https://openshellorg.github.io/open-shell-org/\">their docs</a>, <a href=\"https://docs.devcentr.org/general-knowledge/explanation/infrastructure/toolchain-management.html\">Toolchain Management Pattern</a>, and the alignment page in general-knowledge (Dev-Centr and OpenShellOrg).</p>\n</div>",
+      "html": "<div class=\"paragraph\">\n<p>DevCentr and OpenShellOrg (now FreeCLI) formalized a sibling partnership: toolchain ownership on the DevCentr side, shell entrypoint honesty on theirs.</p>\n</div>\n<div class=\"paragraph\">\n<p>The split keeps install and development tools from pretending to be the user&#8217;s shell — and keeps the shell from pretending to own the toolchain.</p>\n</div>\n<div class=\"imageblock\">\n<div class=\"content\">\n<img src=\"/media/diagrams/toolchain-architecture.svg\" alt=\"Official entrypoint owns pin resolve, install, re-exec, and lifecycle\">\n</div>\n</div>\n<div class=\"imageblock\">\n<div class=\"content\">\n<img src=\"/media/diagrams/sibling-ownership.svg\" alt=\"DevCentr lifecycle vs FreeCLI entrypoint dispatch\">\n</div>\n<div class=\"title\">Figure 1. Sibling ownership</div>\n</div>\n<div class=\"paragraph\">\n<p>Links worth bookmarking: <a href=\"https://freecli.org/\">FreeCLI</a>, <a href=\"https://docs.freecli.org/\">their docs</a>, <a href=\"https://docs.devcentr.org/general-knowledge/explanation/infrastructure/toolchain-management.html\">Toolchain Management Pattern</a>, and the alignment page in general-knowledge (Dev-Centr and FreeCLI).</p>\n</div>",
       "source": "authored",
       "channel": "news"
     },

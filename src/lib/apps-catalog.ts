@@ -94,7 +94,7 @@ export const products: CatalogItem[] = [
     id: "prohelp",
     name: "Prohelp",
     summary: "Structured command-line help library and documentation tooling.",
-    href: "https://github.com/openshellorg/prohelp",
+    href: "https://github.com/FreeCLI/prohelp",
     external: true,
   },
   {

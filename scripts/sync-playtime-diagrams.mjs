@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const root = resolve(import.meta.dirname, "..");
 const mediaDirectory = join(root, "public", "news", "media");
 const provenancePath = join(mediaDirectory, "playtime-diagrams.provenance.json");
-const sourceCommit = "97534371f0da8d81e495cb4cc069704902dbdd69";
+const sourceCommit = "15f09b2882be6aa8000056a405b8688b212c495a";
 const sourceRepository = "https://github.com/dev-centr/scriptbook";
 const names = [
   "playtime-argv",
@@ -25,8 +25,9 @@ const names = [
 const variants = [
   { kind: "standalone-adaptive", suffix: ".svg", source: (name) => `spec/images/${name}.svg` },
   { kind: "host", suffix: ".host.svg", source: (name) => `spec/images/${name}.host.svg` },
-  { kind: "fixed", suffix: ".fixed.svg", source: (name) => `spec/images/fixed/${name}.svg` },
+  { kind: "fixed", suffix: ".fixed.svg", source: (name) => `spec/images/${name}.fixed.svg` },
 ];
+const fixedOnly = new Set(["playtime-two-doors", "playtime-wrong-translator"]);
 const sync = process.argv.includes("--sync");
 const requireSource = process.argv.includes("--require-source");
 
@@ -91,12 +92,13 @@ if (sync) {
   const artifacts = [];
   for (const name of names) {
     for (const variant of variants) {
+      if (fixedOnly.has(name) && variant.kind !== "standalone-adaptive") continue;
       const target = targetPath(name, variant.suffix);
       const content = canonicalArtifact(source, name, variant);
       writeFileSync(target, content);
       artifacts.push({
         name,
-        variant: variant.kind,
+        variant: fixedOnly.has(name) ? "fixed" : variant.kind,
         sourcePath: variant.source(name),
         publicPath: relative(root, target).replaceAll("\\", "/"),
         sha256: sha256(content),
@@ -125,7 +127,7 @@ if (
   throw new Error("PlayTime diagram provenance does not match the pinned canonical source.");
 }
 
-const expected = names.length * variants.length;
+const expected = names.length * variants.length - fixedOnly.size * (variants.length - 1);
 if (provenance.artifacts.length !== expected) {
   throw new Error(`Expected ${expected} provenance records, found ${provenance.artifacts.length}.`);
 }

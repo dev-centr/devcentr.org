@@ -1,0 +1,14 @@
+= 2026-11-21
+
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: maintainers
+:page-usage-context: Changelog detail
+:page-orig-author: Antigravity Gemini 4 Neon on behalf of Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Antigravity; model=gemini-4-neon
+
+== Footer text raised to 12px
+
+The site footer links and group labels in `src/components/site-footer.tsx` were set at `11px` (`text-[11px]`). They now use Tailwind's `text-xs` (`0.75rem`, 12px at default root size) so all footer text stays at or above 12px (with the DevCentr wordmark remaining `text-sm` / 14px).
+
+Contact:: DevCentr.org — support@devcentr.org

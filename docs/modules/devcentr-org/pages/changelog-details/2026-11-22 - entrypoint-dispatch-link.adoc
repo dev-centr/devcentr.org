@@ -1,0 +1,14 @@
+= 2026-11-22
+
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: maintainers
+:page-usage-context: Changelog detail
+:page-orig-author: Antigravity Gemini 4 Neon on behalf of Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Antigravity; model=gemini-4-neon
+
+== Homepage Entrypoint Dispatch link updated
+
+Updated the Entrypoint Dispatch architecture link in `src/routes/index.tsx` from `https://opensh.org/open-shell-org/shell-architecture/entrypoint-dispatch.html` to the canonical docs URL `https://docs.opensh.org/shell-architecture/entrypoint-dispatch/`.
+
+Contact:: DevCentr.org — support@devcentr.org

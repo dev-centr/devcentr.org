@@ -64,7 +64,7 @@ function validateSvg(artifact) {
   }
 }
 
-assert.equal(provenance.artifacts.length, 36, "twelve diagrams must each have three variants");
+assert.equal(provenance.artifacts.length, 32, "twelve diagrams are pinned, with host and fixed variants only where Scriptbook publishes them");
 for (const artifact of provenance.artifacts) validateSvg(artifact);
 assert.equal(semanticProvenance.artifacts.length, 4, "two semantic diagrams must each have two variants");
 for (const artifact of semanticProvenance.artifacts) {

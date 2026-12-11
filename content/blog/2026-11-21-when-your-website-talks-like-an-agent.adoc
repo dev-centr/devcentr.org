@@ -23,7 +23,7 @@ Page after page, we found the same four agent-voice habits sitting right in fron
 
 == 1. Maintainer notes leaking into public UI
 
-Halfway down the homepage sits a diagram explaining how DevCentr and OpenShellOrg split responsibility for language toolchains.
+Halfway down the homepage sits a diagram explaining how DevCentr and FreeCLI split responsibility for language toolchains.
 Before our edit, the public caption right underneath that illustration read:
 
 [quote]
@@ -44,7 +44,7 @@ Once you notice the leak, the fix takes ten seconds:
 
 [quote]
 ____
-Two halves of the same architecture: DevCentr defines toolchain lifecycle policy, and OpenShellOrg owns shell entrypoint dispatch.
+Two halves of the same architecture: DevCentr defines toolchain lifecycle policy, and FreeCLI owns shell entrypoint dispatch.
 ____
 
 The diagram did not change.

@@ -85,12 +85,12 @@ If that mapping is painful, the manifest is lying about what an install *is*.
 Proposal write-up: link:https://docs.devcentr.org/general-knowledge/explanation/architecture/installation/unity-install-layout.html[Unity Install Layout (UIL)].
 Norms checklist: link:https://docs.devcentr.org/general-knowledge/explanation/architecture/installation/installation-norms.html[Installation norms].
 
-== Shell visibility (why OpenShellOrg is in this essay)
+== Shell visibility (why FreeCLI is in this essay)
 
-link:https://openshellorg.github.io/[OpenShellOrg] cares about entrypoint dispatch—pins, re-exec, refusing to let the wrong Node answer when the pin said otherwise.
+link:https://freecli.github.io/[FreeCLI] cares about entrypoint dispatch—pins, re-exec, refusing to let the wrong Node answer when the pin said otherwise.
 That work only succeeds when installs are **honest on the shell boundary**: binaries and shims on `PATH`, registrations that match what landed on disk, undo that does not leave a stale shim pointing at a deleted tree.
 
-DevCentr's toolchain lifecycle story and OpenShellOrg's shell-boundary story are siblings, not duplicates.
+DevCentr's toolchain lifecycle story and FreeCLI's shell-boundary story are siblings, not duplicates.
 We orchestrate pins and health; they stress-test whether the shell can trust what it launches.
 An install layout that hides binaries deep in `%ProgramFiles%` without a stable entrypoint is not "more secure"—it is **invisible**, which makes dispatch guesses and user hacks more likely, not fewer.
 
@@ -115,7 +115,7 @@ Stop asking "where does FHS say?" as the first question.
 Ask **what this install claims**, **who shares those resources**, **how undo works**, and **whether a shell or a graph can find the entrypoint without spelunking**.
 
 If you maintain an installer, write those answers down before the next path flamewar.
-If you are designing storage or dispatch, read UIL alongside connectome-fs and OpenShellOrg's essays—same human problem, different altitude.
+If you are designing storage or dispatch, read UIL alongside connectome-fs and FreeCLI's essays—same human problem, different altitude.
 
 The guide will change when the field teaches us something new.
 So will this page.
