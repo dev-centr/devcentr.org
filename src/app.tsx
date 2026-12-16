@@ -6,6 +6,7 @@ import { Suspense } from "solid-js";
 
 import { SiteHeader } from "~/components/site-header";
 import { ThemeSystemSync } from "~/components/theme-system-sync";
+import { WebMcpBridge } from "~/components/webmcp-bridge";
 
 import "./app.css";
 
@@ -21,6 +22,7 @@ export default function App() {
       />
       <ColorModeProvider storageManager={storageManager} initialColorMode="system">
         <ThemeSystemSync />
+        <WebMcpBridge />
         <Router
           root={(props) => (
             <MetaProvider>
