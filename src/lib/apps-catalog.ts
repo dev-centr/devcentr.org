@@ -277,7 +277,7 @@ export const ideas: IdeaPage[] = [
     repos: [
       {
         name: "equivalence-engine",
-        summary: "Core CLI covering code, filesystem, and CLI install domains.",
+        summary: "Core CLI and integrated GitHub Action covering code, filesystem, and CLI install domains.",
         href: "https://github.com/dev-centr/equivalence-engine",
       },
       {
@@ -299,11 +299,6 @@ export const ideas: IdeaPage[] = [
         name: "equivalence-rules-cli",
         summary: "CLI tool installation catalog used by DevCentr Vibrato.",
         href: "https://github.com/dev-centr/equivalence-rules-cli",
-      },
-      {
-        name: "equivalence-engine-action",
-        summary: "GitHub Action for running adaptations in CI.",
-        href: "https://github.com/dev-centr/equivalence-engine-action",
       },
     ],
   },

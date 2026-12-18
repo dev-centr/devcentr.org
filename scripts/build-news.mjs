@@ -27,8 +27,8 @@ const changelogSources = [
     id: "devcentr",
     label: "DevCentr",
     paths: [
-      join(root, "devcentr", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
-      join(root, "..", "devcentr", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
+      join(root, "vibrato", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
+      join(root, "..", "vibrato", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
     ],
     docsUrl: "https://docs.devcentr.org/platforms/devcentr/changelog/",
   },
@@ -43,13 +43,12 @@ const changelogSources = [
   },
   {
     id: "docs-portal",
-    label: "Docs portal",
+    label: "Org-wide Changelog",
     paths: [
-      join(root, "docs", "docs", "modules", "ROOT", "pages", "activity-log.adoc"),
-      join(root, "..", "docs", "docs", "modules", "ROOT", "pages", "activity-log.adoc"),
+      join(root, "docs", "docs", "modules", "ROOT", "pages", "changelog", "org.adoc"),
+      join(root, "..", "docs", "docs", "modules", "ROOT", "pages", "changelog", "org.adoc"),
     ],
-    docsUrl: "https://docs.devcentr.org/home/activity-log/",
-    kind: "activity-log",
+    docsUrl: "https://docs.devcentr.org/home/changelog/org/",
   },
 ];
 
@@ -102,24 +101,63 @@ function cleanInlineMarkup(line) {
 
 function parseChangelogTimeline(text, source) {
   const entries = [];
-  const re = /^==\s+(\d{4}-\d{2}-\d{2})\s+(?:--|—|–|-)\s+(.+)\s*$/gm;
-  const matches = [...text.matchAll(re)];
-  for (let i = 0; i < matches.length; i++) {
-    const m = matches[i];
-    const date = m[1];
-    const title = m[2].trim();
-    const start = m.index + m[0].length;
-    const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
-    const body = text.slice(start, end).trim();
-    const bullets = body
-      .split("\n")
+  const lines = String(text ?? "").split(/\r?\n/);
+  const reDated = /^==\s+(\d{4}-\d{2}-\d{2})\s+(?:---|--|—|–|-|:)\s+(.+)\s*$/;
+  const reBareDate = /^==\s+(\d{4}-\d{2}-\d{2})\s*$/;
+  const headings = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const m1 = lines[i].match(reDated);
+    if (m1) {
+      headings.push({ lineIdx: i, date: m1[1], title: m1[2].trim(), bare: false });
+      continue;
+    }
+    const m2 = lines[i].match(reBareDate);
+    if (m2) {
+      headings.push({ lineIdx: i, date: m2[1], title: "", bare: true });
+    }
+  }
+
+  const collectBullets = (startIdx, endIdx) =>
+    lines
+      .slice(startIdx, endIdx)
       .map((l) => l.trim())
       .filter((l) => l.startsWith("* "))
       .map((l) => cleanInlineMarkup(l.replace(/^\*\s+/, "")));
 
+  for (let i = 0; i < headings.length; i++) {
+    const h = headings[i];
+    const end = i + 1 < headings.length ? headings[i + 1].lineIdx : lines.length;
+    if (h.bare) {
+      const subs = [];
+      for (let j = h.lineIdx + 1; j < end; j++) {
+        const sm = lines[j].match(/^===\s+(.+?)\s*$/);
+        if (sm) subs.push({ lineIdx: j, title: cleanInlineMarkup(sm[1]) });
+      }
+      if (subs.length) {
+        for (let k = 0; k < subs.length; k++) {
+          const s = subs[k];
+          const subEnd = k + 1 < subs.length ? subs[k + 1].lineIdx : end;
+          const bullets = collectBullets(s.lineIdx + 1, subEnd);
+          entries.push({
+            id: `${source.id}-${h.date}-${slugify(s.title)}`,
+            date: h.date,
+            title: s.title,
+            bullets,
+            sourceId: source.id,
+            sourceLabel: source.label,
+            docsUrl: source.docsUrl,
+            kind: "changelog",
+          });
+        }
+        continue;
+      }
+    }
+    const bullets = collectBullets(h.lineIdx + 1, end);
+    const title = h.title || bullets[0] || `Updates (${h.date})`;
     entries.push({
-      id: `${source.id}-${date}-${slugify(title)}`,
-      date,
+      id: `${source.id}-${h.date}-${slugify(title)}`,
+      date: h.date,
       title,
       bullets,
       sourceId: source.id,
