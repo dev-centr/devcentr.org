@@ -1,19 +1,29 @@
 {
-  "name": "DevCentr Vibrato",
-  "version": "0.2.3",
+  "schema": "devcentr.update-feed/v1",
+  "app": "vibrato",
   "channel": "stable",
-  "releaseNotes": "https://github.com/dev-centr/vibrato/releases/tag/v0.2.3",
-  "artifacts": {
-    "windows-x64": {
-      "setup": {
-        "name": "Vibrato-windows-x64-setup.exe",
-        "url": "https://github.com/dev-centr/vibrato/releases/download/v0.2.3/Vibrato-windows-x64-setup.exe",
-        "sha256": "c727b7ad654fc01885ef349068a8a1d657bbc143344503d8c8d46bac15d0c77e"
-      },
-      "portable": {
-        "name": "Vibrato-windows-x64.zip",
-        "url": "https://github.com/dev-centr/vibrato/releases/download/v0.2.3/Vibrato-windows-x64.zip"
-      }
+  "version": "0.3.3",
+  "buildId": "0.3.3",
+  "publishedAt": "2026-12-19T04:13:43Z",
+  "releaseNotesUrl": "https://github.com/dev-centr/vibrato/releases/tag/v0.3.3",
+  "artifacts": [
+    {
+      "os": "windows",
+      "arch": "x64",
+      "kind": "nsis",
+      "name": "Vibrato-windows-x64-setup.exe",
+      "url": "https://github.com/dev-centr/vibrato/releases/download/v0.3.3/Vibrato-windows-x64-setup.exe",
+      "sha256": "3c2505e043b488b0028ec408db9a1ba04b9b2ea8749f78269070ee51ee5d2890",
+      "size": 8073147
+    },
+    {
+      "os": "windows",
+      "arch": "x64",
+      "kind": "zip",
+      "name": "Vibrato-windows-x64.zip",
+      "url": "https://github.com/dev-centr/vibrato/releases/download/v0.3.3/Vibrato-windows-x64.zip",
+      "sha256": "6eadf6e42ef21029210a653025f0bab618252daddaa5b5608f2530d1a5ece68d",
+      "size": 10782112
     }
-  }
+  ]
 }
