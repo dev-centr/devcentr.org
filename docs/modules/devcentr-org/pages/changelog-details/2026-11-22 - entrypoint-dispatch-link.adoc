@@ -9,6 +9,6 @@
 
 == Homepage Entrypoint Dispatch link updated
 
-Updated the Entrypoint Dispatch architecture link in `src/routes/index.tsx` from `https://opensh.org/open-shell-org/shell-architecture/entrypoint-dispatch.html` to the canonical docs URL `https://docs.opensh.org/shell-architecture/entrypoint-dispatch/`.
+Updated the Entrypoint Dispatch architecture link in `src/routes/index.tsx` from `https://opensh.org/open-shell-org/shell-architecture/entrypoint-dispatch.html` to the canonical FreeCLI docs URL `https://docs.freecli.org/shell-architecture/entrypoint-dispatch.html` (see xref:changelog-details/2026-12-11 - freecli-rename.adoc[FreeCLI rename]).
 
 Contact:: DevCentr.org — support@devcentr.org

@@ -1,0 +1,8 @@
+= 2026-12-18
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Vibrato update feed v0.3.3
+
+* Updated `public/updates/vibrato/latest.json` to Vibrato release **v0.3.3** (desktop updater mirror on the marketing site).

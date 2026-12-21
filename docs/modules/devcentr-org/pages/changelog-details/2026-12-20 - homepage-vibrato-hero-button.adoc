@@ -1,0 +1,8 @@
+= 2026-12-20
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Homepage hero Vibrato button
+
+* `src/routes/index.tsx` — secondary hero CTA label changed from *Download* to *Vibrato* (`href="/vibrato"` unchanged).
