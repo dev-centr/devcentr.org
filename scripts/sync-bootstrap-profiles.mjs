@@ -12,7 +12,7 @@ const profileDirs = [
   join(root, "..", "agent-rules", "skills", "bootstrap-org", "profiles"),
 ];
 
-const profilesDir = profileDirs.find((p) => existsSync(join(p, "catalog.sdl")));
+const profilesDir = profileDirs.find((p) => existsSync(join(p, "catalog.kdl")));
 
 mkdirSync(destDir, { recursive: true });
 
@@ -22,12 +22,12 @@ if (!profilesDir) {
 }
 
 const compile = join(profilesDir, "..", "scripts", "compile-profiles.mjs");
-const catalogSdl = join(profilesDir, "catalog.sdl");
+const catalogKdl = join(profilesDir, "catalog.kdl");
 
 if (existsSync(compile)) {
-  const run = spawnSync(process.execPath, [compile, catalogSdl, destJson], { stdio: "inherit" });
+  const run = spawnSync(process.execPath, [compile, catalogKdl, destJson], { stdio: "inherit" });
   if (run.status === 0) {
-    console.log(`sync-bootstrap-profiles: compiled ${catalogSdl} → ${destJson}`);
+    console.log(`sync-bootstrap-profiles: compiled ${catalogKdl} → ${destJson}`);
     process.exit(0);
   }
   console.warn("sync-bootstrap-profiles: compile failed; trying committed catalog.json");

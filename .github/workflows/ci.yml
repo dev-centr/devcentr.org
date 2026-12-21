@@ -28,7 +28,7 @@ jobs:
           repository: dev-centr/stack-advisor
           path: stack-advisor
 
-      - name: Checkout agent-rules (bootstrap profile SDL)
+      - name: Checkout agent-rules (bootstrap profile KDL)
         uses: actions/checkout@v7
         with:
           repository: dev-centr/agent-rules
