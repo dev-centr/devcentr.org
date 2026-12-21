@@ -31,7 +31,7 @@ export default function Home() {
 
           <div class="rise rise-delay-3 mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button as="a" size="lg" variant="secondary" class="rounded-md" href="/vibrato">
-              Download
+              Vibrato
             </Button>
             <Button
               as="a"
