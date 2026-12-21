@@ -7,7 +7,7 @@ toolchainAdvisor {
     meta {
         id "dev-centr/stack-advisor"
         defaultBranch "main"
-        catalogFile "catalog/advisor.sdl"
+        catalogFile "catalog/advisor.kdl"
     }
 
     steps {

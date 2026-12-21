@@ -4,35 +4,35 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const sdlCandidates = [
-  join(root, "stack-advisor", "catalog", "advisor.sdl"),
-  join(root, "..", "stack-advisor", "catalog", "advisor.sdl"),
-  join(root, "toolchain-advisor", "catalog", "advisor.sdl"),
-  join(root, "..", "toolchain-advisor", "catalog", "advisor.sdl"),
+const kdlCandidates = [
+  join(root, "stack-advisor", "catalog", "advisor.kdl"),
+  join(root, "..", "stack-advisor", "catalog", "advisor.kdl"),
+  join(root, "toolchain-advisor", "catalog", "advisor.kdl"),
+  join(root, "..", "toolchain-advisor", "catalog", "advisor.kdl"),
 ];
 
-const sdlSrc = sdlCandidates.find((p) => existsSync(p));
+const kdlSrc = kdlCandidates.find((p) => existsSync(p));
 const destDir = join(root, "public", "catalog");
 const destJson = join(destDir, "advisor.json");
-const destSdl = join(destDir, "advisor.sdl");
+const destKdl = join(destDir, "advisor.kdl");
 
-if (!sdlSrc) {
-  console.warn("sync-advisor-catalog: no stack-advisor SDL found");
+if (!kdlSrc) {
+  console.warn("sync-advisor-catalog: no stack-advisor KDL found");
   process.exit(0);
 }
 
 mkdirSync(destDir, { recursive: true });
-copyFileSync(sdlSrc, destSdl);
+copyFileSync(kdlSrc, destKdl);
 
-const repoRoot = dirname(dirname(sdlSrc));
-const compileScript = join(repoRoot, "scripts", "compile-sdl.mjs");
+const repoRoot = dirname(dirname(kdlSrc));
+const compileScript = join(repoRoot, "scripts", "compile-kdl.mjs");
 
-const compile = spawnSync(process.execPath, [compileScript, sdlSrc, destJson], {
+const compile = spawnSync(process.execPath, [compileScript, kdlSrc, destJson], {
   stdio: "inherit",
 });
 
 if (compile.status !== 0) {
-  const committed = join(dirname(sdlSrc), "advisor.json");
+  const committed = join(dirname(kdlSrc), "advisor.json");
   if (existsSync(committed)) {
     copyFileSync(committed, destJson);
     console.warn("sync-advisor-catalog: compile failed; using committed advisor.json");
@@ -40,5 +40,5 @@ if (compile.status !== 0) {
     process.exit(compile.status ?? 1);
   }
 } else {
-  console.log(`sync-advisor-catalog: ${sdlSrc} -> ${destJson}`);
+  console.log(`sync-advisor-catalog: ${kdlSrc} -> ${destJson}`);
 }

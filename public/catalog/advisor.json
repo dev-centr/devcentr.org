@@ -11,7 +11,7 @@
           "id": "windows-native",
           "label": "Windows (native shell)",
           "era": "modern",
-          "overview": "You work in PowerShell or CMD on Windows. Compilers and linkers run as native Windows\n                processes. This is still the default for shipping Windows desktop binaries and for MSVC.",
+          "overview": "You work in PowerShell or CMD on Windows. Compilers and linkers run as native Windows\nprocesses. This is still the default for shipping Windows desktop binaries and for MSVC.",
           "timeline": [
             {
               "period": "1990s–2000s",
@@ -38,7 +38,7 @@
           "id": "windows-wsl2",
           "label": "Windows with WSL2",
           "era": "modern",
-          "overview": "Windows 11 (and current Windows 10) run a real Linux kernel in WSL2. You get Linux\n                toolchains and package managers while staying on a Windows machine. Path and debugger\n                boundaries still matter when the *artifact* is a Windows .exe.",
+          "overview": "Windows 11 (and current Windows 10) run a real Linux kernel in WSL2. You get Linux\ntoolchains and package managers while staying on a Windows machine. Path and debugger\nboundaries still matter when the *artifact* is a Windows .exe.",
           "timeline": [
             {
               "period": "2016",
@@ -214,7 +214,7 @@
           "id": "msvc",
           "label": "Microsoft MSVC (Visual Studio Build Tools)",
           "era": "modern",
-          "overview": "Microsoft's C/C++ toolchain (cl/link/lib). Default for most Windows commercial libraries,\n                WinUI, and Windows SDK samples. Produces MSVC-name-mangled binaries incompatible with MinGW.",
+          "overview": "Microsoft's C/C++ toolchain (cl/link/lib). Default for most Windows commercial libraries,\nWinUI, and Windows SDK samples. Produces MSVC-name-mangled binaries incompatible with MinGW.",
           "timeline": [
             {
               "period": "1990s–today",
@@ -243,7 +243,7 @@
           "id": "mingw",
           "label": "MinGW-w64 / MSYS2 (GCC on Windows)",
           "era": "modern",
-          "overview": "GNU toolchain on Windows, often via MSYS2. Popular for open-source C/C++ and for developers\n                who prefer GCC. UCRT-based mingw-w64 is the modern default over legacy mingw32.",
+          "overview": "GNU toolchain on Windows, often via MSYS2. Popular for open-source C/C++ and for developers\nwho prefer GCC. UCRT-based mingw-w64 is the modern default over legacy mingw32.",
           "timeline": [
             {
               "period": "2000s",
@@ -318,7 +318,7 @@
           "id": "wsl-build",
           "label": "Build inside WSL; artifacts for Windows or Linux",
           "era": "modern",
-          "overview": "Compile inside WSL2. For Linux targets, keep sources on the Linux filesystem. For Windows\n                targets, install mingw-w64 inside WSL or prefer native Windows toolchain for debugging.",
+          "overview": "Compile inside WSL2. For Linux targets, keep sources on the Linux filesystem. For Windows\ntargets, install mingw-w64 inside WSL or prefer native Windows toolchain for debugging.",
           "timeline": [
             {
               "period": "Pre-WSL",

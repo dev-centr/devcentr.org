@@ -1,6 +1,6 @@
 = Stack Advisor
 :navtitle: Stack Advisor
-:description: Public Stack Advisor on devcentr.org and GitHub Pages, synced from this repo’s SDL definitions. One sample-based filter path for browse and advice.
+:description: Public Stack Advisor on devcentr.org and GitHub Pages, synced from this repo’s KDL definitions. One sample-based filter path for browse and advice.
 
 `/stack-advisor` embeds the **Stack Advisor** package from `dev-centr/stack-advisor` (`web/`).
 A standalone SPA also deploys from that repo to https://dev-centr.github.io/stack-advisor/[GitHub Pages].
@@ -18,10 +18,10 @@ A standalone SPA also deploys from that repo to https://dev-centr.github.io/stac
 
 == Data path
 
-. `scripts/sync-advisor-catalog.mjs` copies `catalog/advisor.sdl` from a `stack-advisor` checkout.
-. It compiles SDL to JSON via `stack-advisor/scripts/compile-sdl.mjs`.
-. Outputs land in `public/catalog/advisor.json` and `public/catalog/advisor.sdl`.
-. `@dev-centr/stack-advisor` (aliased to `stack-advisor/web`) loads the JSON at runtime.
+. `scripts/sync-advisor-catalog.mjs` copies `catalog/advisor.kdl` from a `stack-advisor` checkout.
+. It compiles KDL to JSON via `stack-advisor/scripts/compile-kdl.mjs`.
+. Outputs land in `public/catalog/advisor.json` and `public/catalog/advisor.kdl`.
+. `@devcentr/stack-advisor` (aliased to `stack-advisor/web`) loads the JSON at runtime.
 
 CI checks out `dev-centr/stack-advisor` into `stack-advisor/` before sync.
 Locally, place a sibling clone at `../stack-advisor` or run `pnpm sync-advisor` after cloning.

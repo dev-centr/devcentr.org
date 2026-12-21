@@ -1,5 +1,5 @@
-import { StackAdvisor } from "@dev-centr/stack-advisor";
-import "@dev-centr/stack-advisor/styles.css";
+import { StackAdvisor } from "@devcentr/stack-advisor";
+import "@devcentr/stack-advisor/styles.css";
 
 /** Site embed of the standalone Stack Advisor package. */
 export function StackAdvisorEmbed() {

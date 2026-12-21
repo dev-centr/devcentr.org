@@ -45,19 +45,19 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     resolve: {
-      // Exact finds: string aliases are prefix-matched, so `@dev-centr/stack-advisor`
-      // would otherwise swallow `@dev-centr/stack-advisor/styles.css` as Browser.tsx/styles.css.
+      // Exact finds: string aliases are prefix-matched, so `@devcentr/stack-advisor`
+      // would otherwise swallow `@devcentr/stack-advisor/styles.css` as Browser.tsx/styles.css.
       alias: [
         {
-          find: "@dev-centr/stack-advisor/styles.css",
+          find: "@devcentr/stack-advisor/styles.css",
           replacement: browserCss,
         },
         {
-          find: "@dev-centr/stack-advisor-core",
+          find: "@devcentr/stack-advisor-core",
           replacement: advisorCore,
         },
         {
-          find: /^@dev-centr\/stack-advisor$/,
+          find: /^@devcentr\/stack-advisor$/,
           replacement: browserUi,
         },
       ],
