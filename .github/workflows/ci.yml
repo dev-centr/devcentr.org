@@ -47,7 +47,7 @@ jobs:
           repository: dev-centr/vibrato
           path: vibrato
 
-      - name: Checkout docs portal (activity-log ingest)
+      - name: Checkout docs portal (org changelog ingest)
         uses: actions/checkout@v7
         with:
           repository: dev-centr/docs

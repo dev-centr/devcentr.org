@@ -86,7 +86,7 @@ Locally, place sibling clones next to this repo or rely on the `../<repo>` fallb
 
 === Fixing a changelog entry
 
-Edit the source `changelog.adoc` or `activity-log.adoc` in the owning repository — not `changelog-entries.generated.json`.
+Edit the source Antora changelog in the owning repository (`changelog.adoc`, or `changelog/org.adoc` for the org-wide docs portal) — not `changelog-entries.generated.json`.
 Rebuild (or push to `main` and let CI regenerate).
 
 == Troubleshooting
