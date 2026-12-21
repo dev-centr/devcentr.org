@@ -96,5 +96,5 @@ When the shell shows what is attached, it should say "kept overlay: .venv, attac
 The same vocabulary can drive a single front door - one command that lists and attaches overlays, partitions and guests across every backend, and tells you in these words what it is about to do.
 
 The glossary with all of the terms and the mechanics behind each is at link:https://docs.devcentr.org/general-knowledge/reference/shells/isolation-levels.html[Isolation levels].
-The shell side is at link:https://docs.freecli.org/freecli/concept-command-namespace/[Command namespace and context requests].
+The shell side is at link:https://docs.freecli.org/freecli/concept-command-namespace.html[Command namespace and context requests].
 I would rather argue about these four words now than keep calling a folder "virtual".

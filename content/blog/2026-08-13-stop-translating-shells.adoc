@@ -109,4 +109,4 @@ image::https://devcentr.org/news/media/playtime-sibling-home.svg[alt="PlayTime i
 The details -- directives, sidecar fields, probe kinds, `--to` must stay a host alias -- live in the docs. This page is the orientation: **intents, not shell translation**. Same book. This computer fills in the verbs.
 
 * link:https://docs.devcentr.org/general-knowledge/latest/explanation/infrastructure/abstract-playbooks.html[Abstract playbooks] (encyclopedia)
-* link:https://github.com/dev-centr/scriptbook[scriptbook] · link:https://docs.freecli.org/shell-architecture/playtime-at-the-shell-boundary/[PlayTime at the shell boundary]
+* link:https://github.com/dev-centr/scriptbook[scriptbook] · link:https://docs.freecli.org/shell-architecture/playtime-at-the-shell-boundary.html[PlayTime at the shell boundary]

@@ -208,7 +208,7 @@ None of them owns the instances.
 If I decide in a year that the grid belongs in a different UI engine, I replace one client and the engine never notices.
 The desktop app will ship with the engine inside it, and the engine will also ship on its own, for machines that never need a window.
 
-The agent CLI follows the link:https://docs.freecli.org/freecli/standard-service-manager/[FreeCLI service-manager standard], which covers any program that can run more than once.
+The agent CLI follows the link:https://docs.freecli.org/freecli/standard-service-manager.html[FreeCLI service-manager standard], which covers any program that can run more than once.
 Starting a server detaches by default and prints its short id, how to stop it, and where its log is.
 Listing shows every instance and which terminal spawned it.
 On top of that sit the commands agents actually need: _is there an instance for this project, variant, and branch?_, _subscribe me to it_, _start one in its own worktree if there is not_, and _is there a push lock waiting for me?_

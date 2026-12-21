@@ -123,7 +123,7 @@ export default function Home() {
           {" · "}
           <a
             class="text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
-            href="https://docs.freecli.org/shell-architecture/entrypoint-dispatch/"
+            href="https://docs.freecli.org/shell-architecture/entrypoint-dispatch.html"
           >
             Entrypoint Dispatch
           </a>
