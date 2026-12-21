@@ -1,0 +1,64 @@
+// Canonical machine-readable design system specification for devcentr.org.
+// Published at https://devcentr.org/.well-known/design-system.kdl beside /.well-known/identity.json.
+// Consumed automatically by @antora-supplemental/design-system (Antora hubs) and antora-wiki tenants.
+
+design-system version=1 {
+  meta {
+    name "DevCentr"
+    url "https://devcentr.org"
+    identity "https://devcentr.org/.well-known/identity.json"
+  }
+
+  typography {
+    sans "Space Grotesk Variable"
+    display "Space Grotesk Variable"
+    mono "Source Code Pro"
+    eyebrow-case "uppercase"
+    eyebrow-tracking "0.22em"
+  }
+
+  shape {
+    radius-sm "0.125rem"
+    radius-md "0.25rem"
+    radius-lg "0.375rem"
+  }
+
+  scheme "light" {
+    canvas "#f0f4f8"
+    elevated "#f8fafc"
+    ink "#0c141d"
+    ink-muted "#56616d"
+    border "#cfd6de"
+    accent "#127266"
+    accent-hover "#0f766e"
+    accent-soft "rgba(18, 114, 102, 0.05)"
+    link "#127266"
+    link-hover "#0f766e"
+    code-bg "#e9eef3"
+    code-fg "#0c141d"
+  }
+
+  scheme "dark" {
+    canvas "#090d11"
+    elevated "#10151b"
+    ink "#e7eded"
+    ink-muted "#89949f"
+    border "#232a31"
+    accent "#2dd4bf"
+    accent-hover "#5eead4"
+    accent-soft "rgba(45, 212, 191, 0.12)"
+    link "#2dd4bf"
+    link-hover "#5eead4"
+    code-bg "#161c22"
+    code-fg "#e7eded"
+  }
+
+  surface "antora" {
+    preserve-admonition-semantics #true
+    nav-root-accent #true
+  }
+
+  surface "wiki" {
+    inherit-hybrid-tokens #true
+  }
+}

@@ -1,5 +1,7 @@
 # Design system — devcentr.org
 
+> **Machine-readable spec:** Automated consumers (Antora hubs via `@antora-supplemental/design-system`, `antora-wiki` tenants, and CI) read [`public/.well-known/design-system.kdl`](public/.well-known/design-system.kdl), published at `https://devcentr.org/.well-known/design-system.kdl`. Keep this narrative guide and that KDL file in sync.
+
 ## Direction
 
 **Place for developers / development path.** Cool steel neutrals, teal signal color, geometric type. Reads as home base for craft—not a newspaper, not cream-and-serif, not purple glass. The flagship suite is Orchestrator at `/orchestrator`. Lab identity lives elsewhere.
