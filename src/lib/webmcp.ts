@@ -20,7 +20,7 @@ export const DEVCENTR_ENTRYPOINTS = {
   blog: "/blog",
   changelog: "/changelog",
   skills: "/skills",
-  advisor: "/advisor",
+  advisor: "/stack-advisor",
   docs: "https://docs.devcentr.org",
   github: "https://github.com/dev-centr",
 } as const;

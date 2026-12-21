@@ -41,11 +41,11 @@ jobs:
           path: general-knowledge
           fetch-depth: 0
 
-      - name: Checkout DevCentr app docs (changelog ingest)
+      - name: Checkout Vibrato app docs (changelog ingest)
         uses: actions/checkout@v7
         with:
-          repository: dev-centr/devcentr
-          path: devcentr
+          repository: dev-centr/vibrato
+          path: vibrato
 
       - name: Checkout docs portal (activity-log ingest)
         uses: actions/checkout@v7
