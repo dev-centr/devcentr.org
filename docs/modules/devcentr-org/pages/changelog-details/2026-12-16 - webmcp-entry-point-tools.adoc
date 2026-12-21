@@ -1,0 +1,11 @@
+= 2026-12-16
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== WebMCP entry-point tools
+
+* Added `src/lib/webmcp.ts` and `src/components/webmcp-bridge.tsx`; mounted from `src/app.tsx` on client load.
+* Registers `document.modelContext` tools `get_site_entrypoints` and `navigate_site` when the API exists (no-op otherwise).
+* Entry map includes home, news, blog, changelog, skills, stack advisor (`/stack-advisor`), docs hub, and GitHub org.
+* Documented under xref:explanation/site-architecture.adoc#_webmcp_agent_navigation[WebMCP (agent navigation)].

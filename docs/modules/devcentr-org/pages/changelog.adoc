@@ -3,6 +3,53 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-21
+
+=== KDL catalog migrations
+
+* Stack Advisor sync now copies `catalog/advisor.kdl` and compiles with `@devcentr/stack-advisor` package scope (replacing SDL).
+* Site fonts (`.devcentr/fonts.kdl`) and bootstrap profile sync use KDL catalogs in agent-rules (`catalog.kdl`).
+* Detail: xref:changelog-details/2026-12-21 - kdl-catalog-migrations.adoc[KDL catalog migrations].
+
+=== Rules that stop at the checkout
+
+* Essay: link:https://devcentr.org/blog/2026-12-11-rules-that-stop-at-the-checkout[Rules that stop at the checkout].
+* Detail: xref:changelog-details/2026-12-21 - rules-that-stop-at-the-checkout.adoc[Rules that stop at the checkout essay].
+
+== 2026-12-20
+
+=== Homepage hero Vibrato button
+
+* Renamed the secondary hero CTA from Download to Vibrato (still links to `/vibrato`).
+* Detail: xref:changelog-details/2026-12-20 - homepage-vibrato-hero-button.adoc[Homepage hero Vibrato button].
+
+== 2026-12-18
+
+=== Changelog ingest and apps catalogue
+
+* `/changelog` mirror reads Vibrato product docs at `vibrato/docs/modules/devcentr/pages/changelog.adoc` and org-wide bullets from `docs/.../changelog/org.adoc`.
+* Equivalence Engine idea page merges the separate GitHub Action repo into the core engine summary.
+* Detail: xref:changelog-details/2026-12-18 - changelog-ingest-and-equivalence-engine.adoc[Changelog ingest and apps catalogue].
+
+=== Vibrato update feed v0.3.3
+
+* Synced `public/updates/vibrato/latest.json` to Vibrato release v0.3.3.
+* Detail: xref:changelog-details/2026-12-18 - vibrato-update-feed-v033.adoc[Vibrato update feed v0.3.3].
+
+== 2026-12-16
+
+=== WebMCP entry-point tools
+
+* When `document.modelContext` is available, registers `get_site_entrypoints` and `navigate_site` for agent navigation without scraping menus.
+* Detail: xref:changelog-details/2026-12-16 - webmcp-entry-point-tools.adoc[WebMCP entry-point tools].
+
+== 2026-12-11
+
+=== FreeCLI rename
+
+* Public links, diagrams, and footer copy now point at FreeCLI (`freecli.org`, `docs.freecli.org`, `github.com/FreeCLI`). Historical news wording still mentions OpenShellOrg where needed.
+* Detail: xref:changelog-details/2026-12-11 - freecli-rename.adoc[FreeCLI rename].
+
 == 2026-12-05
 
 === GPU API essay rewrite
@@ -209,7 +256,7 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 == 2026-09-10 — Public crawlability
 
 * Publish `/robots.txt` and generate `/sitemap.xml` from the shared prerender route list in postbuild (`spa-fallback`).
-* Sitemap omits `/health`, `/status`, and `/blog` aliases of `/news`.
+* Sitemap omits `/health` and `/status`; `/blog` posts are listed separately from `/news` (not an alias).
 
 == 2026-09-09 — Themed SVG Studio site concept
 

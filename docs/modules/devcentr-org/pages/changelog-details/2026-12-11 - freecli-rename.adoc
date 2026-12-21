@@ -1,0 +1,11 @@
+= 2026-12-11
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== FreeCLI rename
+
+* Replaced public OpenShellOrg URLs with FreeCLI endpoints: `freecli.org`, `docs.freecli.org`, `github.com/FreeCLI`, and `freecli.github.io` where applicable.
+* Updated `src/components/site-footer.tsx`, homepage toolchain diagram links (`src/routes/index.tsx`), `src/lib/apps-catalog.ts`, and diagram sync scripts under `scripts/sync-semantic-diagrams.mjs` / `scripts/sync-playtime-diagrams.mjs`.
+* Refreshed pinned SVG assets under `public/media/diagrams/` and `public/news/media/`; partnership news post keeps *OpenShellOrg (now FreeCLI)* in the title for search history.
+* Added Antora changelog detail stubs for Nov 2026 footer and entrypoint-dispatch notes to record the prior URLs before the rename.

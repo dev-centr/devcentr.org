@@ -32,4 +32,4 @@ Use link:https://pagescms.org/[Pages CMS] (GitHub-connected media library / edit
 
 == Changelog (separate)
 
-Antora changelogs are ingested at build time into `/changelog`, not into News. Fix the source `changelog.adoc` / activity-log in the docs repos; do not hand-edit `src/lib/changelog-entries.generated.json`.
+Antora changelogs are ingested at build time into `/changelog`, not into News. Fix the source `changelog.adoc` (or `changelog/org.adoc` on the docs portal) in the docs repos; do not hand-edit `src/lib/changelog-entries.generated.json`.

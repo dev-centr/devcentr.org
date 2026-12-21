@@ -22,7 +22,7 @@ devcentr.org is a **static** SolidStart (Vinxi) application.
 | Landing — hero, ecosystem copy, toolchain diagram, apps teaser
 
 | `/news`, `/blog`
-| News index and posts (`/blog` is an SEO alias)
+| News index (`/news`) and blog channel (`/blog`) — separate AsciiDoc trees (`content/news/`, `content/blog/`)
 
 | `/changelog`
 | Changelog mirror from Antora sibling repos
@@ -40,10 +40,10 @@ devcentr.org is a **static** SolidStart (Vinxi) application.
 | Idea pages for catalogue entries with `ideaSlug`
 
 | `/stack-advisor`
-| Interactive stack decision flow (browse + advice modes; SDL from `stack-advisor` repo). `/toolchain-browser` and `/toolchain-advisor` redirect here.
+| Interactive stack decision flow (browse + advice modes; KDL catalog from `stack-advisor` repo). `/toolchain-browser` and `/toolchain-advisor` redirect here.
 
 | `/skills`
-| Agent skills catalog (bootstrap-org SDL plus shipped skill inventory). `/templates` redirects here.
+| Agent skills catalog (bootstrap-org KDL profiles plus shipped skill inventory). `/templates` redirects here.
 
 | `/resting-lanczos`
 | Image resampling comparison demo. Access trail is Apps / Products / resting-lanczos; “Tooling · Image pipeline” is a topic tag, not a crumb.
@@ -61,9 +61,9 @@ Catalogue and nested article pages (`PageTrail`) show the access path as `Sectio
 
 CI (`.github/workflows/ci.yml`) additionally checks out sibling repos into the workspace root before `build-news.mjs`:
 
-* `stack-advisor/` — SDL catalog for `/stack-advisor`
-* `agent-rules/` — bootstrap-org SDL catalog for `/skills?cat=bootstrap`
-* `general-knowledge/`, `devcentr/`, `docs/` — Antora changelogs and activity log for `/changelog`
+* `stack-advisor/` — KDL catalog for `/stack-advisor`
+* `agent-rules/` — bootstrap-org KDL catalog for `/skills?cat=bootstrap`
+* `vibrato/`, `general-knowledge/`, `docs/` — Antora changelogs for `/changelog` (see xref:explanation/news-and-changelog.adoc[News & changelog pipeline])
 
 Locally, the same scripts fall back to `../<repo>` paths when CI checkouts are absent.
 
@@ -83,3 +83,12 @@ Custom domain `devcentr.org` is configured in the repository's Pages settings.
 * `public/brand/index.html` — human page for brand assets; links to the identity document
 * `public/.well-known/identity.json` — identity document apps fetch (`spec` 1, slots with a `variants` array)
 * `scripts/` — news/changelog build, advisor and bootstrap-profile sync, SPA fallback, logo rasterize
+
+== WebMCP (agent navigation)
+
+When the browser exposes `document.modelContext`, `WebMcpBridge` in `src/app.tsx` registers tools once via `src/lib/webmcp.ts`:
+
+* `get_site_entrypoints` — JSON map of canonical URLs (home, news, blog, changelog, skills, stack advisor, docs hub, GitHub org) plus the current path.
+* `navigate_site` — client navigation to a named destination without scraping the header.
+
+Browsers without `document.modelContext` skip registration; the public site is unchanged.

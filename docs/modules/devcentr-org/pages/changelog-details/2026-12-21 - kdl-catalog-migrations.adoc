@@ -1,0 +1,11 @@
+= 2026-12-21
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== KDL catalog migrations
+
+* `scripts/sync-advisor-catalog.mjs` copies `catalog/advisor.kdl` from `dev-centr/stack-advisor`, compiles to `public/catalog/advisor.json` and `public/catalog/advisor.kdl`, and loads the UI via `@devcentr/stack-advisor` (Vite alias in `app.config.ts`).
+* `scripts/sync-bootstrap-profiles.mjs` compiles `agent-rules/skills/bootstrap-org/profiles/catalog.kdl` → `public/catalog/bootstrap-profiles.json`.
+* Typography pins moved from `.devcentr/fonts.sdl` to `.devcentr/fonts.kdl`.
+* Antora xref:explanation/stack-advisor.adoc[Stack Advisor], xref:explanation/bootstrap-templates.adoc[Agent skills], xref:how-to/local-development.adoc[Local development], and xref:explanation/site-architecture.adoc[Site architecture] describe the KDL paths.

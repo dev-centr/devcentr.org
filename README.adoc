@@ -78,7 +78,7 @@ Site copies live in `public/brand/`. Canonical org-wide assets (including `logo.
 === Changelog
 
 * **URL:** link:https://devcentr.org/changelog[/changelog]
-* **Source:** Antora `changelog.adoc` / activity-log timelines (DevCentr, General Knowledge, docs portal) ingested at build time
+* **Source:** Antora `changelog.adoc` timelines (Vibrato product docs, General Knowledge, org-wide docs portal) ingested at build time
 * **Canonical:** Full entries remain on link:https://docs.devcentr.org[docs.devcentr.org]; the marketing page is a mirror index
 
 === Help
@@ -96,8 +96,8 @@ Site copies live in `public/brand/`. Canonical org-wide assets (including `logo.
 === Skills
 
 * **URL:** link:https://devcentr.org/skills[/skills] (`/templates` redirects to `/skills?cat=bootstrap`)
-* Click a category, then a skill, copy the name for a Cursor prompt. Bootstrap skills are the org/project SDL selector.
-* SDL source: `dev-centr/agent-rules` (`skills/`); compiled at site build, not duplicated in this repo.
+* Click a category, then a skill, copy the name for a Cursor prompt. Bootstrap skills are the org/project KDL profile selector.
+* KDL source: `dev-centr/agent-rules` (`skills/bootstrap-org/profiles/`); compiled at site build, not duplicated in this repo.
 
 ++++
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

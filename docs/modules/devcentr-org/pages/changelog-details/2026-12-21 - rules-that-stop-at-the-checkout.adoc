@@ -1,0 +1,9 @@
+= 2026-12-21
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Rules that stop at the checkout
+
+* Added `content/blog/2026-12-11-rules-that-stop-at-the-checkout.adoc` — field report on OpenCode walking `AGENTS.md`, hive layouts, and harness probing.
+* Rebuilt `src/lib/blog-posts.generated.json`, `public/blog/rss.xml`, and `public/blog/atom.xml`.

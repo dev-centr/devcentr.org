@@ -1,0 +1,10 @@
+= 2026-12-18
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Changelog ingest and apps catalogue
+
+* `scripts/build-news.mjs` — DevCentr product changelog source is `vibrato/docs/modules/devcentr/pages/changelog.adoc` (docs URL `https://docs.devcentr.org/platforms/devcentr/changelog/`). Org-wide entries come from `docs/docs/modules/ROOT/pages/changelog/org.adoc`.
+* `.github/workflows/ci.yml` checks out `dev-centr/vibrato` into `vibrato/` for ingest (replacing the legacy `devcentr/` checkout).
+* `src/lib/apps-catalog.ts` — Equivalence Engine idea page drops a separate `equivalence-engine-action` repo row; the core engine summary notes the integrated GitHub Action.

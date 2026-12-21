@@ -34,7 +34,7 @@ https://devcentr.org
 | Light/dark toggle animation
 | xref:explanation/theme-reveal.adoc[Theme reveal]
 
-| SDL catalog sync and `/stack-advisor`
+| KDL catalog sync and `/stack-advisor`
 | xref:explanation/stack-advisor.adoc[Stack Advisor]
 
 | Agent skills catalog (`/skills`; `/templates` redirects)

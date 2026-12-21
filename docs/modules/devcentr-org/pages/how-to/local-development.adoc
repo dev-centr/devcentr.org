@@ -30,7 +30,7 @@ For `/changelog`, `/stack-advisor`, and `/skills` with live sibling data, clone 
 cd ..
 git clone https://github.com/dev-centr/stack-advisor.git
 git clone https://github.com/dev-centr/agent-rules.git
-git clone https://github.com/dev-centr/devcentr.git
+git clone https://github.com/dev-centr/vibrato.git
 git clone https://github.com/dev-centr/general-knowledge.git
 git clone https://github.com/dev-centr/docs.git
 cd devcentr.org
@@ -40,7 +40,7 @@ pnpm sync-bootstrap-profiles
 pnpm dev
 ----
 
-Without siblings, news still builds; changelog ingest logs `changelog skip (missing)` for absent repos; advisor and bootstrap-profile sync warn and exit cleanly if no SDL is found.
+Without siblings, news still builds; changelog ingest logs `changelog skip (missing)` for absent repos; advisor and bootstrap-profile sync warn and exit cleanly if no KDL catalog is found.
 
 == Common scripts
 
@@ -58,10 +58,10 @@ Without siblings, news still builds; changelog ingest logs `changelog skip (miss
 | Regenerate news JSON, changelog JSON, RSS, and Atom
 
 | `pnpm sync-advisor`
-| Copy and compile stack-advisor SDL → `public/catalog/`
+| Copy and compile stack-advisor KDL → `public/catalog/`
 
 | `pnpm sync-bootstrap-profiles`
-| Compile bootstrap-org SDL → `public/catalog/bootstrap-profiles.json` (gitignored)
+| Compile bootstrap-org KDL → `public/catalog/bootstrap-profiles.json` (gitignored)
 
 | `pnpm brand:raster`
 | Rasterize SVG logos to PNG sizes under `public/brand/`
