@@ -1,0 +1,207 @@
+= Rules that stop at the checkout
+:author: Ryan Johnson
+:description: OpenCode loads AGENTS.md by walking up from the working directory. That works for one repository and fails for a hive. A field report on layered rules, environment probing, and what a harness owes the model.
+:revdate: 2026-12-11
+:keywords: blog, AI agents, rules, AGENTS.md, OpenCode, multi-repo, harness, environment probing
+:page-audience: Developers
+:page-usage-context: Thinking-in-public essay on the DevCentr blog
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=OpenCode; model=deepseek-v4.1-flash-free
+:page-last-edited: 2026-12-11
+:page-status: Draft
+
+Yesterday I asked an agent to inspect a folder.
+It typed `ls -la`.
+The tool was PowerShell, so the command came back with a complaint about a parameter named `la`.
+
+Nothing about the request was ambiguous.
+The agent knew the path.
+What it did not have in front of it was the fact that this machine uses PowerShell, and that `ls` is an alias only when the shell says so.
+It filled the gap with a habit from another platform.
+
+That is the same failure I keep finding in rules management.
+The harness knows a lot about the environment.
+The model gets a fraction of it and guesses the rest.
+
+A harness that hands the model only the rules on the current path is asking it to guess about everything else.
+The assumption is naive because ordinary work crosses a repository boundary.
+It is inflexible because the escape hatches are config globs that carry no owner, no lifecycle, and no precedence.
+
+OpenCode already reads more than one rules file.
+It reads a global `AGENTS.md`, then every `AGENTS.md` from the workspace toward the home directory or project root, and it discovers nested files as the agent explores.
+It has an `instructions` array and named references.
+That is more than most harnesses offer.
+
+The naive part is not the file format.
+It is the selection model.
+The rules that load are the rules on the path from the checkout to the root.
+The rules for the repository next door are not on that path.
+
+== The library next door
+
+Picture the layout I actually use:
+
+```text
+Z:\code\github.com\dev-centr\
+  AGENTS.md
+  agent-rules\AGENTS.md
+  app\AGENTS.md
+  lib\AGENTS.md
+  docs\AGENTS.md
+```
+
+I open `app`, because that is where the task starts.
+Then I ask the agent to update `lib`, the shared package `app` depends on.
+
+`lib\AGENTS.md` exists.
+It is the project layer for that repository: the test command, the release rule, the files that must not be edited by hand.
+The agent reads `lib`'s code under `app`'s conventions, because `lib` is outside the workspace and the loader never asks for its rules.
+
+Open the hive root instead and the problem flips.
+There is no project layer, because the root is not one project.
+If the loader only knows how to walk upward, it has nothing useful to select.
+
+The repository is the unit of checkout.
+It is not the unit of work.
+
+This is not an edge case.
+It is a normal day in a hive:
+a library and its consumers, a docs repository and the product repositories it describes, a fork and its upstream, a satellite org and the shared portable policy.
+The work crosses the boundary before lunch.
+
+== What the harness does with that boundary
+
+OpenCode's documented model has several sensible pieces.
+Global instructions cover the person.
+Nested instructions cover a subtree.
+The `instructions` array can add absolute paths, globs, and URLs.
+References can attach a directory or a Git repository as supporting context.
+
+None of those pieces is a layer.
+A path in a config array has no owner, no lifecycle, and no precedence.
+A reference is context the client attaches, not policy that follows a repository.
+The files are combined rather than ranked, and the model is left to infer which one wins when they disagree.
+
+The desktop app goes further in the same direction: a session is bound to one project root.
+Requests for multi-root workspaces and extra folders keep arriving, and they are reasonable.
+But multi-root alone would not fix the rules problem.
+Opening two folders still leaves the question of which layer applies to which folder, in what order, and with what provenance.
+
+A subagent in another directory inherits the parent's rules for the same reason.
+The rules were attached to the session, not to the repository the child is editing.
+
+[#layers]
+== The layer is the unit
+
+The model I use in link:https://github.com/dev-centr/agent-rules[`agent-rules`] starts one level up from the file.
+A layer is defined by **who owns the fact** and **when it changes**.
+
+[cols="1,2,2",options="header"]
+|===
+| Layer | Owns | Lives
+
+| User
+| Portable policy for every task
+| Fork or paste
+
+| Org
+| Policy for one org's repositories; wins on conflict
+| Committed in the org's rules tree
+
+| House
+| Defaults for every org this hive initialized
+| Committed, conditional on adoption
+
+| Project
+| Facts about one repository
+| Committed in that repository
+
+| Machine
+| Workstation facts, tool paths, `PATH` gaps
+| Local; never committed
+
+| Harness
+| Discovery, injection, chat behavior
+| Local; never committed
+
+| Product
+| Behavior when the app acts for the user
+| Separate scope
+
+| Skills
+| On-demand playbooks
+| Committed; loaded by trigger
+|===
+
+Precedence is explicit: user, then org, then project.
+Org wins on conflict for that org's repositories.
+Project adds facts and must not weaken org policy.
+Machine and harness supply environment facts; they do not override policy.
+
+A session may touch many repositories.
+Each repository brings its own project layer.
+The org layer is selected by ownership.
+The union is scoped rather than flattened.
+
+That is a longer description than "put `AGENTS.md` in the repo."
+It is also the difference between a rule that travels and a rule that happens to be nearby.
+
+== Probe, do not infer
+
+Rules are half of the context problem.
+The `ls -la` failure is the other half.
+It is an environment problem.
+
+A model that is not told the operating system, shell, path layout, and available tools will guess from habit.
+The harness should probe once per session and hand the agent facts: OS family, architecture, shell, terminal, `PATH` health, package managers, the active harness, and where that harness discovers skills.
+
+This is not a new idea in the DevCentr ecosystem.
+It is already how the install and CI side works:
+
+* link:https://devcentr.org/blog/2026-11-29-a-user-agent-for-your-computer/[Platonic Protocol] defines one local platform descriptor so installers, agents, and CI stop reinventing OS, CPU, libc, and package-manager probes.
+* link:https://docs.devcentr.org/tools/equivalence-engine/host-awareness/[Equivalence Engine host awareness] bakes host-probe rules at CI time and fills a Host Identity Record at run time.
+* link:https://docs.devcentr.org/tools/agent-rules/agent-harness/[DevCentr Harness] repairs Windows `PATH` truncation on launch and exposes environment health to the UI.
+* `harness-setup` in `agent-rules` probes the active harness and writes a machine-local `harness.md`; `machine.md` beside it holds the workstation facts.
+
+Probing is not a prompt.
+It is a fact-gathering step the harness owns.
+The rule is: **probe, do not infer**.
+If a fact is unknown, say so and ask.
+Never let the model fill the gap with a default from another platform.
+
+== The request
+
+I have drafted a feature request for OpenCode's repository: layered rules for multi-repo sessions, not cwd-scoped `AGENTS.md`.
+I will link it here when it is filed.
+
+The request is not "add another config file."
+It is a rules model:
+
+* name layers instead of one rules bucket;
+* discover a project layer by repository identity, not only by path ancestry;
+* allow more than one root in a session;
+* load a repository's rules when the agent first touches it;
+* rank layers explicitly and report conflicts;
+* show provenance: which file contributed which rule, and which repository it applies to;
+* keep machine and harness facts separate from committed policy;
+* probe the environment once instead of letting the model guess.
+
+A precomposed file is still fine as an escape hatch.
+It should not be the only shape the system understands.
+
+== The test
+
+The published background is longer than this post:
+link:https://docs.devcentr.org/tools/agent-rules/layered-rules-system/[Layered rules system] is the model,
+link:https://docs.devcentr.org/tools/agent-rules/harness-neutral/[Harness-neutral architecture] is the machine setup,
+link:https://devcentr.org/blog/2026-08-19-architecting-your-agent-rules/[Architecting your agent rules] is why the template boundary exists, and
+link:https://devcentr.org/blog/2026-11-02-the-agent-never-opened-the-rules-folder/[The agent never opened the rules folder] is why delivery beats documentation.
+
+If you maintain a harness, the test is small.
+Open a session at a hive root.
+Ask the agent to change a library and one consumer.
+Then ask which rules it loaded.
+
+If it cannot name the files, the system is guessing.
+The checkout is where the code lives.
+It is not where the work lives.

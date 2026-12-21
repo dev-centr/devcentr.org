@@ -5,7 +5,15 @@
   <link>https://devcentr.org/blog</link>
   <description>Craft, investigations, and orientations from Dev-Centr.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Rules that stop at the checkout</title>
+    <link>https://devcentr.org/blog/2026-12-11-rules-that-stop-at-the-checkout</link>
+    <guid isPermaLink="true">https://devcentr.org/blog/2026-12-11-rules-that-stop-at-the-checkout</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>OpenCode loads AGENTS.md by walking up from the working directory. That works for one repository and fails for a hive. A field report on layered rules, environment probing, and what a harness owes the model.</description>
+    <category>blog</category>
+  </item>
   <item>
     <title>The catalog is not where the icon lives</title>
     <link>https://devcentr.org/blog/2026-12-03-the-catalog-is-not-where-the-icon-lives</link>
