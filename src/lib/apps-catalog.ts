@@ -122,6 +122,15 @@ export const products: CatalogItem[] = [
     tags: "Tooling · Toolchains",
   },
   {
+    id: "gent-mail",
+    name: "Gent Mail",
+    summary:
+      "Local desktop follow-up inbox, CLI, loopback HTML report server, and BYO-DNS setup wizard for AI agent chats.",
+    href: "/gent-mail",
+    logo: "/apps/logos/gent-mail.svg",
+    tags: "Tooling · Email · Reports",
+  },
+  {
     id: "uniprovider",
     name: "UniProvider",
     summary:
@@ -146,6 +155,15 @@ export const services: CatalogItem[] = [
     summary: "Web console for configuring release targets and publishing packages.",
     href: "https://pkgpublish.dev",
     external: true,
+  },
+  {
+    id: "gent-mail-managed",
+    name: "Gent Mail Managed Subdomain",
+    summary:
+      "Instant <harness>@<slug>.users.devcentr.org email routing hosted on DevCentr — zero Cloudflare or DNS setup required.",
+    href: "/gent-mail#pricing",
+    logo: "/apps/logos/gent-mail.svg",
+    tags: "Email · Managed · Subdomains",
   },
   {
     id: "opr-directory",

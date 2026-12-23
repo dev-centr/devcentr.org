@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="gmMarkTitle gmMarkDesc">
+  <title id="gmMarkTitle">Gent Mail</title>
+  <desc id="gmMarkDesc">App icon tile: deep obsidian slate rounded square framing a cool-mist folded envelope whose recessed flap crease cradles an indigo-blue routed signal chevron pointing toward a luminous pulse dot.</desc>
+  <defs>
+    <radialGradient id="gmMarkTile" gradientUnits="userSpaceOnUse" cx="64" cy="24" r="118">
+      <stop offset="0" stop-color="#17223B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="gmMarkRim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="128">
+      <stop offset="0" stop-color="#334155" stop-opacity="0.72"/>
+      <stop offset="0.35" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="gmMarkFlap" gradientUnits="userSpaceOnUse" x1="64" y1="26" x2="64" y2="62">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="gmMarkSideL" gradientUnits="userSpaceOnUse" x1="10" y1="42" x2="64" y2="100">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="gmMarkSideR" gradientUnits="userSpaceOnUse" x1="118" y1="42" x2="64" y2="100">
+      <stop offset="0" stop-color="#CBD5E1"/>
+      <stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="gmMarkBottom" gradientUnits="userSpaceOnUse" x1="64" y1="68" x2="64" y2="102">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="gmMarkChevron" gradientUnits="userSpaceOnUse" x1="38" y1="54" x2="100" y2="44">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="0.55" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="gmMarkDot" gradientUnits="userSpaceOnUse" x1="101" y1="24" x2="119" y2="44">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <clipPath id="gmMarkPocketClip">
+      <path d="M 10.00 38.93 Q 10.00 34.33 13.67 37.10 L 27.49 47.50 C 32.28 51.11 29.87 54.31 34.67 57.92 L 58.59 75.94 A 9.00 9.00 0 0 0 69.41 75.94 L 104.84 49.25 A 15.00 15.00 0 0 0 118.00 48.45 L 118.00 87.00 A 14.00 14.00 0 0 1 104.00 101.00 L 24.00 101.00 A 14.00 14.00 0 0 1 10.00 87.00 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep obsidian slate rounded-square tile with thin rim and subtle top hairline -->
+  <rect width="128" height="128" rx="28" fill="url(#gmMarkTile)"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="url(#gmMarkRim)" stroke-width="2"/>
+  <path d="M 29 2 L 99 2" fill="none" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+
+  <!-- Centered routed envelope emblem (shared geometry) -->
+  <g transform="translate(64 64) scale(0.84) translate(-65.00 -63.50)">
+    <path fill="url(#gmMarkSideL)" d="M 10.00 38.93 Q 10.00 34.33 13.67 37.10 L 27.49 47.50 C 32.28 51.11 29.87 54.31 34.67 57.92 L 58.59 75.94 A 9.00 9.00 0 0 0 69.41 75.94 L 104.84 49.25 A 15.00 15.00 0 0 0 118.00 48.45 L 118.00 87.00 A 14.00 14.00 0 0 1 104.00 101.00 L 24.00 101.00 A 14.00 14.00 0 0 1 10.00 87.00 Z"/>
+    <path fill="url(#gmMarkSideR)" fill-opacity="0.42" clip-path="url(#gmMarkPocketClip)" d="M 64.00 76.01 L 118.00 31.00 L 118.00 101.00 L 64.00 101.00 Z"/>
+    <path fill="url(#gmMarkBottom)" clip-path="url(#gmMarkPocketClip)" d="M 8.00 103.00 L 64.00 70.01 L 120.00 103.00 Z"/>
+    <path fill="url(#gmMarkFlap)" d="M 31.29 31.00 L 92.44 31.00 A 3.20 3.20 0 0 1 95.63 34.41 A 15.00 15.00 0 0 0 95.70 37.11 L 67.61 58.27 A 6.00 6.00 0 0 1 60.39 58.27 L 43.81 45.78 C 39.02 42.17 36.61 45.36 31.82 41.75 L 28.53 39.27 A 4.60 4.60 0 0 1 31.29 31.00 Z"/>
+    <path fill="url(#gmMarkChevron)" d="M 45.02 50.82 L 64.00 65.12 L 92.92 43.34 A 4.30 4.30 0 0 1 98.09 50.21 L 66.59 73.93 A 4.30 4.30 0 0 1 61.41 73.93 L 39.85 57.69 A 4.30 4.30 0 0 1 45.02 50.82 Z"/>
+    <path fill="url(#gmMarkDot)" d="M 101.20 35.40 A 9.40 9.40 0 1 0 120.00 35.40 A 9.40 9.40 0 1 0 101.20 35.40 Z"/>
+  </g>
+</svg>

@@ -30,6 +30,7 @@ const STATIC_ROUTES = [
   "/assets",
   "/assets/standards",
   "/vibrato",
+  "/gent-mail",
   "/orchestrator",
   "/apps",
   "/apps/products",
