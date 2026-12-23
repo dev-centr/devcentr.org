@@ -3,6 +3,13 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-22
+
+=== Product pages
+
+* Added `/products` and a page for each main product. DevCentr Home is now the Download target on the home page, and `/vibrato` describes the new Vibrato app.
+* Detail: xref:changelog-details/2026-12-22 - product-pages.adoc[Product pages].
+
 == 2026-12-05
 
 === GPU API essay rewrite

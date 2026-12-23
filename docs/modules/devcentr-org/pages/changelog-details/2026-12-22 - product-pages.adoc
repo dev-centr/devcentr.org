@@ -1,0 +1,13 @@
+= 2026-12-22
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Product pages
+
+* Added a products index at `/products` and one page per product from a single template: hero with icon, what it does, screenshot when one exists, download or install, docs link, related products. The data lives in `src/data/products.json`.
+* Added pages for DevCentr Home, Projects, Stack Advisor, UniConfig, Notorious, Rundock, Pathman, Perfalyzer, Retrace, Ibex, Prohelp, Plus Shell, DUI and Dew, and tgc. Unreleased products are marked Upcoming and have no download button.
+* The home page Download button now opens the DevCentr Home page. The center of the system map points there too.
+* `/vibrato` keeps its URL and now describes the new, unreleased Vibrato app. The former suite is DevCentr Home.
+* Product routes get their own title, description, canonical link, Schema.org JSON-LD and no-JS body at build time (`scripts/product-seo.mjs`), and are in the sitemap.
+* Product copy was drafted with the Antigravity CLI from each project's README and audited against it.

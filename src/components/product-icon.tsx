@@ -19,7 +19,7 @@ export function ProductIcon(props: { name: string; logo?: string; size?: "md" | 
       }
     >
       <span class={`inline-flex shrink-0 items-center justify-center bg-white/90 p-2 shadow-sm ring-1 ring-border/60 ${box()}`}>
-        <img src={props.logo} alt="" class="size-full object-contain" loading="lazy" />
+        <img src={props.logo} alt="" class="size-full object-contain" loading="eager" />
       </span>
     </Show>
   );

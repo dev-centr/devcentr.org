@@ -117,7 +117,7 @@ export function ProductPage(props: { product: Product }) {
                 width={s().width}
                 height={s().height}
                 class="block w-full rounded-lg border border-border/70 shadow-[0_28px_80px_-36px_rgba(0,0,0,0.65)]"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
               <p class="mt-6 text-center font-mono text-[11px] caps tracking-[0.18em] text-muted-foreground">{s().caption}</p>

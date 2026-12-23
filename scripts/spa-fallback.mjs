@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getPrerenderRoutes } from "./site-routes.mjs";
 import { injectHtmlFallback, writeCrawlability } from "./write-crawlability.mjs";
+import { writeProductPages } from "./product-seo.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pub = join(root, ".output", "public");
@@ -35,8 +36,10 @@ for (const route of getPrerenderRoutes()) {
   if (existsSync(target)) writeFileSync(target, enhanced);
 }
 writeFileSync(join(pub, "404.html"), enhanced);
+writeProductPages(pub, enhanced);
 
 const wellKnown = join(root, "public", ".well-known");
 if (existsSync(wellKnown)) {
   cpSync(wellKnown, join(pub, ".well-known"), { recursive: true });
 }
+
