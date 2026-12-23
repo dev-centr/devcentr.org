@@ -23,7 +23,7 @@ export default function StackAdvisorPage() {
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
             Choose a compatible host, target, language, and toolchain stack. A sample path is loaded
             to get you started: remove any step with × or add a new one with +. Unselected steps
-            stay open, backed by the same SDL definitions that power DevCentr Vibrato.
+            stay open, backed by the same SDL definitions that power DevCentr Home.
           </p>
           <div class="mt-6 flex flex-wrap gap-2">
             <Button
@@ -60,3 +60,4 @@ export default function StackAdvisorPage() {
     </>
   );
 }
+

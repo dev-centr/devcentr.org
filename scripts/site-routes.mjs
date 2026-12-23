@@ -30,6 +30,7 @@ const STATIC_ROUTES = [
   "/assets",
   "/assets/standards",
   "/vibrato",
+  "/products",
   "/orchestrator",
   "/apps",
   "/apps/products",
@@ -65,6 +66,14 @@ function collectIdeaSlugs() {
   return [...text.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 
+/** Product page slugs from the data file. Vibrato keeps its own /vibrato route. */
+export function collectProductSlugs() {
+  const file = join(rootDir, "src", "data", "products.json");
+  if (!existsSync(file)) return [];
+  const data = JSON.parse(readFileSync(file, "utf8"));
+  return data.products.map((p) => p.slug).filter((s) => s !== "vibrato");
+}
+
 /** @returns {string[]} */
 export function getPrerenderRoutes() {
   const newsRoutes = collectSlugs(["src", "lib", "news-posts.generated.json"], ["content", "news"]).map(
@@ -73,15 +82,16 @@ export function getPrerenderRoutes() {
   const blogRoutes = collectSlugs(["src", "lib", "blog-posts.generated.json"], ["content", "blog"]).map(
     (slug) => `/blog/${slug}`,
   );
+  const productRoutes = collectProductSlugs().map((slug) => `/products/${slug}`);
   const ideaRoutes = collectIdeaSlugs().map((slug) => `/ideas/${slug}`);
-  return [...new Set([...STATIC_ROUTES, ...newsRoutes, ...blogRoutes, ...ideaRoutes])];
+  return [...new Set([...STATIC_ROUTES, ...newsRoutes, ...blogRoutes, ...ideaRoutes, ...productRoutes])];
 }
 
 export const HTML_FALLBACK = {
   title: "DevCentr — Developer ecosystem and support",
   description:
-    "Tools, open standards, and practical guidance for developers who want to own their whole setup from day one to production. Home of DevCentr Vibrato.",
+    "Tools, open standards, and practical guidance for developers who want to own their whole setup from day one to production. Start with DevCentr Home.",
   heading: "DevCentr",
   purpose:
-    "Developer ecosystem and support. From first setup to full command. Home of DevCentr Vibrato, our Development Orchestration Suite.",
+    "Developer ecosystem and support. From first setup to full command. Start with DevCentr Home, the launcher for the DevCentr apps.",
 };

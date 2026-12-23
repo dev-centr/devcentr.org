@@ -47,11 +47,17 @@ export const products: CatalogItem[] = [
     tags: "Tooling · Config",
   },
   {
+    id: "devcentr-home",
+    name: "DevCentr Home",
+    summary: "The desktop app for managing your tools, toolchains, repositories and storage, and the launcher for the other DevCentr apps.",
+    href: "/products/devcentr-home",
+    logo: "/apps/logos/devcentr-home.svg",
+  },
+  {
     id: "vibrato",
-    name: "DevCentr Vibrato",
-    summary: "Our flagship Development Orchestration Suite for managing environments, toolchains, and workspaces.",
+    name: "Vibrato",
+    summary: "Upcoming desktop app for coding with AI agents: rules, templates and shared context.",
     href: "/vibrato",
-    logo: "/apps/logos/vibrato.svg",
   },
   {
     id: "equivalence-engine",
@@ -66,15 +72,13 @@ export const products: CatalogItem[] = [
     name: "Ibex",
     summary:
       "Cross-platform installer builder that updates system PATH entries cleanly in place.",
-    href: "https://docs.devcentr.org/tools/ibex/",
-    external: true,
+    href: "/products/ibex",
   },
   {
     id: "pathman",
     name: "Pathman",
     summary: "Command-line tool for inspecting and safely editing the Windows PATH.",
-    href: "https://github.com/dev-centr/pathman",
-    external: true,
+    href: "/products/pathman",
   },
   {
     id: "msi-generator",
@@ -94,8 +98,7 @@ export const products: CatalogItem[] = [
     id: "prohelp",
     name: "Prohelp",
     summary: "Structured command-line help library and documentation tooling.",
-    href: "https://github.com/FreeCLI/prohelp",
-    external: true,
+    href: "/products/prohelp",
   },
   {
     id: "resting-lanczos",
@@ -297,7 +300,7 @@ export const ideas: IdeaPage[] = [
       },
       {
         name: "equivalence-rules-cli",
-        summary: "CLI tool installation catalog used by DevCentr Vibrato.",
+        summary: "CLI tool installation catalog used by DevCentr Home.",
         href: "https://github.com/dev-centr/equivalence-rules-cli",
       },
     ],
@@ -315,3 +318,4 @@ export function getCatalogItem(id: string) {
 export function catalogItemForIdea(slug: string) {
   return [...products, ...services].find((item) => item.ideaSlug === slug);
 }
+

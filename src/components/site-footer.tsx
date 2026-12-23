@@ -15,6 +15,12 @@ export function SiteFooter() {
         <div class="flex flex-wrap gap-x-10 gap-y-6 font-mono text-xs tracking-[0.04em]">
           <nav class="flex flex-col gap-2" aria-label="Product">
             <span class="text-muted-foreground/70">Product</span>
+            <a href="/products" class={footLink}>
+              Products
+            </a>
+            <a href="/products/devcentr-home" class={footLink}>
+              DevCentr Home
+            </a>
             <a href="/vibrato" class={footLink}>
               Vibrato
             </a>
@@ -93,3 +99,4 @@ export function SiteFooter() {
     </footer>
   );
 }
+

@@ -1,0 +1,766 @@
+{
+  "products": [
+    {
+      "slug": "devcentr-home",
+      "name": "DevCentr Home",
+      "kind": "app",
+      "group": "Apps",
+      "status": "released",
+      "statusNote": "Released as v0.3.8; the installer and WinGet package still use the former DevCentr.Vibrato name while the rename is in progress.",
+      "version": "0.3.8",
+      "tagline": "Desktop hub for developer tools, repositories, and DevCentr apps",
+      "summary": "DevCentr Home is a desktop app for developers to manage local tools, browse code repositories, and inspect machine setup in one window. Formerly called DevCentr Vibrato, it is becoming the launcher for other DevCentr apps while AI coding features move to a new Vibrato app.",
+      "metaDescription": "DevCentr Home (formerly DevCentr Vibrato) is a Windows desktop app for managing developer tools, repositories, storage, and DevCentr suite apps.",
+      "does": [
+        {
+          "title": "Track and install tools",
+          "body": "View installed developer tools and browse a catalog grouped by category, alongside dedicated panels for WSL, Flutter, helper services, and fonts."
+        },
+        {
+          "title": "Browse local repositories",
+          "body": "Navigate local repositories grouped by host and owner, view repository details and terminal tabs, and use built-in workflow templates."
+        },
+        {
+          "title": "Monitor storage and stacks",
+          "body": "Watch disk usage with size and time threshold warnings, plan cleanups with dry-run previews, and open the built-in Stack Advisor page."
+        },
+        {
+          "title": "Connect companion apps",
+          "body": "DevCentr Home is being reshaped into the central launcher for companion apps such as Projects, Pathman, Perfalyzer, Retrace, and Notorious, and includes local chat search."
+        }
+      ],
+      "platforms": "Windows x64 (installer, portable zip, and WinGet)",
+      "logo": "/apps/logos/devcentr-home.svg",
+      "screenshot": {
+        "src": "/apps/screenshots/devcentr-home.png",
+        "alt": "The home screen, with cards for browsing projects, tool status, workflow templates, Stack Advisor, WSL, Flutter and rules",
+        "caption": "Home screen from an earlier build, before the rename. The window title still says Vibrato.",
+        "width": 1280,
+        "height": 820
+      },
+      "install": {
+        "cta": "home",
+        "label": "Download DevCentr Home",
+        "commands": [
+          {
+            "label": "Windows (WinGet)",
+            "cmd": "winget install DevCentr.Vibrato"
+          }
+        ],
+        "note": "The installer and WinGet package keep their earlier Vibrato names until the rename completes."
+      },
+      "links": [],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://docs.devcentr.org"
+      },
+      "repo": "https://github.com/dev-centr/vibrato",
+      "related": [
+        "vibrato",
+        "projects",
+        "stack-advisor",
+        "pathman"
+      ]
+    },
+    {
+      "slug": "vibrato",
+      "name": "Vibrato",
+      "kind": "app",
+      "group": "Apps",
+      "status": "upcoming",
+      "statusNote": "Upcoming. There is no download or public repository yet, and the scope is still being settled.",
+      "version": "",
+      "tagline": "Upcoming desktop hub for AI coding rules and agent context",
+      "summary": "Vibrato is a new, unreleased desktop app for developers using AI coding agents, taking over the AI-assisted coding features that are splitting out of DevCentr Home. It is distinct from the existing app formerly named DevCentr Vibrato.",
+      "metaDescription": "Vibrato is an upcoming DevCentr app for AI-assisted coding rules, templates, and environment context, split out from DevCentr Home.",
+      "does": [
+        {
+          "title": "Edit agent rules",
+          "body": "Planned home for the Rules editor with templates and layers modes, moving out of DevCentr Home once the new repository is created."
+        },
+        {
+          "title": "Install rules templates",
+          "body": "Connects to the DevCentr extensions store for rules templates and includes the launcher for the standalone Agent Rules Manager app."
+        },
+        {
+          "title": "Share environment context",
+          "body": "Planned as an AI context hub that gives coding agents accurate state about your active stack, rules, and development environments."
+        }
+      ],
+      "platforms": "Not yet published (no release)",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "Not released yet",
+        "commands": [],
+        "note": "Until Vibrato ships, you can browse the rules templates it will use in the extensions store."
+      },
+      "links": [
+        {
+          "label": "Browse rules templates",
+          "href": "/extensions?type=rules-template"
+        },
+        {
+          "label": "DevCentr Home, the app that was called Vibrato",
+          "href": "/products/devcentr-home"
+        }
+      ],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://docs.devcentr.org"
+      },
+      "repo": "",
+      "related": [
+        "devcentr-home",
+        "projects",
+        "stack-advisor"
+      ]
+    },
+    {
+      "slug": "projects",
+      "name": "Projects",
+      "kind": "app",
+      "group": "Apps",
+      "status": "upcoming",
+      "statusNote": "Upcoming and in the design stage only; architectural proposals are not yet finalized and no download exists.",
+      "version": "",
+      "tagline": "Planned project browser combining repositories and live analysis",
+      "summary": "Projects is a proposed DevCentr app for developers to browse local repositories, inspect project status, and organize multi-repo work in one place. It is currently in the design stage and planned to launch from DevCentr Home.",
+      "metaDescription": "Projects is an upcoming DevCentr app in the design stage, proposing unified repository browsing, automatic analysis, and multi-repo organization.",
+      "does": [
+        {
+          "title": "Unify browsing and analysis",
+          "body": "Proposes merging repository browsing and project analysis into a single three-column view with a navigation tree, main details, and a right context sidebar."
+        },
+        {
+          "title": "Run automatic project checks",
+          "body": "Selecting a project or repository would automatically run core checks such as git status, attached tools, storage findings, and detected fonts."
+        },
+        {
+          "title": "Track multi-repo projects",
+          "body": "Proposes a git-backed Projects repository in KDL or JSON5 that groups repos, folders, organizations, worktrees, and chat-log sources across machines."
+        }
+      ],
+      "platforms": "Not yet published (design stage)",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "Not released yet",
+        "commands": [],
+        "note": "Today, repository browsing and project analysis live inside DevCentr Home."
+      },
+      "links": [
+        {
+          "label": "Repository browsing in DevCentr Home",
+          "href": "/products/devcentr-home"
+        }
+      ],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://docs.devcentr.org"
+      },
+      "repo": "",
+      "related": [
+        "devcentr-home",
+        "vibrato",
+        "notorious"
+      ]
+    },
+    {
+      "slug": "stack-advisor",
+      "name": "Stack Advisor",
+      "kind": "web",
+      "group": "Apps",
+      "status": "released",
+      "statusNote": "Released as a web app and built into DevCentr Home.",
+      "version": "",
+      "tagline": "Interactive guide and open catalog for choosing a software stack",
+      "summary": "Stack Advisor is a web application and open catalog that helps software developers compare technology options and choose a project stack. It runs in the browser and is also built into DevCentr Home.",
+      "metaDescription": "Stack Advisor is a web app and open catalog for comparing software stack options through guided decision steps and recommendation rules.",
+      "does": [
+        {
+          "title": "Guide stack decisions",
+          "body": "Walks through structured decision steps and applies recommendation rules to help narrow down tools and frameworks for a project."
+        },
+        {
+          "title": "Compare options with context",
+          "body": "Lets you browse technology choices alongside timeline information and alternate contexts rather than showing a single static list."
+        },
+        {
+          "title": "Sync one open catalog",
+          "body": "Maintains a single source-of-truth KDL catalog compiled to JSON so the standalone web app, devcentr.org embed, and DevCentr Home share the same definitions."
+        }
+      ],
+      "platforms": "Web app (browser) and built into DevCentr Home",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "Open Stack Advisor",
+        "href": "/stack-advisor",
+        "commands": [],
+        "note": "No install needed. A standalone copy is also hosted on GitHub Pages."
+      },
+      "links": [
+        {
+          "label": "Standalone web app",
+          "href": "https://dev-centr.github.io/stack-advisor/"
+        }
+      ],
+      "docs": {
+        "label": "Read the README",
+        "href": "https://github.com/dev-centr/stack-advisor#readme"
+      },
+      "repo": "https://github.com/dev-centr/stack-advisor",
+      "related": [
+        "devcentr-home",
+        "uniconfig"
+      ]
+    },
+    {
+      "slug": "pathman",
+      "name": "Pathman",
+      "kind": "app",
+      "group": "Windows utilities",
+      "status": "released",
+      "statusNote": "Released as v0.6.0 in December 2026 across three separate Windows x64 packages.",
+      "version": "0.6.0",
+      "tagline": "Safe Windows PATH editor, diagnostics, and overflow shim manager",
+      "summary": "Pathman is a Windows PATH management CLI and desktop app for developers and power users who run into Windows environment length limits. It edits the Registry PATH safely, detects truncation, and shims binaries from overflowing directories.",
+      "metaDescription": "Pathman is a Windows x64 CLI and desktop app for safe Registry PATH editing, live truncation diagnostics, command shimming, and Explorer PATH fixes.",
+      "does": [
+        {
+          "title": "Edit Registry PATH safely",
+          "body": "View and edit PATH entries through the Windows Registry API instead of setx, avoiding the 1,024-character truncation limit."
+        },
+        {
+          "title": "Check live PATH health",
+          "body": "Measure headroom toward Windows 11's 4,094-character limit, inspect shim priority, and run shim-aware command lookups that flag shadowed or truncated entries."
+        },
+        {
+          "title": "Auto-shim overflow directories",
+          "body": "Place lightweight command shims for overflowing tool folders into a single top-of-PATH directory, watch for updates, pin conflicts, and patch PowerShell's where alias."
+        },
+        {
+          "title": "Ship three isolated packages",
+          "body": "Choose between the CLI package, the native desktop GUI bundle with no DLL injection, or the optional standalone Explorer PATH truncation fix."
+        }
+      ],
+      "platforms": "Windows x64 (three packages: CLI, GUI, Explorer fix; WinGet)",
+      "logo": "",
+      "screenshot": {
+        "src": "/apps/screenshots/pathman.png",
+        "alt": "Pathman's welcome page with a PATH headroom meter at 91 percent, an Explorer fix helper and overflow shims",
+        "caption": "Pathman 0.6.0, welcome page.",
+        "width": 1120,
+        "height": 740
+      },
+      "install": {
+        "label": "Download Pathman",
+        "href": "https://github.com/dev-centr/pathman/releases/latest",
+        "commands": [
+          {
+            "label": "CLI (WinGet)",
+            "cmd": "winget install DevCentr.Pathman"
+          },
+          {
+            "label": "Desktop app (WinGet)",
+            "cmd": "winget install DevCentr.PathmanGui"
+          }
+        ]
+      },
+      "links": [],
+      "docs": {
+        "label": "Windows PATH truncation reference",
+        "href": "https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/"
+      },
+      "repo": "https://github.com/dev-centr/pathman",
+      "related": [
+        "devcentr-home",
+        "ibex",
+        "retrace"
+      ]
+    },
+    {
+      "slug": "perfalyzer",
+      "name": "Perfalyzer",
+      "kind": "app",
+      "group": "Windows utilities",
+      "status": "released",
+      "statusNote": "Released as v0.1.1; a native desktop window built with D and dui is currently in progress.",
+      "version": "0.1.1",
+      "tagline": "Frame-timing analyzer and Windows display stutter diagnostics",
+      "summary": "Perfalyzer is a frame-timing analyzer and display diagnostic CLI and desktop app for PC gamers and performance testers. It pinpoints gameplay hitches, presentation-mode switches, and system-level stutter culprits without kernel drivers or DLL injection.",
+      "metaDescription": "Perfalyzer is a Windows x64 CLI and desktop app for analyzing screen recordings, PresentMon CSV frametimes, and user-mode display stutter culprits.",
+      "does": [
+        {
+          "title": "Analyze screen recordings",
+          "body": "Uses ffprobe and an ffmpeg pipe to check frame timestamps, detect motion-gated duplicate frames hidden in constant-frame-rate clips, and report capture-rate limits."
+        },
+        {
+          "title": "Compare PresentMon captures",
+          "body": "Parses PresentMon v1 and v2 CSV logs for frametime percentiles, 1% and 0.1% lows, and flip-mode changes, then exports side-by-side A/B Markdown or JSON reports."
+        },
+        {
+          "title": "Check user-mode system culprits",
+          "body": "Inspects overlays, Game Mode and Game DVR settings, display refresh and VRR limits, DWM overrides, storage cache filters, and 30-day WHEA logs safely in user mode."
+        }
+      ],
+      "platforms": "Windows x64 (setup EXE, MSI, and CLI zip)",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "Download Perfalyzer",
+        "href": "https://github.com/Desktop-Tooling/perfalyzer/releases/latest",
+        "commands": [],
+        "note": "The release has a setup EXE, an MSI and a command-line zip."
+      },
+      "links": [],
+      "docs": {
+        "label": "Read the README",
+        "href": "https://github.com/Desktop-Tooling/perfalyzer#readme"
+      },
+      "repo": "https://github.com/Desktop-Tooling/perfalyzer",
+      "related": [
+        "retrace",
+        "pathman",
+        "dui-dew"
+      ]
+    },
+    {
+      "slug": "retrace",
+      "name": "Retrace",
+      "kind": "app",
+      "group": "Windows utilities",
+      "status": "upcoming",
+      "statusNote": "Upcoming pre-release; no public repository or downloadable release is available yet.",
+      "version": "",
+      "tagline": "Pre-release Windows tool to repair recent-file links after renames",
+      "summary": "Retrace is an upcoming Windows tool for developers and power users that finds and repairs stale recent-file and most-recently-used (MRU) references after folders are renamed. It works offline on snapshots of registry lists, shortcuts, shell histories, and editor state.",
+      "metaDescription": "Retrace is an upcoming Windows tool that repairs stale MRU, shortcut, shell history, and editor recent-file paths safely on offline snapshots.",
+      "does": [
+        {
+          "title": "Scan recent-file stores",
+          "body": "Reads Explorer shortcuts, jump lists, Windows Registry MRU keys, PSReadLine, Bash, and Nushell histories, plus VS Code family recent-workspace files."
+        },
+        {
+          "title": "Rewrite safely on snapshots",
+          "body": "Copies source stores into an offline snapshot folder, defaults to dry-run mode, skips state databases over 512 MB, and never writes to the live registry or profile."
+        },
+        {
+          "title": "Process updates in batches",
+          "body": "Queues stale paths in small background batches via CLI or desktop window and prioritizes an entry and its subtree when polled."
+        }
+      ],
+      "platforms": "Windows (unreleased)",
+      "logo": "/apps/logos/retrace.svg",
+      "screenshot": null,
+      "install": {
+        "label": "Not released yet",
+        "commands": [],
+        "note": "Retrace has no public repository or download yet."
+      },
+      "links": [],
+      "docs": null,
+      "repo": "",
+      "related": [
+        "pathman",
+        "perfalyzer",
+        "dui-dew"
+      ]
+    },
+    {
+      "slug": "notorious",
+      "name": "Notorious",
+      "kind": "app",
+      "group": "Apps",
+      "status": "released",
+      "statusNote": "Released as v0.6.1.",
+      "version": "0.6.1",
+      "tagline": "Cross-platform sticky notes, checklists, and canvas app with a CLI",
+      "summary": "Notorious is a cross-platform desktop notes app for developers and everyday users that combines sticky notes, checklists, plain-text editing, and a drawing canvas. It stores notes locally and includes a JSON CLI so scripts and coding agents can manage them.",
+      "metaDescription": "Notorious is a cross-platform desktop app for sticky notes, checklists, and canvas diagrams, with local JSON storage and an agent-ready CLI.",
+      "does": [
+        {
+          "title": "Organize notes and checklists",
+          "body": "Browse notes in list or grid views with folders, tags, pins, and search, and open sticky-colored windows with font controls and UTF-8 LF defaults."
+        },
+        {
+          "title": "Switch between text and canvas",
+          "body": "Convert paragraphs into canvas text blocks reversibly until diagram shapes are added, and copy clean HTML without sticky colors or Markdown directly to the clipboard."
+        },
+        {
+          "title": "Automate via JSON CLI",
+          "body": "List, create, search, open, and update checklists from terminals or coding agents with the notorious, note, or noto commands and --json output."
+        }
+      ],
+      "platforms": "Windows x64 (installer, zip), Linux x64 (zip), macOS arm64 (zip)",
+      "logo": "/apps/logos/notorious.svg",
+      "screenshot": null,
+      "install": {
+        "label": "Download Notorious",
+        "href": "https://github.com/Desktop-Tooling/notorious/releases/latest",
+        "commands": []
+      },
+      "links": [],
+      "docs": {
+        "label": "Read the README",
+        "href": "https://github.com/Desktop-Tooling/notorious#readme"
+      },
+      "repo": "https://github.com/Desktop-Tooling/notorious",
+      "related": [
+        "devcentr-home",
+        "dui-dew",
+        "perfalyzer"
+      ]
+    },
+    {
+      "slug": "uniconfig",
+      "name": "UniConfig",
+      "kind": "app",
+      "group": "Apps",
+      "status": "released",
+      "statusNote": "Released as v0.2.0.",
+      "version": "0.2.0",
+      "tagline": "Schema-driven desktop settings panel for text configuration files",
+      "summary": "UniConfig is a desktop control panel for developers and power users who edit configuration files that lack a built-in settings UI. It reads JSON Schemas to render structured forms for common config formats, including optional fields not yet in the file.",
+      "metaDescription": "UniConfig is a Windows desktop control panel that uses JSON Schema to edit INI, YAML, TOML, KDL, SDLang, JSON, and .tfvars config files.",
+      "does": [
+        {
+          "title": "Edit seven config formats",
+          "body": "Open and edit INI, YAML, TOML, KDL, SDLang, JSON, and .tfvars files in a structured interface instead of editing raw text by hand."
+        },
+        {
+          "title": "Reveal missing schema fields",
+          "body": "Display human-readable labels, allowed enum values, and legal configuration fields that are currently absent from the opened file."
+        },
+        {
+          "title": "Map files with profiles",
+          "body": "Use KDL profiles to match filename globs to JSON Schemas and keep opened configuration files organized in a saved tree registry."
+        }
+      ],
+      "platforms": "Windows x64 (installer and zip)",
+      "logo": "/apps/logos/uniconfig.svg",
+      "screenshot": null,
+      "install": {
+        "label": "Download UniConfig",
+        "href": "https://github.com/dev-centr/uniconfig/releases/latest",
+        "commands": [],
+        "note": "The release has a setup EXE and a portable zip."
+      },
+      "links": [
+        {
+          "label": "Project overview",
+          "href": "/ideas/uniconfig"
+        }
+      ],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://docs.devcentr.org/tools/uniconfig/"
+      },
+      "repo": "https://github.com/dev-centr/uniconfig",
+      "related": [
+        "devcentr-home",
+        "stack-advisor",
+        "dui-dew"
+      ]
+    },
+    {
+      "slug": "rundock",
+      "name": "Rundock",
+      "kind": "app",
+      "group": "Apps",
+      "status": "preview",
+      "statusNote": "Preview v0.1.11 in early development; core features are still evolving and it is not yet a stable release.",
+      "version": "0.1.11",
+      "tagline": "Local process dock for dev servers, previews, and agent runs",
+      "summary": "Rundock is a preview local service manager and desktop app for developers and coding agents running dev servers, static-site folders, GUI sessions, and CLI tasks. It tracks each run by project, variant, and branch so sessions are reused instead of duplicated.",
+      "metaDescription": "Rundock is an early-development preview daemon, CLI, and desktop app for organizing local dev servers, static folders, and agent runs.",
+      "does": [
+        {
+          "title": "Reuse running dev servers",
+          "body": "Identifies each card by project, variant, branch, and git worktree so humans and coding agents reuse or wake existing servers instead of spawning duplicates."
+        },
+        {
+          "title": "Dock folders and CLI runs",
+          "body": "Serves static output folders with live reload, launches GUI sessions, and stores repeatable CLI commands in a headless daemon that outlives any closed client."
+        },
+        {
+          "title": "Stop trees, hand off pushes",
+          "body": "Stops a whole process tree at once, shows which agent chats are subscribed, and offers a git push to the most recently active connected chat."
+        }
+      ],
+      "platforms": "Windows x64 (preview installer)",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "Download Rundock",
+        "href": "https://github.com/dev-centr/rundock/releases/latest",
+        "commands": []
+      },
+      "links": [],
+      "docs": {
+        "label": "Read the README",
+        "href": "https://github.com/dev-centr/rundock#readme"
+      },
+      "repo": "https://github.com/dev-centr/rundock",
+      "related": [
+        "devcentr-home",
+        "vibrato"
+      ]
+    },
+    {
+      "slug": "ibex",
+      "name": "Ibex",
+      "kind": "cli",
+      "group": "Command-line tools",
+      "status": "released",
+      "statusNote": "Released as v0.2.0.",
+      "version": "0.2.0",
+      "tagline": "Installer-package builder and in-place PATH tool for developers",
+      "summary": "Ibex (Install Builder EXtension) is a cross-platform CLI tool for software developers and release maintainers to scaffold, build, and automate application installers. It also adds local tool folders to user PATH in place and does not replace package managers like WinGet or apt.",
+      "metaDescription": "Ibex is a cross-platform CLI for authoring application installers (zip, NSIS, Inno, MSI, AppImage), emitting CI workflows, and adding folders to PATH.",
+      "does": [
+        {
+          "title": "Build multiple installer formats",
+          "body": "Scaffold and build packages through plugins for portable zips, NSIS, Inno Setup, MSI and MSIX via msi-generator, and Linux AppImage."
+        },
+        {
+          "title": "Install folders in place",
+          "body": "Add a local folder directly to your user PATH without copying binaries elsewhere, and register shell integration from the command line."
+        },
+        {
+          "title": "Automate tools and CI",
+          "body": "Install backend installer compilers, launch their GUI designers on a project, or emit GitHub Actions workflows for release builds."
+        }
+      ],
+      "platforms": "Windows, macOS, and Linux (binaries, WinGet, Homebrew, Scoop)",
+      "logo": "/apps/logos/ibex.svg",
+      "screenshot": null,
+      "install": {
+        "label": "Download Ibex",
+        "href": "https://github.com/dev-centr/ibex-install-builder/releases/latest",
+        "commands": [
+          {
+            "label": "Windows (WinGet)",
+            "cmd": "winget install DevCentr.Ibex"
+          },
+          {
+            "label": "macOS and Linux (Homebrew)",
+            "cmd": "brew tap dev-centr/tap && brew install ibex"
+          },
+          {
+            "label": "Windows (Scoop)",
+            "cmd": "scoop bucket add dev-centr https://github.com/dev-centr/homebrew-tap && scoop install ibex"
+          }
+        ]
+      },
+      "links": [],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://docs.devcentr.org/tools/ibex/latest/index.html"
+      },
+      "repo": "https://github.com/dev-centr/ibex-install-builder",
+      "related": [
+        "pathman",
+        "devcentr-home"
+      ]
+    },
+    {
+      "slug": "prohelp",
+      "name": "Prohelp",
+      "kind": "cli",
+      "group": "Command-line tools",
+      "status": "released",
+      "statusNote": "Released as v0.7.0.",
+      "version": "0.7.0",
+      "tagline": "Structured, progressive terminal help library and CLI tool",
+      "summary": "Prohelp is a progressive help library and CLI tool for developers building command-line programs that need readable, screen-sized documentation instead of long text dumps. It focuses strictly on help rendering and authoring rather than full argument parsing.",
+      "metaDescription": "Prohelp is a cross-platform CLI tool and D library for structured, localized, line-budgeted terminal help panels and help.kdl schema authoring.",
+      "does": [
+        {
+          "title": "Render budgeted help panels",
+          "body": "Prints line-budgeted Unicode box panels that work cleanly with pipes and redirects, plus optional interactive topic windows, glob queries, and localized output."
+        },
+        {
+          "title": "Author and validate schemas",
+          "body": "Generates help.kdl schemas with init and an interactive questionnaire, migrates legacy SDL schemas, previews topics, and enforces strict checks in CI."
+        },
+        {
+          "title": "Intercept apps and shells",
+          "body": "Drops into D programs with a one-line intercept call and installs a shell help wrapper for bash, zsh, fish, Nushell, and PowerShell."
+        }
+      ],
+      "platforms": "Windows, macOS, and Linux",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "Download Prohelp",
+        "href": "https://github.com/FreeCLI/prohelp/releases/latest",
+        "commands": [
+          {
+            "label": "Build from source",
+            "cmd": "dub build -c executable"
+          }
+        ]
+      },
+      "links": [],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://freecli.github.io/prohelp/"
+      },
+      "repo": "https://github.com/FreeCLI/prohelp",
+      "related": [
+        "plush",
+        "pathman"
+      ]
+    },
+    {
+      "slug": "plush",
+      "name": "Plus Shell",
+      "kind": "cli",
+      "group": "Command-line tools",
+      "status": "preview",
+      "statusNote": "Preview v0.4.0; the parser is provisional and the planned nu and bash syntax modes are not implemented yet.",
+      "version": "0.4.0",
+      "tagline": "Preview reference command shell for the FreeCLI architecture",
+      "summary": "Plus Shell (plush) is a preview command-line shell written in D as the reference implementation of the FreeCLI shell architecture. It currently offers an interactive line editor, locale switching, and a provisional parser while compatibility modes are still in progress.",
+      "metaDescription": "Plus Shell (plush) is a preview D command shell for FreeCLI with an interactive line editor, inline language switching, and a provisional sos parser.",
+      "does": [
+        {
+          "title": "Run commands interactively",
+          "body": "Provides a terminal line editor that parses bare words, quoted strings, and flags with a provisional word splitter and launches external programs directly."
+        },
+        {
+          "title": "Switch input languages inline",
+          "body": "Shows the active language code above the prompt and lets you click it or run the lang command to browse regions and save your locale preference."
+        },
+        {
+          "title": "Open progressive shell help",
+          "body": "Supports standard -help flags and interactive -help/interact viewers for the shell and its lang command, plus an installable Windows Terminal profile fragment."
+        }
+      ],
+      "platforms": "D / DUB package (Windows executable and Terminal fragment)",
+      "logo": "/apps/logos/plush.svg",
+      "screenshot": null,
+      "install": {
+        "label": "Download Plus Shell",
+        "href": "https://github.com/FreeCLI/plush/releases/latest",
+        "commands": []
+      },
+      "links": [],
+      "docs": {
+        "label": "Architecture specification",
+        "href": "https://docs.freecli.org/shell-architecture/plush/"
+      },
+      "repo": "https://github.com/FreeCLI/plush",
+      "related": [
+        "prohelp",
+        "pathman"
+      ]
+    },
+    {
+      "slug": "dui-dew",
+      "name": "DUI and Dew",
+      "kind": "library",
+      "group": "Libraries",
+      "status": "released",
+      "statusNote": "Version 0.1.23. Dew replaces the removed rmgui package.",
+      "version": "0.1.23",
+      "tagline": "Retained-mode GUI engine and desktop app kit for the D language",
+      "summary": "Dew and dui are paired D libraries for developers building native desktop user interfaces without stop-the-world UI pauses. Dew provides the retained-mode layout, markup, and rendering engine, while dui adds application state, forms, focus, and navigation helpers.",
+      "metaDescription": "Dew and dui are D libraries for retained-mode desktop UIs with @nogc flex layout, compile-time markup, 13 format adapters, Vello GPU paint, and state.",
+      "does": [
+        {
+          "title": "Build typed D interfaces",
+          "body": "Compose flex layouts with a pure D DSL backed by @nogc arenas, write compile-time markup with D splices, or import views through 13 UI format adapters."
+        },
+        {
+          "title": "Render with GPU or software",
+          "body": "Target Vello 2D GPU rendering, embed wgpu 3D views, or run a headless software backend for automated tests, with built-in logical DPI scaling."
+        },
+        {
+          "title": "Manage state with dui",
+          "body": "Layer DuiApp, reactive state bindings, touch and pointer primitives, and form, focus, and navigation helpers on top of dew."
+        }
+      ],
+      "platforms": "D libraries via DUB (headless CI and GPU desktop hosts)",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "View on GitHub",
+        "href": "https://github.com/dlang-supplemental/dew",
+        "commands": [
+          {
+            "label": "Add Dew to a DUB project",
+            "cmd": "dub add dew"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "DUI repository",
+          "href": "https://github.com/dlang-supplemental/dui"
+        }
+      ],
+      "docs": {
+        "label": "Read the docs",
+        "href": "https://dlang-supplemental.github.io/docs/"
+      },
+      "repo": "https://github.com/dlang-supplemental/dew",
+      "related": [
+        "tgc",
+        "notorious",
+        "pathman"
+      ]
+    },
+    {
+      "slug": "tgc",
+      "name": "tgc",
+      "kind": "library",
+      "group": "Libraries",
+      "status": "released",
+      "statusNote": "Released as v0.2.1 on DUB.",
+      "version": "0.2.1",
+      "tagline": "Opt-in thread-local garbage collector with shared regions for D",
+      "summary": "tgc is an opt-in thread-local garbage collector library for D developers building responsive desktop or multithreaded programs. Each thread collects its own private heap without stopping sibling threads or detached @nogc workers.",
+      "metaDescription": "tgc is an opt-in thread-local garbage collector for D with private per-thread heaps, partitioned shared regions, and std.concurrency helpers.",
+      "does": [
+        {
+          "title": "Isolate per-thread GC pauses",
+          "body": "Gives each attached thread a private heap arena so collection on a worker thread does not stall the UI thread or other threads."
+        },
+        {
+          "title": "Share data via regions",
+          "body": "Lets an explicit set of threads attach to a shared region for cross-thread allocations, pausing only that region's member threads when it collects."
+        },
+        {
+          "title": "Enable at link or runtime",
+          "body": "Turns on via --DRT-gcopt=gc:tgc or a link-time version flag, and provides tgc.concurrency helpers for safe std.concurrency messaging."
+        }
+      ],
+      "platforms": "D library via DUB (DMD 2.112+ or LDC)",
+      "logo": "",
+      "screenshot": null,
+      "install": {
+        "label": "View on code.dlang.org",
+        "href": "https://code.dlang.org/packages/tgc",
+        "commands": [
+          {
+            "label": "Add to a DUB project",
+            "cmd": "dub add tgc"
+          }
+        ]
+      },
+      "links": [],
+      "docs": {
+        "label": "Design write-up",
+        "href": "https://dlang-supplemental.github.io/docs/home/blog/thread-local-gc-tgc/"
+      },
+      "repo": "https://github.com/dlang-supplemental/tgc",
+      "related": [
+        "dui-dew",
+        "notorious"
+      ]
+    }
+  ]
+}
