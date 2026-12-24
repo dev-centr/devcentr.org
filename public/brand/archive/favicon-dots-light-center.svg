@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DevCentr">
+  <title>DevCentr</title>
+  <!-- Archived variant of the 7-dot favicon with a lighter center hub so the alternating outer dots pop out more. -->
+  <defs>
+    <linearGradient id="hub" x1="36" y1="36" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+  </defs>
+  <!-- Orbit guide: light stroke so it does not muddy 16px -->
+  <circle cx="64" cy="64" r="40" fill="none" stroke="#0F766E" stroke-width="4" opacity="0.4"/>
+  <!-- Six satellites (r=12): alternate bright / deep -->
+  <circle cx="64" cy="20" r="12" fill="#2DD4BF"/>
+  <circle cx="98.78" cy="42" r="12" fill="#0F766E"/>
+  <circle cx="98.78" cy="86" r="12" fill="#2DD4BF"/>
+  <circle cx="64" cy="108" r="12" fill="#0F766E"/>
+  <circle cx="29.22" cy="86" r="12" fill="#2DD4BF"/>
+  <circle cx="29.22" cy="42" r="12" fill="#0F766E"/>
+  <!-- Center hub: lighter tint so alternating outer ring reads clearly -->
+  <circle cx="64" cy="64" r="12" fill="url(#hub)"/>
+</svg>
