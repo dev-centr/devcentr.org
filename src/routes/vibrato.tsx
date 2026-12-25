@@ -1,6 +1,7 @@
 import { Meta, Title } from "@solidjs/meta";
 import { For } from "solid-js";
 
+import { CopyCommand } from "~/components/copy-command";
 import { DownloadCta } from "~/components/download-cta";
 import { PageTrail } from "~/components/page-trail";
 import { SiteFooter } from "~/components/site-footer";
@@ -38,17 +39,24 @@ const capabilities = [
   },
 ] as const;
 
+const modulesPreview = [
+  { name: "Rules", detail: "Layered agent rules & templates", status: "Active" },
+  { name: "Chat Search", detail: "Chat Atlas FTS5 + vector IPC", status: "Connected" },
+  { name: "Task list", detail: "Dropin local queue", status: "Idle" },
+  { name: "Extensions", detail: "Upstream catalog pointers", status: "Synced" },
+];
+
 export default function Vibrato() {
   return (
-    <main>
+    <main data-ui-check-page="marketing">
       <Title>Vibrato — DevHome — DevCentr</Title>
       <Meta
         name="description"
         content="DevCentr Vibrato is the standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration."
       />
 
-      <section class="border-b border-border/60">
-        <div class="mx-auto max-w-6xl px-6 pb-16 pt-6 md:px-10 md:pb-24 md:pt-8">
+      <section class="architectural-grid border-b border-[var(--border-subtle)] bg-[var(--surface-primary)]">
+        <div class="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 md:pb-24 md:pt-8 lg:px-10">
           <PageTrail
             crumbs={[
               { label: "DevCentr", href: "/" },
@@ -57,92 +65,131 @@ export default function Vibrato() {
             ]}
           />
 
-          <div class="mt-8 flex items-start gap-5 md:gap-7">
-            <img
-              src="/apps/logos/vibrato.svg"
-              alt=""
-              width="72"
-              height="72"
-              class="mt-1 size-14 shrink-0 rounded-[1.1rem] shadow-[0_12px_40px_-18px_hsl(var(--primary)/0.55)] md:size-[4.5rem]"
-            />
-            <div class="min-w-0">
-              <p class="eyebrow text-primary">Part of DevHome · AI Workspace</p>
-              <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-foreground md:text-6xl">
-                DevCentr Vibrato
-              </h1>
+          <div class="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div>
+              <div class="flex items-start gap-4 sm:gap-5">
+                <img
+                  src="/apps/logos/vibrato.svg"
+                  alt=""
+                  width="64"
+                  height="64"
+                  class="mt-1 size-14 shrink-0 rounded-[var(--radius-panel)] object-contain sm:size-16"
+                />
+                <div class="min-w-0">
+                  <p class="eyebrow text-[var(--accent)]">Part of DevHome · AI Workspace</p>
+                  <h1 class="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
+                    DevCentr Vibrato
+                  </h1>
+                </div>
+              </div>
+
+              <p class="mt-6 max-w-xl font-display text-xl font-medium leading-snug tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                Your AI and vibe-coding workspace.
+              </p>
+              <p class="mt-3 max-w-lg text-base leading-relaxed text-[var(--text-muted)]">
+                A standalone desktop app inside{" "}
+                <a
+                  class="font-medium text-[var(--accent)] underline underline-offset-4"
+                  href="/devhome"
+                >
+                  DevHome
+                </a>{" "}
+                focused on agent rules, chat history search, task lists, extensions, and AI stack
+                configuration.
+              </p>
+
+              <div class="mt-8">
+                <DownloadCta
+                  label="Download Vibrato"
+                  owner="dev-centr"
+                  repo="vibrato"
+                  downloads={VIBRATO_DOWNLOADS}
+                  portables={VIBRATO_PORTABLE}
+                  anchor="download"
+                  trailing={
+                    <a
+                      href="/devhome"
+                      class="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      Explore DevHome
+                    </a>
+                  }
+                />
+                <div class="mt-5">
+                  <CopyCommand
+                    command="winget install DevCentr.Vibrato"
+                    label="Copy WinGet command for Vibrato"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
 
-          <p class="mt-6 max-w-xl font-display text-xl font-medium leading-snug tracking-tight text-foreground/90 md:text-2xl">
-            Your AI and vibe-coding workspace.
-          </p>
-          <p class="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:text-[1.05rem]">
-            A standalone desktop app inside{" "}
-            <a class="text-primary underline-offset-4 hover:underline" href="/devhome">
-              DevHome
-            </a>{" "}
-            focused on agent rules, chat history search, task lists, extensions, and AI stack configuration.
-          </p>
-
-          <div class="mt-10">
-            <DownloadCta
-              label="Download Vibrato"
-              owner="dev-centr"
-              repo="vibrato"
-              downloads={VIBRATO_DOWNLOADS}
-              portables={VIBRATO_PORTABLE}
-              anchor="download"
-              trailing={
-                <>
-                  <a
-                    href="/devhome"
-                    class="inline-flex h-11 items-center justify-center rounded-md border border-border/80 bg-background/40 px-6 font-mono text-xs font-medium caps tracking-[0.16em] text-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
-                  >
-                    Explore DevHome
-                  </a>
-                  <a
-                    href="https://docs.devcentr.org"
-                    class="inline-flex h-11 items-center justify-center rounded-md border border-border/80 bg-background/40 px-6 font-mono text-xs font-medium caps tracking-[0.16em] text-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
-                  >
-                    Read the docs
-                  </a>
-                </>
-              }
-            />
-            <p class="mt-4 font-mono text-xs text-muted-foreground">
-              Windows (WinGet):{" "}
-              <code class="rounded bg-foreground/[0.06] px-2 py-0.5 text-foreground">
-                winget install DevCentr.Vibrato
-              </code>
-            </p>
+            {/* Product-shaped miniature replica of Vibrato v0.4.2 modules */}
+            <div class="overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
+              <div class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <img
+                    src="/apps/logos/vibrato.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    class="size-[18px] rounded-[4px] object-contain"
+                  />
+                  <span class="font-display text-xs font-semibold text-[var(--text-primary)]">
+                    Vibrato
+                  </span>
+                  <span class="font-mono text-[11px] text-[var(--text-muted)]">v0.4.2</span>
+                </div>
+                <span class="font-mono text-[11px] text-[var(--accent)]">Launched from DevHome</span>
+              </div>
+              <div class="divide-y divide-[var(--border-subtle)] p-2">
+                <For each={modulesPreview}>
+                  {(mod) => (
+                    <div class="flex items-center justify-between gap-4 px-3 py-3.5">
+                      <div>
+                        <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
+                          {mod.name}
+                        </p>
+                        <p class="text-xs text-[var(--text-muted)]">{mod.detail}</p>
+                      </div>
+                      <span class="shrink-0 font-mono text-[11px] text-[var(--accent)]">
+                        {mod.status}
+                      </span>
+                    </div>
+                  )}
+                </For>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section>
-        <div class="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
+      <section class="bg-[var(--surface-muted)]">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
           <p class="eyebrow">Capabilities</p>
-          <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            Focused tooling for AI-assisted development.
+          <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
+            Focused tooling for AI-assisted development
           </h2>
-          <p class="mt-4 max-w-2xl text-muted-foreground">
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] md:text-base">
             Vibrato handles rules, chat history, task queues, and AI provider setup while{" "}
-            <a class="text-primary underline-offset-4 hover:underline" href="/devhome">
+            <a class="font-medium text-[var(--accent)] underline underline-offset-4" href="/devhome">
               DevHome
             </a>{" "}
             orchestrates your machine, toolchains, storage, and sibling apps.
           </p>
-          <ul class="mt-14 grid gap-10 md:grid-cols-2">
+          <ul class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             <For each={capabilities}>
               {(c) => (
-                <li class="border-t border-border/70 pt-6">
-                  <p class="font-mono text-[11px] caps tracking-[0.18em] text-primary">{c.n}</p>
-                  <h3 class="mt-2 font-display text-xl font-semibold tracking-tight">{c.title}</h3>
-                  <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{c.body}</p>
+                <li class="border-t border-[var(--border-subtle)] pt-5">
+                  <p class="font-mono text-xs font-medium text-[var(--accent)]">{c.n}</p>
+                  <h3 class="mt-2 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+                    {c.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{c.body}</p>
                   {"href" in c && c.href ? (
                     <a
                       href={c.href}
-                      class="mt-3 inline-block font-mono text-[11px] caps tracking-[0.16em] text-primary underline-offset-4 hover:underline"
+                      class="mt-3 inline-block font-mono text-xs font-medium text-[var(--accent)] no-underline hover:underline"
                     >
                       {c.hrefLabel} →
                     </a>
