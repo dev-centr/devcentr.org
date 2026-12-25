@@ -7,6 +7,7 @@ const dest = join(root, "src", "data", "extensions-catalog.json");
 const candidates = [
   join(root, "devhome", "catalog", "extensions.json"),
   join(root, "..", "devhome", "catalog", "extensions.json"),
+  join(root, "..", "..", "devhome", "catalog", "extensions.json"),
   join(root, "..", "devcentr", "catalog", "extensions.json"),
 ];
 const src = candidates.find((p) => existsSync(p));

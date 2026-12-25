@@ -10,6 +10,7 @@ const destJson = join(destDir, "bootstrap-profiles.json");
 const profileDirs = [
   join(root, "agent-rules", "skills", "bootstrap-org", "profiles"),
   join(root, "..", "agent-rules", "skills", "bootstrap-org", "profiles"),
+  join(root, "..", "..", "agent-rules", "skills", "bootstrap-org", "profiles"),
 ];
 
 const profilesDir = profileDirs.find((p) => existsSync(join(p, "catalog.kdl")));

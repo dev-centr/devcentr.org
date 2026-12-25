@@ -7,6 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const kdlCandidates = [
   join(root, "stack-advisor", "catalog", "advisor.kdl"),
   join(root, "..", "stack-advisor", "catalog", "advisor.kdl"),
+  join(root, "..", "..", "stack-advisor", "catalog", "advisor.kdl"),
   join(root, "toolchain-advisor", "catalog", "advisor.kdl"),
   join(root, "..", "toolchain-advisor", "catalog", "advisor.kdl"),
 ];

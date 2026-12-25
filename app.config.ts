@@ -9,7 +9,7 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 const advisorCandidates = [
   resolve(rootDir, "stack-advisor/lib/src/index.ts"),
   resolve(rootDir, "../stack-advisor/lib/src/index.ts"),
-  // legacy CI/sibling folder names during transition
+  resolve(rootDir, "../../stack-advisor/lib/src/index.ts"),
   resolve(rootDir, "toolchain-advisor/lib/src/index.ts"),
   resolve(rootDir, "../toolchain-advisor/lib/src/index.ts"),
 ];
@@ -17,6 +17,7 @@ const advisorCore = advisorCandidates.find((p) => existsSync(p)) ?? advisorCandi
 const browserCandidates = [
   resolve(rootDir, "stack-advisor/web/src/Browser.tsx"),
   resolve(rootDir, "../stack-advisor/web/src/Browser.tsx"),
+  resolve(rootDir, "../../stack-advisor/web/src/Browser.tsx"),
   resolve(rootDir, "toolchain-advisor/web/src/Browser.tsx"),
   resolve(rootDir, "../toolchain-advisor/web/src/Browser.tsx"),
 ];
@@ -25,6 +26,7 @@ const browserUi =
 const browserCssCandidates = [
   resolve(rootDir, "stack-advisor/web/src/browser.css"),
   resolve(rootDir, "../stack-advisor/web/src/browser.css"),
+  resolve(rootDir, "../../stack-advisor/web/src/browser.css"),
   resolve(rootDir, "toolchain-advisor/web/src/browser.css"),
   resolve(rootDir, "../toolchain-advisor/web/src/browser.css"),
 ];
@@ -45,8 +47,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     resolve: {
-      // Exact finds: string aliases are prefix-matched, so `@devcentr/stack-advisor`
-      // would otherwise swallow `@devcentr/stack-advisor/styles.css` as Browser.tsx/styles.css.
       alias: [
         {
           find: "@devcentr/stack-advisor/styles.css",

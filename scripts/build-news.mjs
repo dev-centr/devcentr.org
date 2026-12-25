@@ -29,6 +29,7 @@ const changelogSources = [
     paths: [
       join(root, "devhome", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
       join(root, "..", "devhome", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
+      join(root, "..", "..", "devhome", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
       join(root, "devcentr", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
     ],
     docsUrl: "https://docs.devcentr.org/platforms/devcentr/changelog/",
@@ -39,6 +40,7 @@ const changelogSources = [
     paths: [
       join(root, "general-knowledge", "docs", "modules", "ROOT", "pages", "changelog.adoc"),
       join(root, "..", "general-knowledge", "docs", "modules", "ROOT", "pages", "changelog.adoc"),
+      join(root, "..", "..", "general-knowledge", "docs", "modules", "ROOT", "pages", "changelog.adoc"),
     ],
     docsUrl: "https://docs.devcentr.org/general-knowledge/changelog/",
   },
@@ -46,8 +48,10 @@ const changelogSources = [
     id: "docs-portal",
     label: "Org-wide Changelog",
     paths: [
+      join(root, "docs-portal", "docs", "modules", "ROOT", "pages", "changelog", "org.adoc"),
       join(root, "docs", "docs", "modules", "ROOT", "pages", "changelog", "org.adoc"),
       join(root, "..", "docs", "docs", "modules", "ROOT", "pages", "changelog", "org.adoc"),
+      join(root, "..", "..", "docs", "docs", "modules", "ROOT", "pages", "changelog", "org.adoc"),
     ],
     docsUrl: "https://docs.devcentr.org/home/changelog/org/",
   },
