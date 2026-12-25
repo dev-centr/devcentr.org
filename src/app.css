@@ -3,67 +3,11 @@
 @import "@fontsource/source-code-pro/latin-400.css";
 @import "@fontsource/source-code-pro/latin-500.css";
 @import "tailwindcss";
+@import "./styles/design-system.css";
 
 @custom-variant dark (
   &:where(.dark, .dark *, [data-kb-theme="dark"], [data-kb-theme="dark"] *)
 );
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-spin-rev {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes hub-pulse {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.07);
-  }
-}
-
-@keyframes content-show {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes content-hide {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
 
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
@@ -97,44 +41,15 @@
   --animate-content-show: content-show 0.18s ease-out both;
   --animate-content-hide: content-hide 0.18s ease-out both;
   --animate-in: content-show 0.18s ease-out both;
-  --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-orbit: orbit-spin 56s linear infinite;
-  --animate-orbit-rev: orbit-spin-rev 40s linear infinite;
-  --animate-hub-pulse: hub-pulse 4.5s ease-in-out infinite;
+  --animate-rise: var(--motion-rise);
+  --animate-orbit: var(--motion-orbit);
+  --animate-orbit-rev: var(--motion-orbit-rev);
+  --animate-hub-pulse: var(--motion-hub-pulse);
 }
 
 @layer base {
   :root {
-    /* Locked architectural token contract (Light) */
-    --surface-primary: #f6f8fa;
-    --surface-muted: #ebf0f4;
-    --surface-elevated: #ffffff;
-    --text-primary: #0b131b;
-    --text-muted: #475566;
-    --accent: #0d7a6f;
-    --accent-hover: #0a635a;
-    --accent-ink: #ffffff;
-    --accent-soft: rgba(13, 122, 111, 0.08);
-    --border-subtle: rgba(11, 19, 27, 0.11);
-    --border-strong: rgba(11, 19, 27, 0.22);
-    --grid-dot: rgba(11, 19, 27, 0.08);
-
-    /* Strict 2-step radius scale */
-    --radius-control: 6px;
-    --radius-panel: 14px;
-
-    /* Shared spacing scale */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
-    --space-24: 6rem;
-
-    /* Legacy Tailwind/Kobalte HSL bridge mapped onto locked tokens */
+    /* Legacy Tailwind/Kobalte HSL bridge mapped onto locked tokens in ./styles/design-system.css */
     --background: 210 29% 97%;
     --foreground: 210 42% 7%;
     --card: 0 0% 100%;
@@ -156,64 +71,11 @@
     --ring: 174 81% 26%;
     --signal: 174 81% 26%;
     --plane: 210 42% 16%;
-    --text-case: uppercase;
-
-    /* Architecture diagrams (inline + themed-svg host output) */
-    --diagram-ink: #0b131b;
-    --diagram-muted: #475566;
-    --diagram-surface: #ffffff;
-    --diagram-card: #ebf0f4;
-    --diagram-border: #cfd7df;
-    --diagram-edge: #5d6c7c;
-    --diagram-accent: #0d7a6f;
-    --diagram-accent-soft: #e2f2f0;
-    --diagram-ok: #0d7a6f;
-    --diagram-ok-soft: #e2f2f0;
-    --diagram-font: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-
-    --themed-svg-diagram-color-canvas: var(--surface-primary);
-    --themed-svg-diagram-color-surface-primary: var(--surface-elevated);
-    --themed-svg-diagram-color-surface-secondary: var(--surface-muted);
-    --themed-svg-diagram-color-text-primary: var(--text-primary);
-    --themed-svg-diagram-color-border-primary: var(--diagram-border);
-    --themed-svg-diagram-color-edge: var(--diagram-edge);
-    --themed-svg-diagram-color-accent-primary: var(--accent);
-    --themed-svg-diagram-color-accent-on-primary: var(--accent-ink);
-    --themed-svg-diagram-color-status-warning: var(--surface-muted);
-    --themed-svg-diagram-color-status-warning-border: var(--text-muted);
-    --themed-svg-diagram-color-status-danger: rgba(185, 28, 28, 0.14);
-    --themed-svg-diagram-color-status-danger-border: #b91c1c;
-    --themed-svg-openshell-diagram-color-surface-primary: var(--diagram-surface);
-    --themed-svg-openshell-diagram-color-surface-secondary: var(--diagram-card);
-    --themed-svg-openshell-diagram-color-text-primary: var(--diagram-ink);
-    --themed-svg-openshell-diagram-color-border-primary: var(--diagram-border);
-    --themed-svg-openshell-diagram-color-edge: var(--diagram-edge);
-    --themed-svg-freecli-diagram-color-surface-primary: var(--diagram-surface);
-    --themed-svg-freecli-diagram-color-surface-secondary: var(--diagram-card);
-    --themed-svg-freecli-diagram-color-text-primary: var(--diagram-ink);
-    --themed-svg-freecli-diagram-color-border-primary: var(--diagram-border);
-    --themed-svg-freecli-diagram-color-edge: var(--diagram-edge);
-
-    color-scheme: light;
   }
 
   .dark,
   [data-kb-theme="dark"] {
-    /* Locked architectural token contract (Dark) */
-    --surface-primary: #090d12;
-    --surface-muted: #0f151d;
-    --surface-elevated: #141c26;
-    --text-primary: #ecf2f5;
-    --text-muted: #96a5b4;
-    --accent: #2dd4bf;
-    --accent-hover: #5eead4;
-    --accent-ink: #061315;
-    --accent-soft: rgba(45, 212, 191, 0.11);
-    --border-subtle: rgba(236, 242, 245, 0.11);
-    --border-strong: rgba(236, 242, 245, 0.22);
-    --grid-dot: rgba(236, 242, 245, 0.08);
-
-    /* Legacy Tailwind/Kobalte HSL bridge mapped onto locked tokens */
+    /* Legacy Tailwind/Kobalte HSL bridge mapped onto locked tokens in ./styles/design-system.css */
     --background: 213 33% 5%;
     --foreground: 200 28% 94%;
     --card: 213 31% 11%;
@@ -235,138 +97,10 @@
     --ring: 172 66% 50%;
     --signal: 172 66% 50%;
     --plane: 200 28% 94%;
-
-    --diagram-ink: #ecf2f5;
-    --diagram-muted: #96a5b4;
-    --diagram-surface: #141c26;
-    --diagram-card: #0f151d;
-    --diagram-border: #2a3644;
-    --diagram-edge: #7b8c9d;
-    --diagram-accent: #2dd4bf;
-    --diagram-accent-soft: #102a29;
-    --diagram-ok: #2dd4bf;
-    --diagram-ok-soft: #102a29;
-
-    --themed-svg-diagram-color-canvas: var(--surface-primary);
-    --themed-svg-diagram-color-surface-primary: var(--surface-elevated);
-    --themed-svg-diagram-color-surface-secondary: var(--surface-muted);
-    --themed-svg-diagram-color-text-primary: var(--text-primary);
-    --themed-svg-diagram-color-border-primary: var(--diagram-border);
-    --themed-svg-diagram-color-edge: var(--diagram-edge);
-    --themed-svg-diagram-color-accent-primary: var(--accent);
-    --themed-svg-diagram-color-accent-on-primary: var(--accent-ink);
-    --themed-svg-diagram-color-status-warning: var(--surface-muted);
-    --themed-svg-diagram-color-status-warning-border: var(--text-muted);
-    --themed-svg-diagram-color-status-danger: rgba(248, 113, 113, 0.2);
-    --themed-svg-diagram-color-status-danger-border: #f87171;
-    --themed-svg-openshell-diagram-color-surface-primary: var(--diagram-surface);
-    --themed-svg-openshell-diagram-color-surface-secondary: var(--diagram-card);
-    --themed-svg-openshell-diagram-color-text-primary: var(--diagram-ink);
-    --themed-svg-openshell-diagram-color-border-primary: var(--diagram-border);
-    --themed-svg-openshell-diagram-color-edge: var(--diagram-edge);
-    --themed-svg-freecli-diagram-color-surface-primary: var(--diagram-surface);
-    --themed-svg-freecli-diagram-color-surface-secondary: var(--diagram-card);
-    --themed-svg-freecli-diagram-color-text-primary: var(--diagram-ink);
-    --themed-svg-freecli-diagram-color-border-primary: var(--diagram-border);
-    --themed-svg-freecli-diagram-color-edge: var(--diagram-edge);
-
-    color-scheme: dark;
   }
 
   * {
     @apply border-border;
-  }
-
-  html {
-    background-color: var(--surface-primary);
-    color: var(--text-primary);
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply m-0 min-h-dvh overflow-x-hidden font-sans antialiased;
-    background-color: var(--surface-primary);
-    color: var(--text-primary);
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-  }
-
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-}
-
-@layer utilities {
-  .architectural-grid {
-    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    text-transform: var(--text-case);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--text-muted);
-  }
-
-  .caps {
-    text-transform: var(--text-case);
-  }
-
-  .rise {
-    animation: var(--animate-rise);
-  }
-
-  .rise-delay-1 {
-    animation-delay: 0.07s;
-  }
-
-  .rise-delay-2 {
-    animation-delay: 0.14s;
-  }
-
-  .rise-delay-3 {
-    animation-delay: 0.21s;
-  }
-
-  .orbit-spin {
-    animation: var(--animate-orbit);
-    transform-origin: center;
-  }
-
-  .orbit-spin-rev {
-    animation: var(--animate-orbit-rev);
-    transform-origin: center;
-  }
-
-  .hub-pulse {
-    animation: var(--animate-hub-pulse);
-    transform-origin: center;
-  }
-
-  /* Subtle asymmetric contour accent for distinct anchor panels (wabi-sabi break) */
-  .anchor-panel {
-    border-radius: var(--radius-panel) 6px var(--radius-panel) 10px;
   }
 }
 

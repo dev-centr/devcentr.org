@@ -82,10 +82,13 @@ Custom domain `devcentr.org` is configured in the repository's Pages settings.
 == Key source locations
 
 * `src/routes/` — page components
+* `src/styles/design-system.css` — framework-agnostic canonical CSS token & primitive contract (imported first by `src/app.css`)
 * `src/components/` — shared UI (header, footer, diagrams, toolchain browser widget, agent skills catalog)
 * `src/lib/` — catalog data, changelog loader, theme reveal, site links
+* `DESIGN.md` — prose design system spec (paired with `src/styles/design-system.css` and `public/.well-known/design-system.kdl`)
 * `content/news/` — authored news (see xref:explanation/news-and-changelog.adoc[News & changelog pipeline])
 * `public/brand/` — SVG logo marks (canonical org assets live in `.github` profile repos)
 * `public/brand/index.html` — human page for brand assets; links to the identity document
+* `public/.well-known/design-system.kdl` — machine-readable design-system export consumed by Antora hubs and `antora-wiki` tenants
 * `public/.well-known/identity.json` — identity document apps fetch (`spec` 1, slots with a `variants` array)
 * `scripts/` — news/changelog build, advisor and bootstrap-profile sync, SPA fallback, logo rasterize

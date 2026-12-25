@@ -3,6 +3,13 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-24
+
+=== Codified web design system
+
+* Extracted the framework-agnostic `v0.2.0` (`minimal` tier) token contract into `src/styles/design-system.css`, rewrote `DESIGN.md`, synced `public/.well-known/design-system.kdl`, and added `.devcentr/file-ownership.kdl`.
+* Detail: xref:changelog-details/2026-12-24 - design-system-codification.adoc[Codified web design system].
+
 == 2026-12-05
 
 === GPU API essay rewrite

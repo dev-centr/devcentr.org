@@ -3,6 +3,13 @@
 
 == 2026-12-24
 
+=== Codified web design system (CSS, prose, and KDL)
+
+* Extracted the framework-agnostic `v0.2.0` (`minimal` tier: cool steel neutrals + Teal signal) token and primitive contract into `src/styles/design-system.css`, imported first by `src/app.css` while moving `.eyebrow` into `@layer components` so utility color overrides stay clean.
+* Rewrote `DESIGN.md` with full light/dark token tables, functional color roles, typography scale, spacing/radius rules, band cadence, controls/accessibility contracts, motion rules, anti-patterns, and an evolution checklist.
+* Synced `public/.well-known/design-system.kdl` to the live `v0.2.0` tokens (`complexity "minimal"`, `Plus Jakarta Sans Variable` + `Space Grotesk Variable` + `Source Code Pro`, `6px`/`14px` radii, and updated light/dark schemes) and added `.devcentr/file-ownership.kdl`.
+* Updated `AGENTS.md` and `docs/modules/devcentr-org/pages/explanation/site-architecture.adoc` to point future agents at the locked trio.
+
 === Full site redesign (v0.2.0)
 
 * Rebuilt the site shell and marketing layout with dual-theme semantic tokens (`Plus Jakarta Sans` + `Space Grotesk` + `Source Code Pro`), flat sticky header navigation, single-row mobile drawer, and Cloudflare-style footer hierarchy.

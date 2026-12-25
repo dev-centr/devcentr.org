@@ -1,0 +1,11 @@
+= Codified web design system
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-24
+
+Extracted the live `v0.2.0` web design system for `devcentr.org` into three synchronized artifacts so future pages and agents inherit the visual language mechanically rather than from memory:
+
+* `src/styles/design-system.css` — framework-agnostic pure CSS custom properties (surfaces, ink, Teal signal accent, borders, dot grid, spacing, 2-step radii, typography, motion, and diagram / `--themed-svg-*` bridges) with `.eyebrow` placed in `@layer components`. Imported first by `src/app.css`.
+* `DESIGN.md` — full prose specification covering complexity tier (`minimal`), allowed/disallowed color utility rules, typography scale and letter-case contract, band cadence, product-shaped replicas, controls/accessibility, brand mark and motion, anti-patterns, and evolution steps.
+* `public/.well-known/design-system.kdl` — machine-readable export synced to the live `v0.2.0` tokens (`complexity "minimal"`, `version "0.2.0"`, updated fonts, radii, and light/dark palettes) for `@antora-supplemental/design-system` and `antora-wiki` consumers.
+
+Also added `.devcentr/file-ownership.kdl` claiming `.devcentr/file-ownership.kdl`, `.devcentr/fonts.kdl`, and `public/.well-known/design-system.kdl`, and updated `AGENTS.md` and xref:explanation/site-architecture.adoc[Site architecture].
