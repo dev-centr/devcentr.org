@@ -64,7 +64,9 @@ export function DevHomeWorkbench() {
           <span class="font-display text-xs font-semibold tracking-tight text-[var(--text-primary)]">
             DevCentr Home
           </span>
-          <span class="font-mono text-[11px] text-[var(--text-muted)]">v0.7.0</span>
+          <span class="rounded bg-[var(--accent-warm-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-warm)]">
+            v0.7.0
+          </span>
         </div>
         <div class="hidden items-center gap-3 font-mono text-[11px] text-[var(--text-muted)] sm:flex">
           <span>CODE_ROOT: Z:\code</span>
@@ -163,7 +165,15 @@ export function DevHomeWorkbench() {
                         <span class="hidden font-mono text-xs text-[var(--text-muted)] sm:inline">
                           {row.version}
                         </span>
-                        <span class="text-right font-mono text-xs font-medium text-[var(--accent)]">
+                        <span
+                          class={`text-right font-mono text-xs font-medium ${
+                            row.status === "Synced"
+                              ? "text-[var(--accent-warm)]"
+                              : row.status === "Installed"
+                                ? "text-[var(--text-muted)]"
+                                : "text-[var(--accent)]"
+                          }`}
+                        >
                           {row.status}
                         </span>
                       </div>
@@ -176,7 +186,7 @@ export function DevHomeWorkbench() {
                 <div class="space-y-4">
                   <div class="grid gap-3 sm:grid-cols-2">
                     <div class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-4">
-                      <p class="font-mono text-[11px] text-[var(--text-muted)]">Stack Advisor path</p>
+                      <p class="font-mono text-[11px] font-medium text-[var(--accent-warm)]">Stack Advisor path</p>
                       <p class="mt-2 font-display text-sm font-semibold text-[var(--text-primary)]">
                         Windows x64 → Native → D → LDC
                       </p>
@@ -185,7 +195,7 @@ export function DevHomeWorkbench() {
                       </p>
                     </div>
                     <div class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-4">
-                      <p class="font-mono text-[11px] text-[var(--text-muted)]">WSL &amp; ecosystems</p>
+                      <p class="font-mono text-[11px] font-medium text-[var(--accent-warm)]">WSL &amp; ecosystems</p>
                       <p class="mt-2 font-display text-sm font-semibold text-[var(--text-primary)]">
                         Ubuntu 24.04 · Flutter SDK
                       </p>
@@ -212,10 +222,11 @@ export function DevHomeWorkbench() {
                       <span class="font-mono font-medium text-[var(--text-primary)]">
                         Z:\code (ReFS · Code)
                       </span>
-                      <span class="font-mono text-[var(--text-muted)]">11.0 GB reclaimable caches</span>
+                      <span class="font-mono font-medium text-[var(--accent-warm)]">11.0 GB reclaimable caches</span>
                     </div>
-                    <div class="h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
-                      <div class="h-full w-[62%] rounded-full bg-[var(--accent)]" />
+                    <div class="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
+                      <div class="h-full w-[46%] bg-[var(--accent)]" />
+                      <div class="h-full w-[18%] bg-[var(--accent-warm)]" />
                     </div>
                   </div>
                   <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">

@@ -76,7 +76,7 @@ export default function Vibrato() {
                   class="mt-1 size-14 shrink-0 rounded-[var(--radius-panel)] object-contain sm:size-16"
                 />
                 <div class="min-w-0">
-                  <p class="eyebrow text-[var(--accent)]">Part of DevHome · AI Workspace</p>
+                  <p class="eyebrow text-[var(--accent-warm)]">Part of DevHome · AI Workspace</p>
                   <h1 class="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
                     DevCentr Vibrato
                   </h1>
@@ -138,7 +138,9 @@ export default function Vibrato() {
                   <span class="font-display text-xs font-semibold text-[var(--text-primary)]">
                     Vibrato
                   </span>
-                  <span class="font-mono text-[11px] text-[var(--text-muted)]">v0.4.2</span>
+                  <span class="rounded bg-[var(--accent-warm-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-warm)]">
+                    v0.4.2
+                  </span>
                 </div>
                 <span class="font-mono text-[11px] text-[var(--accent)]">Launched from DevHome</span>
               </div>
@@ -152,7 +154,15 @@ export default function Vibrato() {
                         </p>
                         <p class="text-xs text-[var(--text-muted)]">{mod.detail}</p>
                       </div>
-                      <span class="shrink-0 font-mono text-[11px] text-[var(--accent)]">
+                      <span
+                        class={`shrink-0 font-mono text-[11px] font-medium ${
+                          mod.status === "Synced"
+                            ? "text-[var(--accent-warm)]"
+                            : mod.status === "Idle"
+                              ? "text-[var(--text-muted)]"
+                              : "text-[var(--accent)]"
+                        }`}
+                      >
                         {mod.status}
                       </span>
                     </div>
@@ -166,7 +176,7 @@ export default function Vibrato() {
 
       <section class="bg-[var(--surface-muted)]">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
-          <p class="eyebrow">Capabilities</p>
+          <p class="eyebrow text-[var(--accent-warm)]">Capabilities</p>
           <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
             Focused tooling for AI-assisted development
           </h2>
@@ -181,7 +191,7 @@ export default function Vibrato() {
             <For each={capabilities}>
               {(c) => (
                 <li class="border-t border-[var(--border-subtle)] pt-5">
-                  <p class="font-mono text-xs font-medium text-[var(--accent)]">{c.n}</p>
+                  <p class="font-mono text-xs font-medium text-[var(--accent-warm)]">{c.n}</p>
                   <h3 class="mt-2 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">
                     {c.title}
                   </h3>

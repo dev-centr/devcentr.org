@@ -124,7 +124,7 @@ export function OrbitalShowcase() {
               stroke-linecap="round"
               opacity="0.48"
             />
-            <circle cx={CX + 112} cy={CY} r="4" fill="currentColor" opacity="0.65" />
+            <circle cx={CX + 112} cy={CY} r="4" fill="var(--accent-warm)" opacity="0.85" />
             <circle cx={CX - 112} cy={CY} r="3" fill="currentColor" opacity="0.5" />
           </g>
 
@@ -148,10 +148,10 @@ export function OrbitalShowcase() {
                 y1={CY}
                 x2={pos.svgX}
                 y2={pos.svgY}
-                stroke="currentColor"
+                stroke="var(--accent-warm)"
                 stroke-width="1.5"
                 stroke-dasharray="4 4"
-                opacity="0.7"
+                opacity="0.85"
               />
             );
           })()}
@@ -168,10 +168,10 @@ export function OrbitalShowcase() {
               width="84"
               height="84"
               rx="10"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.25"
-              opacity="0.24"
+              fill="var(--accent-warm-soft)"
+              stroke="var(--accent-warm)"
+              stroke-width="1.5"
+              opacity="0.82"
               class="hub-pulse"
               style={{
                 "transform-box": "fill-box",
@@ -192,8 +192,8 @@ export function OrbitalShowcase() {
           aria-label="Inspect DevHome (flagship hub)"
           class={`absolute left-1/2 top-1/2 flex size-[82px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-[var(--radius-panel)] border transition-all ${
             activeId() === DEVHOME_APP.id
-              ? "border-[var(--accent)] bg-[var(--surface-elevated)] shadow-sm"
-              : "border-[var(--border-subtle)] bg-[var(--surface-elevated)] hover:border-[var(--accent)]"
+              ? "border-[var(--accent-warm)] bg-[var(--surface-elevated)] ring-2 ring-[var(--accent-warm-soft)]"
+              : "border-[var(--border-subtle)] bg-[var(--surface-elevated)] hover:border-[var(--accent-warm)]"
           }`}
         >
           <img
@@ -269,7 +269,9 @@ export function OrbitalShowcase() {
                 {activeApp().external ? "GitHub ↗" : "Open →"}
               </a>
             </div>
-            <p class="font-mono text-[11px] text-[var(--text-muted)]">{activeApp().role}</p>
+            <p class="mt-1 inline-block rounded-[var(--radius-control)] bg-[var(--accent-warm-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-warm)]">
+              {activeApp().role}
+            </p>
             <p class="mt-1 line-clamp-2 min-h-[2.4rem] text-xs leading-relaxed text-[var(--text-muted)]">
               {activeApp().summary}
             </p>

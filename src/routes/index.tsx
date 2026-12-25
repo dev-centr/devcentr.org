@@ -31,7 +31,7 @@ const ecosystemTools = [
         <span class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] px-2 py-1 text-[var(--text-primary)]">
           dlang
         </span>
-        <span class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] px-2 py-1 text-[var(--text-muted)]">
+        <span class="rounded-[var(--radius-control)] border border-[var(--accent-warm-border)] bg-[var(--accent-warm-soft)] px-2 py-1 text-[var(--accent-warm)]">
           ldc2
         </span>
       </div>
@@ -49,7 +49,7 @@ const ecosystemTools = [
       <div class="space-y-1.5 font-mono text-[11px] text-[var(--text-muted)]">
         <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-1">
           <span class="text-[var(--text-primary)]">bootstrap-org</span>
-          <span>9 profiles</span>
+          <span class="text-[var(--accent-warm)]">9 profiles</span>
         </div>
         <div class="flex items-center justify-between">
           <span class="text-[var(--text-primary)]">view-conformance</span>
@@ -73,7 +73,7 @@ const ecosystemTools = [
           <span class="text-[var(--accent)]">install link</span>
         </div>
         <div class="flex items-center justify-between">
-          <span>source-pinned</span>
+          <span class="text-[var(--accent-warm)]">source-pinned</span>
           <span>upstream git</span>
         </div>
       </div>
@@ -103,8 +103,8 @@ export default function Home() {
       <section class="architectural-grid border-b border-[var(--border-subtle)] bg-[var(--surface-primary)]">
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 lg:px-10 lg:py-20">
           <div class="flex flex-col items-start">
-            <p class="rise eyebrow inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1 text-[var(--text-primary)]">
-              <span class="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            <p class="rise eyebrow inline-flex items-center gap-2 rounded-full border border-[var(--accent-warm-border)] bg-[var(--surface-elevated)] px-3 py-1 text-[var(--text-primary)]">
+              <span class="size-1.5 rounded-full bg-[var(--accent-warm)]" aria-hidden="true" />
               DevHome v0.7 · Open developer ecosystem
             </p>
 
@@ -166,7 +166,7 @@ export default function Home() {
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
           <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div class="max-w-2xl">
-              <p class="eyebrow">Inside DevHome</p>
+              <p class="eyebrow text-[var(--accent-warm)]">Inside DevHome</p>
               <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
                 A calm command surface for everything around your code
               </h2>
@@ -185,7 +185,7 @@ export default function Home() {
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
           <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div class="max-w-2xl">
-              <p class="eyebrow">The suite</p>
+              <p class="eyebrow text-[var(--accent-warm)]">The suite</p>
               <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
                 Fourteen focused apps. One shared standard.
               </h2>
@@ -200,7 +200,7 @@ export default function Home() {
 
           <div class="mt-12 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
             {/* Left: Featured companion apps with dedicated site pages (wabi-sabi anchor panel) */}
-            <div class="anchor-panel border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-8">
+            <div class="anchor-panel border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-warm)] bg-[var(--surface-elevated)] p-6 sm:p-8">
               <p class="mb-6 text-[13px] font-medium text-[var(--text-muted)]">
                 Featured companions with guides &amp; product pages
               </p>
@@ -284,7 +284,7 @@ export default function Home() {
       <section class="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)]">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
           <div class="max-w-2xl">
-            <p class="eyebrow">Web tools &amp; automation</p>
+            <p class="eyebrow text-[var(--accent-warm)]">Web tools &amp; automation</p>
             <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
               Try the ecosystem right in the browser
             </h2>
@@ -298,7 +298,7 @@ export default function Home() {
                   class="group flex flex-col justify-between gap-6 rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 no-underline transition-colors hover:border-[var(--accent)]"
                 >
                   <div>
-                    <p class="eyebrow">{tool.eyebrow}</p>
+                    <p class="eyebrow text-[var(--accent-warm)]">{tool.eyebrow}</p>
                     <h3 class="mt-2 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)]">
                       {tool.title}
                     </h3>
@@ -325,7 +325,7 @@ export default function Home() {
       <section class="border-b border-[var(--border-subtle)] bg-[var(--surface-primary)]">
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[0.88fr_1.12fr] lg:px-10">
           <div>
-            <p class="eyebrow">How toolchains should work</p>
+            <p class="eyebrow text-[var(--accent-warm)]">How toolchains should work</p>
             <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
               Stop juggling version managers
             </h2>
@@ -368,7 +368,7 @@ export default function Home() {
             <div>
               <div class="mb-6 flex items-baseline justify-between gap-4">
                 <div>
-                  <p class="eyebrow">Writing &amp; news</p>
+                  <p class="eyebrow text-[var(--accent-warm)]">Writing &amp; news</p>
                   <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] md:text-3xl">
                     Latest from the desk
                   </h2>
@@ -394,7 +394,13 @@ export default function Home() {
                           <span class="font-display text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
                             {post.title}
                           </span>
-                          <span class="ml-2 font-mono text-[11px] text-[var(--text-muted)]">
+                          <span
+                            class={`ml-2 inline-block rounded px-1.5 py-0.5 align-middle font-mono text-[10px] font-medium ${
+                              post.kind === "News"
+                                ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
+                                : "bg-[var(--accent-soft)] text-[var(--accent)]"
+                            }`}
+                          >
                             {post.kind}
                           </span>
                         </div>
@@ -411,7 +417,7 @@ export default function Home() {
             <div>
               <div class="mb-6 flex items-baseline justify-between gap-4">
                 <div>
-                  <p class="eyebrow">Shipped</p>
+                  <p class="eyebrow text-[var(--accent-warm)]">Shipped</p>
                   <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] md:text-3xl">
                     Changelog
                   </h2>
@@ -435,7 +441,7 @@ export default function Home() {
                           {entry.date}
                         </time>
                       </div>
-                      <p class="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                      <p class="mt-0.5 font-mono text-[11px] font-medium text-[var(--accent-warm)]">
                         {entry.sourceLabel}
                       </p>
                     </li>
