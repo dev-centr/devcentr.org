@@ -187,6 +187,17 @@ export const SUITE_APPS: SuiteApp[] = [
     logo: "/apps/logos/pkgpublish.svg",
     external: true,
   },
+  {
+    id: "repo-drive",
+    name: "RepoDrive",
+    role: "Virtual repo drive",
+    category: "workspace",
+    summary:
+      "Zero-checkout virtual filesystem daemon, drive mounter, and desktop GUI for Git history, branches, worktrees, and forge repos.",
+    href: "https://github.com/dev-centr/repo-drive",
+    logo: "/apps/logos/repo-drive.svg",
+    external: true,
+  },
 ];
 
 export const FEATURED_SUITE_APPS = SUITE_APPS.filter((a) => a.featured);

@@ -234,6 +234,16 @@ export const products: CatalogItem[] = [
     tags: "Tooling · Email · Reports",
   },
   {
+    id: "repo-drive",
+    name: "RepoDrive",
+    summary:
+      "Zero-checkout virtual filesystem daemon, drive mounter, and desktop GUI for Git history, branches, worktrees, and forge repos.",
+    href: "https://github.com/dev-centr/repo-drive",
+    external: true,
+    logo: "/apps/logos/repo-drive.svg",
+    tags: "DevHome sub-app · Version control",
+  },
+  {
     id: "uniprovider",
     name: "UniProvider",
     summary:
