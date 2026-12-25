@@ -145,29 +145,43 @@ export function DownloadCta(props: Props) {
 
       <p class="text-[11px] leading-snug text-muted-foreground">{detectedLine()}</p>
 
-      <label class="flex flex-col gap-1 text-[11px] text-muted-foreground">
+      <label class="flex flex-col gap-1.5 text-[11px] text-muted-foreground">
         <span>Another platform</span>
-        <select
-          class="h-11 min-w-[12rem] rounded-md border border-border/80 bg-background/70 px-2.5 font-mono text-base text-foreground xl:h-9 xl:text-xs"
-          value={selected() ?? ""}
-          disabled={!ready()}
-          onChange={(e) => {
-            const v = e.currentTarget.value;
-            setChosen((DISTROS.some((d) => d.id === v) ? v : null) as DistroId | null);
-          }}
-        >
-          <Show when={!desktopDefault(kind() ?? "unknown")}>
-            <option value="">Choose a platform</option>
-          </Show>
-          <For each={DISTROS}>
-            {(d) => (
-              <option value={d.id}>
-                {d.label}
-                {ready() && !installerAvailable(d.id) ? " — none yet" : ""}
-              </option>
-            )}
-          </For>
-        </select>
+        <div class="relative inline-flex w-fit items-center">
+          <select
+            class="min-h-11 min-w-[12.5rem] appearance-none rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] py-2 pl-3 pr-9 font-sans text-base font-medium leading-normal text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60 xl:min-h-9 xl:py-1.5 xl:text-sm"
+            value={selected() ?? ""}
+            disabled={!ready()}
+            onChange={(e) => {
+              const v = e.currentTarget.value;
+              setChosen((DISTROS.some((d) => d.id === v) ? v : null) as DistroId | null);
+            }}
+          >
+            <Show when={!desktopDefault(kind() ?? "unknown")}>
+              <option value="">Choose a platform</option>
+            </Show>
+            <For each={DISTROS}>
+              {(d) => (
+                <option value={d.id}>
+                  {d.label}
+                  {ready() && !installerAvailable(d.id) ? " — none yet" : ""}
+                </option>
+              )}
+            </For>
+          </select>
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-[var(--text-muted)]"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </div>
       </label>
 
       <Show when={portableHref()}>

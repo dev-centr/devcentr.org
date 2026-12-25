@@ -120,7 +120,7 @@ export function SiteHeader() {
           <ModeToggle />
 
           <a
-            href="/devhome#download"
+            href="/devhome"
             class="hidden h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-control)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline transition-opacity hover:opacity-90 lg:inline-flex"
           >
             Get DevHome
@@ -162,7 +162,7 @@ export function SiteHeader() {
           class="absolute inset-x-0 top-14 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-[var(--border-strong)] bg-[var(--surface-primary)] px-4 pb-8 pt-5 lg:hidden"
         >
           <a
-            href="/devhome#download"
+            href="/devhome"
             onClick={() => setMenuOpen(false)}
             class="mb-6 flex h-11 w-full items-center justify-center rounded-[var(--radius-control)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline"
           >

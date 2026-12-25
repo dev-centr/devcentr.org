@@ -33,6 +33,9 @@ const browserCssCandidates = [
 const browserCss =
   browserCssCandidates.find((p) => existsSync(p)) ?? browserCssCandidates[1];
 
+const normRoot = rootDir.replace(/\\/g, "/").toLowerCase();
+const solidHostAnchor = resolve(rootDir, "src/app.tsx");
+
 export default defineConfig({
   ssr: false,
   server: {
@@ -45,8 +48,33 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      {
+        name: "dedupe-external-solid",
+        enforce: "pre",
+        async resolveId(source, importer, options) {
+          if (
+            (source === "solid-js" || source.startsWith("solid-js/")) &&
+            importer
+          ) {
+            const normImporter = importer.replace(/\\/g, "/").toLowerCase();
+            if (
+              !normImporter.startsWith(normRoot + "/") ||
+              normImporter.includes("/stack-advisor/")
+            ) {
+              return this.resolve(source, solidHostAnchor, {
+                ...options,
+                skipSelf: true,
+              });
+            }
+          }
+          return null;
+        },
+      },
+      tailwindcss(),
+    ],
     resolve: {
+      dedupe: ["solid-js", "solid-js/web", "solid-js/store"],
       alias: [
         {
           find: "@devcentr/stack-advisor/styles.css",
