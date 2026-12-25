@@ -175,38 +175,71 @@ export default function GentMailPage() {
         </section>
 
         <section class="mt-16 rounded-2xl border border-border bg-card p-6 md:p-8">
-          <h2 class="font-display text-2xl font-semibold tracking-tight">
-            Why <code>&lt;harness&gt;@&lt;slug&gt;.users.devcentr.org</code> beats{" "}
-            <code>&lt;username&gt;@&lt;harness&gt;.devcentr.org</code>
-          </h2>
-          <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div class="max-w-3xl">
+            <p class="eyebrow text-primary">Why Gent Mail</p>
+            <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl">
+              Stop losing agent follow-ups across tabs, terminals, and overnight runs
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted-foreground md:text-base">
+              When you run multiple AI harnesses at once, open questions get buried fast.
+              Gent Mail turns waiting chats into one calm follow-up queue you can scan in
+              seconds, answer from your inbox, and get running without touching DNS unless
+              you want to.
+            </p>
+          </div>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div>
-              <h3 class="text-sm font-semibold">Unlimited harnesses</h3>
+              <h3 class="text-sm font-semibold">Only what still needs you</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Spin up custom agent roles like <code>qa@</code> or <code>release@</code>{" "}
-                inside your own subdomain with zero new vendor subdomains.
+                Short, scannable summaries with direct chat deeplinks. As soon as a later
+                turn resolves an item, Gent Mail clears it automatically so your inbox
+                never fills with stale threads.
               </p>
             </div>
             <div>
-              <h3 class="text-sm font-semibold">No trademark collision</h3>
+              <h3 class="text-sm font-semibold">Clean HTML reports, not email walls</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Avoids hosting public mail subdomains named after third-party products
-                like <code>cursor.devcentr.org</code> or risking phishing-filter flags.
+                Plans, diffs, and tables open as standalone light or dark HTML reports
+                right beside the inbox instead of cramped markdown dumps in a mail thread.
               </p>
             </div>
             <div>
-              <h3 class="text-sm font-semibold">Per-tenant isolation</h3>
+              <h3 class="text-sm font-semibold">Reply from email, land in the chat</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                DMARC, SPF, suppression lists, and rate limits isolate cleanly per user
-                subdomain instead of sharing one vendor namespace.
+                Answer from Gent Mail or your regular mail client and route replies
+                straight back to the right agent session through <code>agent-bus</code>,
+                with a dedicated address for every harness you run.
               </p>
             </div>
             <div>
-              <h3 class="text-sm font-semibold">Zero lock-in parity</h3>
+              <h3 class="text-sm font-semibold">Live in minutes, zero DNS hassle</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                The exact same <code>&lt;harness&gt;@&lt;domain&gt;</code> shape works
-                on your own domain or on a managed DevCentr subdomain.
+                Use the free MIT app and setup wizard on your own domain anytime, or grab
+                a managed subdomain and let us handle MX, SPF, DKIM, and DMARC from day
+                one.
               </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+            <p class="text-sm text-muted-foreground">
+              Free forever on your own domain, or skip DNS setup for{" "}
+              <span class="font-semibold text-foreground">$5/mo</span>.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="#pricing"
+                class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground no-underline transition hover:opacity-90"
+              >
+                See managed plans
+              </a>
+              <a
+                href={RELEASES}
+                class="inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground no-underline transition hover:bg-muted"
+              >
+                Download free
+              </a>
             </div>
           </div>
         </section>
