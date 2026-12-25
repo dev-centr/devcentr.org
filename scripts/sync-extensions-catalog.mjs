@@ -4,9 +4,14 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dest = join(root, "src", "data", "extensions-catalog.json");
-const src = join(root, "..", "devcentr", "catalog", "extensions.json");
+const candidates = [
+  join(root, "devhome", "catalog", "extensions.json"),
+  join(root, "..", "devhome", "catalog", "extensions.json"),
+  join(root, "..", "devcentr", "catalog", "extensions.json"),
+];
+const src = candidates.find((p) => existsSync(p));
 
-if (existsSync(src)) {
+if (src) {
   copyFileSync(src, dest);
   console.log(`sync-extensions-catalog: ${src} -> ${dest}`);
 } else if (existsSync(dest)) {

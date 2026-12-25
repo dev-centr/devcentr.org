@@ -44,8 +44,8 @@ jobs:
       - name: Checkout DevCentr app docs (changelog ingest)
         uses: actions/checkout@v7
         with:
-          repository: dev-centr/devcentr
-          path: devcentr
+          repository: dev-centr/devhome
+          path: devhome
 
       - name: Checkout docs portal (activity-log ingest)
         uses: actions/checkout@v7
@@ -111,6 +111,9 @@ jobs:
           test -f .output/public/apps/products/index.html
           test -f .output/public/apps/services/index.html
           test -f .output/public/apps/standards/index.html
+          test -f .output/public/devhome/index.html
+          test -f .output/public/vibrato/index.html
+          test -f .output/public/gent-mail/index.html
           test -f .output/public/ideas/equivalence-engine/index.html
           test -f .output/public/ideas/uniconfig/index.html
 

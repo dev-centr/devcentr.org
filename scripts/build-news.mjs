@@ -27,8 +27,9 @@ const changelogSources = [
     id: "devcentr",
     label: "DevCentr",
     paths: [
-      join(root, "vibrato", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
-      join(root, "..", "vibrato", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
+      join(root, "devhome", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
+      join(root, "..", "devhome", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
+      join(root, "devcentr", "docs", "modules", "devcentr", "pages", "changelog.adoc"),
     ],
     docsUrl: "https://docs.devcentr.org/platforms/devcentr/changelog/",
   },

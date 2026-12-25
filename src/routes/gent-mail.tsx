@@ -73,7 +73,7 @@ export default function GentMailPage() {
 
       <main class="mx-auto w-full max-w-6xl px-6 pb-20 pt-4 md:px-10">
         <PageTrail
-          items={[
+          crumbs={[
             { label: "Home", href: "/" },
             { label: "Apps", href: "/apps" },
             { label: "Gent Mail" },

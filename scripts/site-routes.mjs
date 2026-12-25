@@ -29,6 +29,7 @@ const STATIC_ROUTES = [
   "/health",
   "/assets",
   "/assets/standards",
+  "/devhome",
   "/vibrato",
   "/gent-mail",
   "/orchestrator",
@@ -81,8 +82,8 @@ export function getPrerenderRoutes() {
 export const HTML_FALLBACK = {
   title: "DevCentr — Developer ecosystem and support",
   description:
-    "Tools, open standards, and practical guidance for developers who want to own their whole setup from day one to production. Home of DevCentr Vibrato.",
+    "Tools, open standards, and practical guidance for developers who want to own their whole setup from day one to production. Home of DevHome.",
   heading: "DevCentr",
   purpose:
-    "Developer ecosystem and support. From first setup to full command. Home of DevCentr Vibrato, our Development Orchestration Suite.",
+    "Developer ecosystem and support. From first setup to full command. Home of DevHome, our Development Orchestration Suite.",
 };
