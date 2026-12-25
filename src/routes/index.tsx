@@ -63,7 +63,7 @@ const ecosystemTools = [
     eyebrow: "Extend",
     title: "Extensions Store",
     summary:
-      "Search rules templates and extensions for DevCentr Vibrato (inside DevHome) without leaving the browser.",
+      "Search rules templates and extensions for Vibrato (inside DevHome) without leaving the browser.",
     href: "/extensions?type=rules-template",
     cta: "Open store",
     preview: (

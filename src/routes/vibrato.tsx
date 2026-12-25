@@ -52,7 +52,7 @@ export default function Vibrato() {
       <Title>Vibrato — DevHome — DevCentr</Title>
       <Meta
         name="description"
-        content="DevCentr Vibrato is the standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration."
+        content="Vibrato is the standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration."
       />
 
       <section class="architectural-grid border-b border-[var(--border-subtle)] bg-[var(--surface-primary)]">
@@ -78,7 +78,7 @@ export default function Vibrato() {
                 <div class="min-w-0">
                   <p class="eyebrow text-[var(--accent)]">Part of DevHome · AI Workspace</p>
                   <h1 class="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
-                    DevCentr Vibrato
+                    Vibrato
                   </h1>
                 </div>
               </div>

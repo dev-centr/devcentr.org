@@ -71,7 +71,7 @@ const SERVICES: Omit<ProbeResult, "state" | "statusText" | "ms">[] = [
   },
   {
     id: "vibrato",
-    name: "DevCentr Vibrato",
+    name: "Vibrato",
     url: "https://devcentr.org/vibrato",
     detail: "AI workspace inside DevHome",
   },

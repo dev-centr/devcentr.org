@@ -71,7 +71,7 @@ export default function DevHome() {
       <Title>DevHome — DevCentr</Title>
       <Meta
         name="description"
-        content="DevHome (DevCentr Home) is our flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, monitoring storage, and launching standalone DevCentr apps."
+        content="DevHome is our flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, monitoring storage, and launching standalone DevCentr apps."
       />
       <script type="application/ld+json">{SCHEMA_LD}</script>
 
@@ -92,7 +92,7 @@ export default function DevHome() {
                 />
                 <div class="min-w-0">
                   <p class="eyebrow text-[var(--accent)]">
-                    Development Orchestration Suite · DevCentr Home
+                    Development Orchestration Suite
                   </p>
                   <h1 class="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
                     DevHome

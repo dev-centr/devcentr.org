@@ -62,7 +62,7 @@ export function DevHomeWorkbench() {
             class="size-[18px] rounded-[4px] object-contain"
           />
           <span class="font-display text-xs font-semibold tracking-tight text-[var(--text-primary)]">
-            DevCentr Home
+            DevHome
           </span>
           <span class="font-mono text-[11px] text-[var(--text-muted)]">v0.7.0</span>
         </div>

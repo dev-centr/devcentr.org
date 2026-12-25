@@ -57,7 +57,7 @@ export const products: CatalogItem[] = [
   },
   {
     id: "vibrato",
-    name: "DevCentr Vibrato",
+    name: "Vibrato",
     summary:
       "Standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration.",
     href: "/vibrato",
