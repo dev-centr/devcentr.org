@@ -1,6 +1,18 @@
 = Changelog
+:toclevels: 3
 
-== 2026-12-24 -- DevHome flagship page and Vibrato integration
+== 2026-12-24
+
+=== Full site redesign (v0.2.0)
+
+* Rebuilt the site shell and marketing layout with dual-theme semantic tokens (`Plus Jakarta Sans` + `Space Grotesk` + `Source Code Pro`), flat sticky header navigation, single-row mobile drawer, and Cloudflare-style footer hierarchy.
+* Added an interactive `OrbitalShowcase` evolved from the DevCentr mark, a 5-area `DevHomeWorkbench` replica on `/`, a wabi-sabi suite directory across `/devhome` and `/`, and live search filtering on catalog listings.
+* Updated header `Get DevHome` and mobile `Download DevHome` CTAs to link directly to `/devhome` so the hero and download controls stay in view at `scrollY = 0`.
+* Added `dedupe-external-solid` and `resolve.dedupe` in `app.config.ts` so sibling `stack-advisor` imports share the host `solid-js` instance, fixing the `/stack-advisor` client runtime crash.
+* Switched the `/devhome` platform `<select>` to `appearance-none`, `Plus Jakarta Sans`, symmetric padding, and an optically centered chevron SVG, keeping inputs `16px` below `xl:` to prevent mobile/tablet zoom.
+* Removed preview-only Netlify `noindex` configuration before rolling onto `main`.
+
+=== DevHome flagship page and Vibrato integration
 
 * Promoted **DevHome** (DevCentr Home) to flagship across the homepage hero button, system map center star, footer, `/orchestrator` redirect, status checks, help issues link, Stack Advisor copy, WebMCP entry points, and apps catalog.
 * Added `/devhome` showcasing DevHome's core orchestration areas and all 14 standalone suite apps with each project's authentic SVG icon copied from its individual repository (not DevHome's in-app approximations).
