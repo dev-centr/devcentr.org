@@ -1,5 +1,14 @@
 = Changelog
 
+== 2026-12-24 -- DevHome flagship page and Vibrato integration
+
+* Promoted **DevHome** (DevCentr Home) to flagship across the homepage hero button, system map center star, footer, `/orchestrator` redirect, status checks, help issues link, Stack Advisor copy, WebMCP entry points, and apps catalog.
+* Added `/devhome` showcasing DevHome's core orchestration areas and all 14 standalone suite apps with each project's authentic SVG icon copied from its individual repository (not DevHome's in-app approximations).
+* Re-integrated `/vibrato` under DevHome (`DevCentr / DevHome / Vibrato` breadcrumb), updated its copy to reflect the standalone AI workspace modules, and removed the outdated pre-split v0.2.3 screenshot.
+* Mirrored `devhome` `v0.7.0` `latest.json` at `public/updates/devhome/latest.json` and wired `DEVHOME_DOWNLOADS` / `DEVHOME_PORTABLE`.
+* Fixed the broken `CI` Playwright diagram test by mapping `--themed-svg-freecli-diagram-color-*` host tokens in `src/app.css` and updating `ci.yml` / build scripts from `dev-centr/devcentr` to `dev-centr/devhome`.
+* Fixed the `/gent-mail` `PageTrail` prop name (`crumbs`).
+
 == 2026-11-16 -- Ibex on the apps catalog
 
 * Products lists **Ibex**: installer projects that update PATH in place, from the easy-installer repo. The card links to link:https://docs.devcentr.org/tools/ibex/[the Ibex docs].

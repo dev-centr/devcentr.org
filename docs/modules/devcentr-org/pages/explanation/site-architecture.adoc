@@ -21,6 +21,12 @@ devcentr.org is a **static** SolidStart (Vinxi) application.
 | `/`
 | Landing — hero, ecosystem copy, toolchain diagram, apps teaser
 
+| `/devhome`
+| Flagship DevHome (DevCentr Home) marketing page, installer download, and showcase of all 14 standalone sub-apps
+
+| `/vibrato`
+| DevCentr Vibrato AI workspace sub-app under DevHome (`/orchestrator` redirects to `/devhome`)
+
 | `/news`, `/blog`
 | News index and posts (`/blog` is an SEO alias)
 
@@ -63,7 +69,7 @@ CI (`.github/workflows/ci.yml`) additionally checks out sibling repos into the w
 
 * `stack-advisor/` — SDL catalog for `/stack-advisor`
 * `agent-rules/` — bootstrap-org SDL catalog for `/skills?cat=bootstrap`
-* `general-knowledge/`, `devcentr/`, `docs/` — Antora changelogs and activity log for `/changelog`
+* `general-knowledge/`, `devhome/`, `docs/` — Antora changelogs and activity log for `/changelog`
 
 Locally, the same scripts fall back to `../<repo>` paths when CI checkouts are absent.
 

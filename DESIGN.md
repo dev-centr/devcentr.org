@@ -4,7 +4,7 @@
 
 ## Direction
 
-**Place for developers / development path.** Cool steel neutrals, teal signal color, geometric type. Reads as home base for craft—not a newspaper, not cream-and-serif, not purple glass. The flagship suite is Orchestrator at `/orchestrator`. Lab identity lives elsewhere.
+**Place for developers / development path.** Cool steel neutrals, teal signal color, geometric type. Reads as home base for craft—not a newspaper, not cream-and-serif, not purple glass. The flagship suite is DevHome at `/devhome` (with Vibrato integrated as a sub-app at `/vibrato`). Lab identity lives elsewhere.
 
 ## Color
 
