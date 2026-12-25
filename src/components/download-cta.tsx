@@ -39,6 +39,7 @@ export function DownloadCta(props: Props) {
   const [chosen, setChosen] = createSignal<DistroId | null>(null);
   const [release, setRelease] = createSignal<LatestRelease | null | undefined>(undefined);
   const [error, setError] = createSignal<string | null>(null);
+  const [disabledHint, setDisabledHint] = createSignal<string | null>(null);
 
   onMount(() => {
     void (async () => {
@@ -98,8 +99,15 @@ export function DownloadCta(props: Props) {
   const missingInstaller = () => ready() && selected() != null && !installerHref() && !!portableHref();
   const missingAsset = () => ready() && selected() != null && !installerHref() && !portableHref();
 
+  const unavailableReason = () => {
+    if (!ready()) return "Checking the latest release and detecting your platform…";
+    if (missingRelease()) return "No release has been published yet.";
+    if (missingInstaller()) return "No installer is in this release yet — use the portable zip link below.";
+    return "No installer build is available for the selected platform yet.";
+  };
+
   const btnClass =
-    "inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
   return (
     <div id={props.anchor} class={`flex flex-col items-start gap-2 ${props.class ?? ""}`}>
@@ -107,7 +115,13 @@ export function DownloadCta(props: Props) {
         <Show
           when={installerHref()}
           fallback={
-            <button type="button" class={btnClass} disabled>
+            <button
+              type="button"
+              class={btnClass}
+              aria-disabled="true"
+              title={unavailableReason()}
+              onClick={() => setDisabledHint(unavailableReason())}
+            >
               {props.label}
             </button>
           }
@@ -121,12 +135,20 @@ export function DownloadCta(props: Props) {
         {props.trailing}
       </div>
 
+      <Show when={disabledHint()}>
+        {(msg) => (
+          <p role="status" class="text-xs leading-snug text-muted-foreground">
+            {msg()}
+          </p>
+        )}
+      </Show>
+
       <p class="text-[11px] leading-snug text-muted-foreground">{detectedLine()}</p>
 
       <label class="flex flex-col gap-1 text-[11px] text-muted-foreground">
         <span>Another platform</span>
         <select
-          class="h-8 min-w-[12rem] rounded-md border border-border/80 bg-background/70 px-2 font-mono text-[11px] text-foreground"
+          class="h-11 min-w-[12rem] rounded-md border border-border/80 bg-background/70 px-2.5 font-mono text-base text-foreground xl:h-9 xl:text-xs"
           value={selected() ?? ""}
           disabled={!ready()}
           onChange={(e) => {

@@ -26,21 +26,17 @@ export default function App() {
         <Router
           root={(props) => (
             <MetaProvider>
-              {/*
-                Persistent shell: SiteHeader mounts once outside Suspense so logo
-                CSS animations keep running across client-side navigations.
-              */}
-              <div class="plane-surface relative min-h-dvh">
-                <div class="relative z-10 flex min-h-dvh min-w-0 flex-col">
-                  <SiteHeader />
-                  <Suspense
-                    fallback={
-                      <div class="flex flex-1 items-center justify-center text-muted-foreground">Loading…</div>
-                    }
-                  >
-                    {props.children}
-                  </Suspense>
-                </div>
+              <div class="relative flex min-h-dvh min-w-0 flex-col bg-[var(--surface-primary)] text-[var(--text-primary)]">
+                <SiteHeader />
+                <Suspense
+                  fallback={
+                    <div class="flex flex-1 items-center justify-center text-sm text-[var(--text-muted)]">
+                      Loading…
+                    </div>
+                  }
+                >
+                  {props.children}
+                </Suspense>
               </div>
             </MetaProvider>
           )}

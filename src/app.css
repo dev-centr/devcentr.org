@@ -1,3 +1,4 @@
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 @import "@fontsource-variable/space-grotesk/wght.css";
 @import "@fontsource/source-code-pro/latin-400.css";
 @import "@fontsource/source-code-pro/latin-500.css";
@@ -10,7 +11,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -33,19 +34,19 @@
 @keyframes hub-pulse {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.72;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.06);
+    transform: scale(1.07);
   }
 }
 
 @keyframes content-show {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
   to {
     opacity: 1;
@@ -60,18 +61,18 @@
   }
   to {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
 }
 
 @theme {
-  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, monospace;
 
-  --radius-lg: 0.375rem;
-  --radius-md: 0.25rem;
-  --radius-sm: 0.125rem;
+  --radius-lg: var(--radius-panel);
+  --radius-md: var(--radius-control);
+  --radius-sm: 0.25rem;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -85,7 +86,7 @@
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
+  --color-accent: hsl(var(--accent-soft-hsl));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
@@ -93,68 +94,95 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --animate-content-show: content-show 0.2s ease-out both;
-  --animate-content-hide: content-hide 0.2s ease-out both;
-  --animate-in: content-show 0.2s ease-out both;
-  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-orbit: orbit-spin 48s linear infinite;
-  --animate-orbit-rev: orbit-spin-rev 36s linear infinite;
+  --animate-content-show: content-show 0.18s ease-out both;
+  --animate-content-hide: content-hide 0.18s ease-out both;
+  --animate-in: content-show 0.18s ease-out both;
+  --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-orbit: orbit-spin 56s linear infinite;
+  --animate-orbit-rev: orbit-spin-rev 40s linear infinite;
   --animate-hub-pulse: hub-pulse 4.5s ease-in-out infinite;
 }
 
 @layer base {
   :root {
-    /* Cool steel light — not cream */
-    --background: 210 28% 96%;
-    --foreground: 210 40% 8%;
-    --card: 210 24% 98%;
-    --card-foreground: 210 40% 10%;
-    --popover: 210 24% 98%;
-    --popover-foreground: 210 40% 10%;
-    --primary: 173 72% 32%;
-    --primary-foreground: 170 40% 98%;
-    --secondary: 210 18% 90%;
-    --secondary-foreground: 210 30% 18%;
-    --muted: 210 16% 91%;
-    --muted-foreground: 210 12% 38%;
-    --accent: 173 40% 90%;
-    --accent-foreground: 173 60% 22%;
-    --destructive: 0 62% 42%;
+    /* Locked architectural token contract (Light) */
+    --surface-primary: #f6f8fa;
+    --surface-muted: #ebf0f4;
+    --surface-elevated: #ffffff;
+    --text-primary: #0b131b;
+    --text-muted: #475566;
+    --accent: #0d7a6f;
+    --accent-hover: #0a635a;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(13, 122, 111, 0.08);
+    --border-subtle: rgba(11, 19, 27, 0.11);
+    --border-strong: rgba(11, 19, 27, 0.22);
+    --grid-dot: rgba(11, 19, 27, 0.08);
+
+    /* Strict 2-step radius scale */
+    --radius-control: 6px;
+    --radius-panel: 14px;
+
+    /* Shared spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+
+    /* Legacy Tailwind/Kobalte HSL bridge mapped onto locked tokens */
+    --background: 210 29% 97%;
+    --foreground: 210 42% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 42% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 42% 7%;
+    --primary: 174 81% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 207 26% 93%;
+    --secondary-foreground: 210 30% 16%;
+    --muted: 207 26% 93%;
+    --muted-foreground: 213 18% 34%;
+    --accent-soft-hsl: 174 36% 92%;
+    --accent-foreground: 174 81% 22%;
+    --destructive: 0 68% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 16% 84%;
-    --input: 210 16% 84%;
-    --ring: 173 72% 32%;
-    --signal: 173 72% 36%;
-    --plane: 210 40% 18%;
-    /* Capitals are presentation. Source strings stay in sentence case. */
+    --border: 210 18% 85%;
+    --input: 210 18% 82%;
+    --ring: 174 81% 26%;
+    --signal: 174 81% 26%;
+    --plane: 210 42% 16%;
     --text-case: uppercase;
 
-    /* Architecture diagrams (inline SVG) */
-    --diagram-ink: hsl(210 40% 8%);
-    --diagram-muted: hsl(210 12% 38%);
-    --diagram-surface: hsl(210 24% 98%);
-    --diagram-card: hsl(210 28% 96%);
-    --diagram-border: hsl(210 16% 84%);
-    --diagram-edge: hsl(210 12% 48%);
-    --diagram-accent: hsl(173 72% 32%);
-    --diagram-accent-soft: hsl(173 40% 90%);
-    --diagram-ok: hsl(168 55% 32%);
-    --diagram-ok-soft: hsl(168 35% 90%);
-    --diagram-font: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    /* Architecture diagrams (inline + themed-svg host output) */
+    --diagram-ink: #0b131b;
+    --diagram-muted: #475566;
+    --diagram-surface: #ffffff;
+    --diagram-card: #ebf0f4;
+    --diagram-border: #cfd7df;
+    --diagram-edge: #5d6c7c;
+    --diagram-accent: #0d7a6f;
+    --diagram-accent-soft: #e2f2f0;
+    --diagram-ok: #0d7a6f;
+    --diagram-ok-soft: #e2f2f0;
+    --diagram-font: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-    /* Canonical diagram roles consumed by @dev-centr/themed-svg host output. */
-    --themed-svg-diagram-color-canvas: hsl(var(--background));
-    --themed-svg-diagram-color-surface-primary: hsl(var(--card));
-    --themed-svg-diagram-color-surface-secondary: hsl(var(--accent));
-    --themed-svg-diagram-color-text-primary: hsl(var(--foreground));
-    --themed-svg-diagram-color-border-primary: hsl(var(--border));
-    --themed-svg-diagram-color-edge: hsl(var(--muted-foreground));
-    --themed-svg-diagram-color-accent-primary: hsl(var(--primary));
-    --themed-svg-diagram-color-accent-on-primary: hsl(var(--primary-foreground));
-    --themed-svg-diagram-color-status-warning: hsl(var(--secondary));
-    --themed-svg-diagram-color-status-warning-border: hsl(var(--muted-foreground));
-    --themed-svg-diagram-color-status-danger: hsl(var(--destructive) / 0.16);
-    --themed-svg-diagram-color-status-danger-border: hsl(var(--destructive));
+    --themed-svg-diagram-color-canvas: var(--surface-primary);
+    --themed-svg-diagram-color-surface-primary: var(--surface-elevated);
+    --themed-svg-diagram-color-surface-secondary: var(--surface-muted);
+    --themed-svg-diagram-color-text-primary: var(--text-primary);
+    --themed-svg-diagram-color-border-primary: var(--diagram-border);
+    --themed-svg-diagram-color-edge: var(--diagram-edge);
+    --themed-svg-diagram-color-accent-primary: var(--accent);
+    --themed-svg-diagram-color-accent-on-primary: var(--accent-ink);
+    --themed-svg-diagram-color-status-warning: var(--surface-muted);
+    --themed-svg-diagram-color-status-warning-border: var(--text-muted);
+    --themed-svg-diagram-color-status-danger: rgba(185, 28, 28, 0.14);
+    --themed-svg-diagram-color-status-danger-border: #b91c1c;
     --themed-svg-openshell-diagram-color-surface-primary: var(--diagram-surface);
     --themed-svg-openshell-diagram-color-surface-secondary: var(--diagram-card);
     --themed-svg-openshell-diagram-color-text-primary: var(--diagram-ink);
@@ -171,51 +199,66 @@
 
   .dark,
   [data-kb-theme="dark"] {
-    --background: 210 28% 5%;
-    --foreground: 180 12% 92%;
-    --card: 210 24% 8%;
-    --card-foreground: 180 12% 94%;
-    --popover: 210 24% 8%;
-    --popover-foreground: 180 12% 94%;
-    --primary: 168 76% 48%;
-    --primary-foreground: 210 40% 6%;
-    --secondary: 210 18% 14%;
-    --secondary-foreground: 180 10% 88%;
-    --muted: 210 16% 12%;
-    --muted-foreground: 210 10% 58%;
-    --accent: 173 30% 14%;
-    --accent-foreground: 168 70% 72%;
-    --destructive: 0 55% 48%;
+    /* Locked architectural token contract (Dark) */
+    --surface-primary: #090d12;
+    --surface-muted: #0f151d;
+    --surface-elevated: #141c26;
+    --text-primary: #ecf2f5;
+    --text-muted: #96a5b4;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-ink: #061315;
+    --accent-soft: rgba(45, 212, 191, 0.11);
+    --border-subtle: rgba(236, 242, 245, 0.11);
+    --border-strong: rgba(236, 242, 245, 0.22);
+    --grid-dot: rgba(236, 242, 245, 0.08);
+
+    /* Legacy Tailwind/Kobalte HSL bridge mapped onto locked tokens */
+    --background: 213 33% 5%;
+    --foreground: 200 28% 94%;
+    --card: 213 31% 11%;
+    --card-foreground: 200 28% 94%;
+    --popover: 213 31% 11%;
+    --popover-foreground: 200 28% 94%;
+    --primary: 172 66% 50%;
+    --primary-foreground: 188 56% 5%;
+    --secondary: 214 32% 9%;
+    --secondary-foreground: 200 24% 90%;
+    --muted: 214 32% 9%;
+    --muted-foreground: 210 17% 65%;
+    --accent-soft-hsl: 172 34% 14%;
+    --accent-foreground: 170 72% 72%;
+    --destructive: 0 68% 58%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 14% 16%;
-    --input: 210 14% 16%;
-    --ring: 168 76% 48%;
-    --signal: 168 76% 48%;
-    --plane: 210 40% 92%;
+    --border: 210 16% 20%;
+    --input: 210 16% 22%;
+    --ring: 172 66% 50%;
+    --signal: 172 66% 50%;
+    --plane: 200 28% 94%;
 
-    --diagram-ink: hsl(180 12% 92%);
-    --diagram-muted: hsl(210 10% 58%);
-    --diagram-surface: hsl(210 24% 8%);
-    --diagram-card: hsl(210 20% 11%);
-    --diagram-border: hsl(210 14% 20%);
-    --diagram-edge: hsl(210 10% 55%);
-    --diagram-accent: hsl(168 76% 48%);
-    --diagram-accent-soft: hsl(168 40% 14%);
-    --diagram-ok: hsl(168 70% 55%);
-    --diagram-ok-soft: hsl(168 35% 14%);
+    --diagram-ink: #ecf2f5;
+    --diagram-muted: #96a5b4;
+    --diagram-surface: #141c26;
+    --diagram-card: #0f151d;
+    --diagram-border: #2a3644;
+    --diagram-edge: #7b8c9d;
+    --diagram-accent: #2dd4bf;
+    --diagram-accent-soft: #102a29;
+    --diagram-ok: #2dd4bf;
+    --diagram-ok-soft: #102a29;
 
-    --themed-svg-diagram-color-canvas: hsl(var(--background));
-    --themed-svg-diagram-color-surface-primary: hsl(var(--card));
-    --themed-svg-diagram-color-surface-secondary: hsl(var(--accent));
-    --themed-svg-diagram-color-text-primary: hsl(var(--foreground));
-    --themed-svg-diagram-color-border-primary: hsl(var(--border));
-    --themed-svg-diagram-color-edge: hsl(var(--muted-foreground));
-    --themed-svg-diagram-color-accent-primary: hsl(var(--primary));
-    --themed-svg-diagram-color-accent-on-primary: hsl(var(--primary-foreground));
-    --themed-svg-diagram-color-status-warning: hsl(var(--secondary));
-    --themed-svg-diagram-color-status-warning-border: hsl(var(--muted-foreground));
-    --themed-svg-diagram-color-status-danger: hsl(var(--destructive) / 0.2);
-    --themed-svg-diagram-color-status-danger-border: hsl(var(--destructive));
+    --themed-svg-diagram-color-canvas: var(--surface-primary);
+    --themed-svg-diagram-color-surface-primary: var(--surface-elevated);
+    --themed-svg-diagram-color-surface-secondary: var(--surface-muted);
+    --themed-svg-diagram-color-text-primary: var(--text-primary);
+    --themed-svg-diagram-color-border-primary: var(--diagram-border);
+    --themed-svg-diagram-color-edge: var(--diagram-edge);
+    --themed-svg-diagram-color-accent-primary: var(--accent);
+    --themed-svg-diagram-color-accent-on-primary: var(--accent-ink);
+    --themed-svg-diagram-color-status-warning: var(--surface-muted);
+    --themed-svg-diagram-color-status-warning-border: var(--text-muted);
+    --themed-svg-diagram-color-status-danger: rgba(248, 113, 113, 0.2);
+    --themed-svg-diagram-color-status-danger-border: #f87171;
     --themed-svg-openshell-diagram-color-surface-primary: var(--diagram-surface);
     --themed-svg-openshell-diagram-color-surface-secondary: var(--diagram-card);
     --themed-svg-openshell-diagram-color-text-primary: var(--diagram-ink);
@@ -234,8 +277,16 @@
     @apply border-border;
   }
 
+  html {
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply m-0 min-h-dvh overflow-x-hidden bg-background font-sans text-foreground antialiased;
+    @apply m-0 min-h-dvh overflow-x-hidden font-sans antialiased;
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
   }
 
   h1,
@@ -244,7 +295,15 @@
     font-family: var(--font-display);
   }
 
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
@@ -256,26 +315,18 @@
 }
 
 @layer utilities {
-  .plane-surface {
-    background-color: hsl(var(--background));
-    background-image:
-      radial-gradient(ellipse 90% 55% at 70% 10%, hsl(var(--primary) / 0.14), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 10% 80%, hsl(173 50% 40% / 0.08), transparent 50%),
-      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.35) 100%);
-  }
-
-  .dark .plane-surface,
-  [data-kb-theme="dark"] .plane-surface {
-    background-image:
-      radial-gradient(ellipse 90% 55% at 72% 8%, hsl(var(--primary) / 0.18), transparent 55%),
-      radial-gradient(ellipse 50% 35% at 8% 85%, hsl(173 60% 40% / 0.1), transparent 50%),
-      linear-gradient(180deg, hsl(210 28% 5%) 0%, hsl(210 24% 7%) 100%);
+  .architectural-grid {
+    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   .eyebrow {
     font-family: var(--font-mono);
     text-transform: var(--text-case);
-    @apply text-[11px] font-medium tracking-[0.22em] text-muted-foreground;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
   }
 
   .caps {
@@ -287,15 +338,15 @@
   }
 
   .rise-delay-1 {
-    animation-delay: 0.08s;
+    animation-delay: 0.07s;
   }
 
   .rise-delay-2 {
-    animation-delay: 0.16s;
+    animation-delay: 0.14s;
   }
 
   .rise-delay-3 {
-    animation-delay: 0.24s;
+    animation-delay: 0.21s;
   }
 
   .orbit-spin {
@@ -312,13 +363,14 @@
     animation: var(--animate-hub-pulse);
     transform-origin: center;
   }
+
+  /* Subtle asymmetric contour accent for distinct anchor panels (wabi-sabi break) */
+  .anchor-panel {
+    border-radius: var(--radius-panel) 6px var(--radius-panel) 10px;
+  }
 }
 
 @layer components {
-  /*
-   * Full-bleed /apps gate: keep skew overlap inside this box so negative
-   * margins / min-content flex widths cannot widen the page and shift the header.
-   */
   .apps-gate {
     overflow-x: clip;
     width: 100%;
@@ -329,7 +381,6 @@
     min-width: 0;
   }
 
-  /* Slightly angled vertical seams between /apps category panes */
   @media (min-width: 768px) {
     .apps-gate-pane--skew {
       clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 100%, 0 100%);
@@ -346,16 +397,13 @@
     }
   }
 
-  /*
-   * Category copy: fast, eased enter/leave (open a touch quicker than close).
-   */
   .apps-gate-reveal {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
-      grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.28s ease-out;
+      grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease-out;
   }
 
   .apps-gate-reveal > .apps-gate-reveal-inner {
@@ -365,10 +413,7 @@
 
   .apps-gate-reveal.is-open {
     grid-template-rows: 1fr;
-    opacity: 0.7;
-    transition:
-      grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.2s ease-out;
+    opacity: 0.72;
   }
 
   .apps-gate-reveal.is-open.is-emphasis {
@@ -376,12 +421,7 @@
   }
 }
 
-/*
- * Elliptical theme reveal (View Transition API).
- * Origin + radii live on <html> as CSS vars (same path as the dual-veil wave
- * that tracked the toggle on mobile Chrome). Radii are WAAPI-driven from
- * theme-reveal.ts — asymmetric 1.28×1.05 cover bias, no veil layers.
- */
+/* Elliptical theme reveal (View Transition API). */
 @property --theme-reveal-rx {
   syntax: "<length>";
   inherits: true;
@@ -432,41 +472,55 @@
   }
 }
 
-/* AsciiDoc → HTML article body (news / engineering blog posts) */
+/* AsciiDoc -> HTML article body (news / engineering blog posts) */
 @layer components {
   .news-prose,
   .blog-prose {
-    @apply text-[1.05rem] leading-[1.75] text-foreground/90;
+    @apply text-[1.03rem] leading-[1.75];
+    color: var(--text-primary);
   }
 
   .news-prose :where(h2),
   .blog-prose :where(h2) {
-    @apply mt-10 mb-3 font-display text-2xl font-semibold tracking-tight text-foreground;
+    @apply mt-10 mb-3 font-display text-2xl font-semibold tracking-tight;
+    color: var(--text-primary);
   }
 
   .news-prose :where(h3),
   .blog-prose :where(h3) {
-    @apply mt-8 mb-2 font-display text-xl font-semibold tracking-tight text-foreground;
+    @apply mt-8 mb-2 font-display text-xl font-semibold tracking-tight;
+    color: var(--text-primary);
   }
 
   .news-prose :where(p),
   .blog-prose :where(p) {
-    @apply my-4 text-muted-foreground;
+    @apply my-4;
+    color: var(--text-muted);
   }
 
   .news-prose :where(strong),
   .blog-prose :where(strong) {
-    @apply font-semibold text-foreground;
+    @apply font-semibold;
+    color: var(--text-primary);
   }
 
   .news-prose :where(a),
   .blog-prose :where(a) {
-    @apply text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .news-prose :where(a):hover,
+  .blog-prose :where(a):hover {
+    text-decoration-color: var(--accent);
   }
 
   .news-prose :where(ul, ol),
   .blog-prose :where(ul, ol) {
-    @apply my-4 list-disc space-y-2 pl-5 text-muted-foreground;
+    @apply my-4 list-disc space-y-2 pl-5;
+    color: var(--text-muted);
   }
 
   .news-prose :where(ol),
@@ -481,18 +535,22 @@
 
   .news-prose :where(th, td),
   .blog-prose :where(th, td) {
-    @apply border-b border-border/70 px-0 py-3 align-top;
+    @apply px-0 py-3 align-top;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .news-prose :where(th),
   .blog-prose :where(th) {
+    font-family: var(--font-mono);
     text-transform: var(--text-case);
-    @apply font-mono text-[11px] tracking-[0.14em] text-muted-foreground;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
   }
 
   .news-prose :where(td),
   .blog-prose :where(td) {
-    @apply text-muted-foreground;
+    color: var(--text-muted);
   }
 
   .news-prose :where(.paragraph + .paragraph),
@@ -501,7 +559,7 @@
   }
 
   .diagram-figure {
-    @apply my-10;
+    @apply my-6;
   }
 
   .diagram-svg {
@@ -519,237 +577,7 @@
   }
 
   .diagram-caption {
-    @apply mt-3 text-center font-sans text-sm leading-relaxed text-muted-foreground;
-  }
-
-  .solsys {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 100 / 74;
-    margin-top: 1.25rem;
-    overflow: visible;
-  }
-
-  .solsys-orbits {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .solsys-star {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 20;
-    width: clamp(6.25rem, 14vw, 8.25rem);
-    height: clamp(6.25rem, 14vw, 8.25rem);
-    transform: translate(-50%, -50%);
-    overflow: visible;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-  }
-
-  .solsys-star-halo {
-    position: absolute;
-    inset: -42%;
-    z-index: 0;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(
-      circle,
-      hsl(0 88% 52% / 0.55) 0%,
-      hsl(0 82% 42% / 0.28) 38%,
-      transparent 72%
-    );
-    opacity: 0;
-    transform: scale(0.78);
-    filter: blur(10px);
-  }
-
-  .solsys-star:hover .solsys-star-halo,
-  .solsys-star:focus-visible .solsys-star-halo {
-    opacity: 1;
-    animation: solsys-halo-undulate 1.7s ease-in-out infinite;
-  }
-
-  .solsys-star:focus-visible {
-    outline: none;
-  }
-
-  @keyframes solsys-halo-undulate {
-    0%,
-    100% {
-      transform: scale(0.9);
-      opacity: 0.5;
-      filter: blur(8px);
-    }
-    50% {
-      transform: scale(1.22);
-      opacity: 0.95;
-      filter: blur(14px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .solsys-star:hover .solsys-star-halo,
-    .solsys-star:focus-visible .solsys-star-halo {
-      animation: none;
-      transform: scale(1.08);
-      opacity: 0.75;
-    }
-  }
-
-  .solsys-star-core {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at 38% 32%,
-      hsl(170 20% 100%) 0%,
-      hsl(173 45% 90%) 18%,
-      hsl(173 72% 58%) 48%,
-      hsl(173 72% 38%) 78%,
-      hsl(174 50% 22%) 100%
-    );
-    box-shadow:
-      0 0 18px hsl(173 80% 78% / 0.7),
-      0 0 52px hsl(173 72% 46% / 0.45),
-      0 0 110px hsl(173 55% 36% / 0.28);
-  }
-
-  .solsys-star-label {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.12em;
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: var(--text-case);
-    /* Sun core is always a light teal disc — keep ink dark in both themes. */
-    color: hsl(174 35% 14%);
-    text-shadow: 0 1px 0 hsl(170 40% 100% / 0.45);
-    line-height: 1.05;
-    text-align: center;
-    pointer-events: none;
-  }
-
-  .solsys-star-name {
-    font-size: clamp(0.48rem, 1.35vw, 0.72rem);
-    white-space: nowrap;
-  }
-
-  .solsys-star-role {
-    font-size: clamp(0.4rem, 1.1vw, 0.58rem);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    opacity: 0.85;
-    white-space: nowrap;
-  }
-
-  .solsys-planet {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: clamp(3.4rem, 6.2vw, 4.35rem);
-    height: clamp(3.4rem, 6.2vw, 4.35rem);
-    text-decoration: none;
-    color: inherit;
-    --x: 0px;
-    --y: 0px;
-    --scale: 1;
-    --opacity: 1;
-    --lit-x: 30%;
-    --lit-y: 30%;
-    --fill: hsl(173 40% 28%);
-    transform: translate3d(var(--x), var(--y), 0) translate(-50%, -50%);
-    will-change: transform;
-  }
-
-  .solsys-globe {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 50%;
-    background: var(--fill);
-    color: hsl(170 20% 96%);
-    opacity: var(--opacity);
-    transform: scale(var(--scale));
-    box-shadow: inset 0 0 0 1px hsl(170 25% 100% / 0.14);
-  }
-
-  .solsys-icon {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 56%;
-    height: 56%;
-  }
-
-  .solsys-icon svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .solsys-light {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        circle at var(--lit-x) var(--lit-y),
-        hsl(170 40% 100% / 0.5) 0%,
-        hsl(170 40% 100% / 0.1) 26%,
-        transparent 48%
-      ),
-      radial-gradient(
-        circle at var(--lit-x) var(--lit-y),
-        transparent 34%,
-        hsl(210 28% 4% / 0.38) 64%,
-        hsl(210 28% 4% / 0.78) 100%
-      );
-  }
-
-  .solsys-label {
-    position: absolute;
-    left: 50%;
-    top: calc(100% + 0.4rem);
-    z-index: 2;
-    transform: translateX(-50%);
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: hsl(var(--foreground));
-    white-space: nowrap;
-    opacity: 1;
-    pointer-events: none;
-    text-shadow: 0 1px 8px hsl(var(--background) / 0.9);
-    transition: opacity 0.18s ease;
-  }
-
-  .solsys-planet:hover,
-  .solsys-planet:focus-visible {
-    z-index: 40 !important;
-    outline: none;
-  }
-
-  .solsys-planet:hover .solsys-globe,
-  .solsys-planet:focus-visible .solsys-globe {
-    opacity: 1;
+    @apply mt-3 text-center font-sans text-sm leading-relaxed;
+    color: var(--text-muted);
   }
 }

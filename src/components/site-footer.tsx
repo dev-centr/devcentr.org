@@ -1,93 +1,112 @@
+import { For } from "solid-js";
+
 import { LogoMark } from "~/components/logo-mark";
 import { SLACK_INVITE_URL } from "~/lib/site-links";
 
-const footLink =
-  "text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+const footerLinkClass =
+  "inline-block py-1 text-[0.95rem] leading-snug text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent)] hover:underline focus-visible:text-[var(--accent)] focus-visible:underline";
+
+const columns = [
+  {
+    heading: "Suite",
+    links: [
+      { label: "DevHome", href: "/devhome" },
+      { label: "Vibrato", href: "/vibrato" },
+      { label: "Gent Mail", href: "/gent-mail" },
+      { label: "Themed SVG Studio", href: "/themed-svg-studio" },
+      { label: "All products", href: "/apps/products" },
+    ],
+  },
+  {
+    heading: "Tools",
+    links: [
+      { label: "Stack Advisor", href: "/stack-advisor" },
+      { label: "Agent skills", href: "/skills" },
+      { label: "Extensions store", href: "/extensions" },
+      { label: "Standards", href: "/assets/standards" },
+      { label: "Demos", href: "/demos" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { label: "Documentation", href: "https://docs.devcentr.org", external: true },
+      { label: "News", href: "/news" },
+      { label: "Blog", href: "/blog" },
+      { label: "Changelog", href: "/changelog" },
+      { label: "Help", href: "/help" },
+      { label: "Status", href: "/status" },
+      { label: "Discussions", href: "https://github.com/orgs/dev-centr/discussions", external: true },
+      { label: "GitHub", href: "https://github.com/dev-centr", external: true },
+      { label: "Slack", href: SLACK_INVITE_URL, external: true },
+    ],
+  },
+  {
+    heading: "Related",
+    links: [
+      { label: "RepoLab", href: "https://repolab.dev", external: true },
+      { label: "FreeCLI", href: "https://freecli.org", external: true },
+      { label: "dlang-supplemental", href: "https://dlang-supplemental.github.io", external: true },
+    ],
+  },
+] as const;
 
 export function SiteFooter() {
   return (
-    <footer class="mx-auto max-w-6xl px-6 pb-14 md:px-10">
-      <div class="flex flex-col gap-8 border-t border-border/70 pt-8 sm:flex-row sm:items-start sm:justify-between">
-        <div class="flex items-center gap-3">
-          <LogoMark class="size-7 text-primary" />
-          <span class="font-display text-sm font-semibold tracking-tight">DevCentr</span>
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--surface-muted)]">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+        <div class="grid gap-12 lg:grid-cols-[1.15fr_2fr]">
+          <div class="flex flex-col items-start gap-4">
+            <a href="/" class="flex items-center gap-2.5 text-[var(--text-primary)] no-underline">
+              <LogoMark class="size-7 text-[var(--accent)]" />
+              <span class="font-display text-lg font-semibold tracking-tight">DevCentr</span>
+            </a>
+            <p class="max-w-xs text-sm leading-relaxed text-[var(--text-muted)]">
+              Calm desktop orchestration, open standards, and honest toolchains from first setup to
+              full command.
+            </p>
+            <code class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)]">
+              winget install DevCentr.DevHome
+            </code>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
+            <For each={columns}>
+              {(col) => (
+                <nav aria-label={col.heading}>
+                  <h2 class="mb-3 font-sans text-[13px] font-medium text-[var(--text-muted)]">
+                    {col.heading}
+                  </h2>
+                  <ul class="space-y-1">
+                    <For each={col.links}>
+                      {(link) => (
+                        <li>
+                          <a
+                            href={link.href}
+                            target={"external" in link && link.external ? "_blank" : undefined}
+                            rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
+                            class={footerLinkClass}
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                </nav>
+              )}
+            </For>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-x-10 gap-y-6 font-mono text-xs tracking-[0.04em]">
-          <nav class="flex flex-col gap-2" aria-label="Product">
-            <span class="text-muted-foreground/70">Product</span>
-            <a href="/devhome" class={footLink}>
-              DevHome
-            </a>
-            <a href="/assets" class={footLink}>
-              Assets
-            </a>
-            <a href="/apps" class={footLink}>
-              Apps
-            </a>
-            <a href="/skills" class={footLink}>
-              Skills
-            </a>
-            <a href="/extensions" class={footLink}>
-              Extensions
-            </a>
-            <a href="/demos" class={footLink}>
-              Demos
-            </a>
-            <a href="/assets/standards" class={footLink}>
-              Standards
-            </a>
-            <a href="/stack-advisor" class={footLink}>
-              Stack Advisor
-            </a>
-          </nav>
-          <nav class="flex flex-col gap-2" aria-label="Docs">
-            <span class="text-muted-foreground/70">Docs</span>
-            <a href="https://docs.devcentr.org" class={footLink}>
-              Docs
-            </a>
-            <a href="/news" class={footLink}>
-              News
-            </a>
-            <a href="/blog" class={footLink}>
-              Blog
-            </a>
-            <a href="/changelog" class={footLink}>
-              Changelog
-            </a>
-          </nav>
-          <nav class="flex flex-col gap-2" aria-label="Help">
-            <span class="text-muted-foreground/70">Help</span>
-            <a href="/help" class={footLink}>
-              Help
-            </a>
-            <a href="/status" class={footLink}>
-              Status
-            </a>
-            <a href="https://github.com/orgs/dev-centr/discussions" class={footLink}>
-              Discussions
-            </a>
-            <a href="https://github.com/dev-centr" class={footLink}>
-              GitHub
-            </a>
-            <a href={SLACK_INVITE_URL} class={footLink} target="_blank" rel="noreferrer">
-              Slack
-            </a>
-            <a href="mailto:support@devcentr.org" class={footLink}>
-              support@devcentr.org
-            </a>
-          </nav>
-          <nav class="flex flex-col gap-2" aria-label="Related projects">
-            <span class="text-muted-foreground/70">Related</span>
-            <a href="https://repolab.dev" class={footLink}>
-              RepoLab
-            </a>
-            <a href="https://freecli.org" class={footLink}>
-              FreeCLI
-            </a>
-            <a href="https://dlang-supplemental.github.io" class={footLink}>
-              dlang-supplemental
-            </a>
-          </nav>
+
+        <div class="mt-12 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <p>DevCentr · Open developer tooling &amp; standards</p>
+          <a
+            href="mailto:support@devcentr.org"
+            class="text-[var(--text-muted)] no-underline hover:text-[var(--accent)] hover:underline"
+          >
+            support@devcentr.org
+          </a>
         </div>
       </div>
     </footer>
