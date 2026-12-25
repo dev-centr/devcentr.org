@@ -64,10 +64,16 @@ const SERVICES: Omit<ProbeResult, "state" | "statusText" | "ms">[] = [
     detail: "Antora documentation hub",
   },
   {
-    id: "app",
+    id: "devhome",
+    name: "DevHome",
+    url: "https://devcentr.org/devhome",
+    detail: "Flagship Development Orchestration Suite",
+  },
+  {
+    id: "vibrato",
     name: "DevCentr Vibrato",
     url: "https://devcentr.org/vibrato",
-    detail: "Development Orchestration Suite",
+    detail: "AI workspace inside DevHome",
   },
   {
     id: "github",

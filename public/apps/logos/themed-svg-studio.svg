@@ -22,13 +22,25 @@
       <rect x="4" y="4" width="56" height="56" rx="12"/>
     </clipPath>
   </defs>
+
+  <!-- tile -->
   <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#tssMarkTile)"/>
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.4" fill="none" stroke="#5D6B8D" stroke-width="1.5"/>
+
   <g transform="translate(32 32) scale(0.74) translate(-32 -32)">
+    <!-- artboard, light theme surface -->
     <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#tssMarkLight)"/>
+
+    <!-- dark theme surface, bounded by the path -->
     <path d="M45 0 L45 4 C50 16 14 48 19 60 L19 64 L64 64 L64 0 Z" fill="url(#tssMarkDark)" clip-path="url(#tssMarkBoard)"/>
+
+    <!-- the theme boundary is an editable vector path -->
     <path d="M45 4 C50 16 14 48 19 60" fill="none" stroke="url(#tssMarkPath)" stroke-width="4"/>
+
+    <!-- artboard frame -->
     <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#5A6884" stroke-width="2.5"/>
+
+    <!-- one bound token, resolved per theme -->
     <rect x="37.7" y="8.9" width="11" height="11" rx="2.8" fill="#F8FAFD" stroke="#6C72D8" stroke-width="2.8"/>
     <rect x="15.3" y="44.1" width="11" height="11" rx="2.8" fill="#10151E" stroke="#35ABA4" stroke-width="2.8"/>
   </g>

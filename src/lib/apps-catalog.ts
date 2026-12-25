@@ -29,6 +29,15 @@ export const categoryLabel: Record<CatalogCategory, string> = {
 
 export const products: CatalogItem[] = [
   {
+    id: "devhome",
+    name: "DevHome",
+    summary:
+      "Our flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, monitoring storage, and launching standalone DevCentr apps.",
+    href: "/devhome",
+    logo: "/apps/logos/devhome.svg",
+    tags: "Flagship · Desktop suite",
+  },
+  {
     id: "repolab",
     name: "RepoLab",
     summary: "One browser interface for GitHub, self-hosted Git servers, and other version control backends.",
@@ -49,9 +58,101 @@ export const products: CatalogItem[] = [
   {
     id: "vibrato",
     name: "DevCentr Vibrato",
-    summary: "Our flagship Development Orchestration Suite for managing environments, toolchains, and workspaces.",
+    summary:
+      "Standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration.",
     href: "/vibrato",
     logo: "/apps/logos/vibrato.svg",
+    tags: "DevHome sub-app · AI workspace",
+  },
+  {
+    id: "projects",
+    name: "DevCentr Projects",
+    summary:
+      "Three-column repository and worktree browser with instant branch, remote, stack, and attached-tool analysis.",
+    href: "https://github.com/dev-centr/projects",
+    external: true,
+    logo: "/apps/logos/projects.svg",
+    tags: "DevHome sub-app · Workspaces",
+  },
+  {
+    id: "meditation",
+    name: "Meditation",
+    summary:
+      "Fast native Windows code and text editor with copy-on-write buffers and viewport-first syntax highlighting.",
+    href: "https://github.com/dev-centr/meditation",
+    external: true,
+    logo: "/apps/logos/meditation.svg",
+    tags: "DevHome sub-app · Editor",
+  },
+  {
+    id: "font-browser",
+    name: "Font Browser",
+    summary:
+      "Multi-warehouse font previewer and installer across OS fonts, Google Fonts, Nerd Fonts, and Fontshare.",
+    href: "https://github.com/dev-centr/font-browser",
+    external: true,
+    logo: "/apps/logos/font-browser.svg",
+    tags: "DevHome sub-app · Typography",
+  },
+  {
+    id: "chat-atlas",
+    name: "Chat Atlas",
+    summary:
+      "Hybrid keyword (FTS5) and dense vector search across local AI coding harnesses and chat service exports.",
+    href: "https://github.com/dev-centr/chat-atlas",
+    external: true,
+    logo: "/apps/logos/chat-atlas.svg",
+    tags: "DevHome sub-app · Search",
+  },
+  {
+    id: "rundock",
+    name: "Rundock",
+    summary:
+      "One local dock for dev servers, static previews, GUI sessions, and background CLI runs.",
+    href: "https://github.com/dev-centr/rundock",
+    external: true,
+    logo: "/apps/logos/rundock.svg",
+    tags: "DevHome sub-app · Dev servers",
+  },
+  {
+    id: "library-toolbox",
+    name: "Library Toolbox",
+    summary:
+      "Desktop and CLI shelves for organizing and tracking local libraries and dependencies.",
+    href: "https://github.com/dev-centr/library-toolbox",
+    external: true,
+    logo: "/apps/logos/library-toolbox.svg",
+    tags: "DevHome sub-app · Packages",
+  },
+  {
+    id: "agent-rules-manager",
+    name: "Agent Rules Manager",
+    summary:
+      "Catalog, guard, compose, and sync layered agent instructions and skills across coding harnesses.",
+    href: "https://github.com/dev-centr/agent-rules-manager",
+    external: true,
+    logo: "/apps/logos/agent-rules-manager.svg",
+    tags: "DevHome sub-app · Agent rules",
+  },
+  {
+    id: "plush",
+    name: "Plus Shell",
+    summary:
+      "FreeCLI reference shell built in D for structured commands and predictable CLI workflows.",
+    href: "https://github.com/FreeCLI/plush",
+    external: true,
+    logo: "/apps/logos/plush.svg",
+    tags: "DevHome sub-app · Shell",
+  },
+  {
+    id: "pkgpublish-cli",
+    name: "PkgPublish Desktop & CLI",
+    summary:
+      "Guided WinGet and Homebrew publication dashboard and scriptable --json release CLI.",
+    href: "https://github.com/dev-centr/pkgpublish",
+    external: true,
+    logo: "/apps/logos/pkgpublish.svg",
+    tags: "DevHome sub-app · Releases",
   },
   {
     id: "equivalence-engine",
@@ -75,6 +176,8 @@ export const products: CatalogItem[] = [
     summary: "Command-line tool for inspecting and safely editing the Windows PATH.",
     href: "https://github.com/dev-centr/pathman",
     external: true,
+    logo: "/apps/logos/pathman.svg",
+    tags: "DevHome sub-app · PATH",
   },
   {
     id: "msi-generator",
@@ -210,7 +313,7 @@ export const ideas: IdeaPage[] = [
     title: "UniConfig Config Panel",
     category: "products",
     overview:
-      "A general-purpose settings panel for configuration files that lack their own interface. Open INI, YAML, TOML, SDLang, JSON, or tfvars files, apply JSON Schema overlays from an SDLang profile catalog, and track managed paths automatically. The core D library (uniconfig-core) is decoupled from the desktop app so DevCentr Vibrato and other tools can reuse it.",
+      "A general-purpose settings panel for configuration files that lack their own interface. Open INI, YAML, TOML, SDLang, JSON, or tfvars files, apply JSON Schema overlays from an SDLang profile catalog, and track managed paths automatically. The core D library (uniconfig-core) is decoupled from the desktop app so DevHome and other tools can reuse it.",
     repos: [
       {
         name: "uniconfig",
@@ -291,7 +394,7 @@ export const ideas: IdeaPage[] = [
     title: "Equivalence Engine",
     category: "products",
     overview:
-      "A rule-driven engine that resolves shortest-path adaptations across software versions, operating system path conventions, and CLI installers. Rules live in SDLang catalogs so DevCentr Vibrato and CI pipelines can migrate code, map paths, and provision tools with repeatable results.",
+      "A rule-driven engine that resolves shortest-path adaptations across software versions, operating system path conventions, and CLI installers. Rules live in SDLang catalogs so DevHome and CI pipelines can migrate code, map paths, and provision tools with repeatable results.",
     repos: [
       {
         name: "equivalence-engine",
@@ -315,7 +418,7 @@ export const ideas: IdeaPage[] = [
       },
       {
         name: "equivalence-rules-cli",
-        summary: "CLI tool installation catalog used by DevCentr Vibrato.",
+        summary: "CLI tool installation catalog used by DevHome.",
         href: "https://github.com/dev-centr/equivalence-rules-cli",
       },
     ],

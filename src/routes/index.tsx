@@ -23,15 +23,15 @@ export default function Home() {
           <p class="rise rise-delay-2 mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:text-[1.05rem]">
             Tools, open standards, and practical guidance for developers who want to own their whole setup from
             day one to production. Home of{" "}
-            <a class="text-primary underline-offset-4 hover:underline" href="/vibrato">
-              Vibrato
+            <a class="text-primary underline-offset-4 hover:underline" href="/devhome">
+              DevHome
             </a>
             , our Development Orchestration Suite.
           </p>
 
           <div class="rise rise-delay-3 mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button as="a" size="lg" variant="secondary" class="rounded-md" href="/vibrato">
-              Vibrato
+            <Button as="a" size="lg" variant="secondary" class="rounded-md" href="/devhome">
+              DevHome
             </Button>
             <Button
               as="a"
@@ -90,7 +90,7 @@ export default function Home() {
           Everything in orbit
         </h2>
         <p class="mt-3 max-w-xl text-muted-foreground">
-          Vibrato sits at the center, surrounded by the docs, catalogs, agent skills, writing, and
+          DevHome sits at the center, surrounded by the docs, catalogs, agent skills, writing, and
           decision tools. Click or tap any planet, or the center star, to jump straight there.
         </p>
         <SiteMap />

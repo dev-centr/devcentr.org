@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "general-knowledge-2026-12-24-readme-internationalization-standard",
+      "date": "2026-12-24",
+      "title": "README internationalization standard",
+      "bullets": [
+        "Added README internationalization specifying the README.<locale>.<ext> filename grammar, ISO 639/BCP 47 validation, readme/ and root layout precedence, default-locale declaration, deterministic fallback matching, RTL and endonym display, manual link-bar deduplication, and HTTP Vary: Accept-Language rules.",
+        "Added the themed orientation diagram readme-i18n-resolution.svg (.mmd source and .host.svg / .theme.json artifacts).",
+        "Detail: README internationalization standard."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "general-knowledge-2026-12-22-in-app-changelog-standard-what-s-new",
+      "date": "2026-12-22",
+      "title": "In-app changelog standard (What's new)",
+      "bullets": [
+        "Added In-App Changelog with embedded rustyfiles v1.3.3 reference screenshots, element-by-element authoring prompts, and KDL/JSON data examples.",
+        "Promoted What's new / In-app changelog to Band A across Software Product Essentials, Auxiliary Features, GUI Apps, Desktop/Web/Mobile class templates, printable checklists, and CentrMark .cmk templates.",
+        "Detail: In-app changelog standard (What's new)."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
       "id": "docs-portal-2026-12-18-four-scope-changelogs-repo-consolidations-and-desktop-dui-wave",
       "date": "2026-12-18",
       "title": "Four-scope changelogs, repo consolidations, and desktop/DUI wave",
@@ -4069,7 +4097,8 @@
       "title": "Antora documentation structure and spec modules",
       "bullets": [
         "Introduced Antora-based docs structure and initial specification modules.",
-        "See Detailed changelog."
+        "See Detailed changelog.",
+        "2026-12-22 - DevCentr app structure: launcher, Projects, tool management, and Task List vs Notorious - design and evaluation report; no code changed."
       ],
       "sourceId": "devcentr",
       "sourceLabel": "DevCentr",

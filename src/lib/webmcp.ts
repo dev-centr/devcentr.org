@@ -16,11 +16,13 @@ interface ModelContextLike {
 
 export const DEVCENTR_ENTRYPOINTS = {
   home: "/",
+  devhome: "/devhome",
+  vibrato: "/vibrato",
   news: "/news",
   blog: "/blog",
   changelog: "/changelog",
   skills: "/skills",
-  advisor: "/advisor",
+  advisor: "/stack-advisor",
   docs: "https://docs.devcentr.org",
   github: "https://github.com/dev-centr",
 } as const;
@@ -37,7 +39,7 @@ export function registerDevCentrWebMcp(doc: Document = document): boolean {
   mc.registerTool({
     name: "get_site_entrypoints",
     description:
-      "Return canonical DevCentr entry-point URLs (home, news, blog, changelog, skills catalog, stack advisor, docs hub, and GitHub org).",
+      "Return canonical DevCentr entry-point URLs (home, devhome, vibrato, news, blog, changelog, skills catalog, stack advisor, docs hub, and GitHub org).",
     inputSchema: { type: "object", properties: {} },
     execute: () =>
       JSON.stringify({

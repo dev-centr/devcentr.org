@@ -15,7 +15,7 @@ const secondary = [
     detail: "DevCentr community workspace",
   },
   {
-    href: "https://github.com/dev-centr/vibrato/issues",
+    href: "https://github.com/dev-centr/devhome/issues",
     label: "GitHub Issues",
     detail: "Bugs and feature requests",
   },
