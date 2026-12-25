@@ -1,0 +1,11 @@
+= Codified preview web design system
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-24
+
+Extracted the preview redesign's two-accent web design system (`editorial` tier) into three synchronized artifacts so future pages and agents inherit the visual contract mechanically:
+
+* `src/styles/design-system.css` — framework-agnostic pure CSS custom properties (cool steel surfaces, Teal interactive accent, Warm Copper/Amber landmark accent, borders, dot grid, spacing, 2-step radii, typography, motion, and diagram / `--themed-svg-*` warning bindings) with `.eyebrow` placed in `@layer components`. Imported first by `src/app.css`.
+* `DESIGN.md` — standalone prose specification documenting why the preview promoted from `minimal` to `editorial`, the strict dual-accent role split, thermal balance guardrails, typography scale, band cadence, controls/accessibility, two-tone brand mark and motion, anti-patterns, and promotion steps.
+* `public/.well-known/design-system.kdl` — preview machine-readable export (`complexity "editorial"`, `channel "preview"`, `version "0.3.0-preview"`) ready to promote by dropping `channel "preview"`.
+
+Also added `.devcentr/file-ownership.kdl` and updated `AGENTS.md` and xref:explanation/site-architecture.adoc[Site architecture].

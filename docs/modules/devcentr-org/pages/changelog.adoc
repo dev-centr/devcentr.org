@@ -3,6 +3,13 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-24
+
+=== Codified preview web design system
+
+* Extracted the preview two-accent (`editorial` tier: Teal + Warm Copper/Amber) token contract into `src/styles/design-system.css`, rewrote `DESIGN.md`, synced `public/.well-known/design-system.kdl` (`channel "preview"`), and added `.devcentr/file-ownership.kdl`.
+* Detail: xref:changelog-details/2026-12-24 - design-system-codification.adoc[Codified preview web design system].
+
 == 2026-12-05
 
 === GPU API essay rewrite

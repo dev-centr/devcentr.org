@@ -1,5 +1,12 @@
 = Changelog
 
+== 2026-12-24 -- Codified preview web design system (editorial tier)
+
+* Extracted the preview two-accent (`editorial` tier: cool steel neutrals + Teal primary + Warm Copper/Amber landmark accent) token and primitive contract into `src/styles/design-system.css`, imported first by `src/app.css` with `.eyebrow` in `@layer components`.
+* Rewrote `DESIGN.md` with the dual-accent color utility contract, thermal balance guardrails, typography scale, spacing/radius rules, band cadence, brand mark, motion, anti-patterns, and promotion checklist.
+* Synced `public/.well-known/design-system.kdl` (`complexity "editorial"`, `channel "preview"`, `version "0.3.0-preview"`, warm copper/amber tokens) and added `.devcentr/file-ownership.kdl`.
+* Updated `AGENTS.md` and `docs/modules/devcentr-org/pages/explanation/site-architecture.adoc` to point future agents at the locked trio.
+
 == 2026-12-24 -- DevHome flagship page and Vibrato integration
 
 * Promoted **DevHome** (DevCentr Home) to flagship across the homepage hero button, system map center star, footer, `/orchestrator` redirect, status checks, help issues link, Stack Advisor copy, WebMCP entry points, and apps catalog.

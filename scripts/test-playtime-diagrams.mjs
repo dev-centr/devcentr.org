@@ -15,7 +15,10 @@ const source = readFileSync(
   join(root, "content", "blog", "2026-08-13-stop-translating-shells.adoc"),
   "utf8",
 );
-const siteCss = readFileSync(join(root, "src", "app.css"), "utf8");
+const siteCss = [
+  readFileSync(join(root, "src", "styles", "design-system.css"), "utf8"),
+  readFileSync(join(root, "src", "app.css"), "utf8"),
+].join("\n");
 const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const migratedReferences = [
   "playtime-argv",
