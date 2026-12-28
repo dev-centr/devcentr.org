@@ -39,6 +39,12 @@
       "name": "Rundock",
       "relation": "product",
       "url": "https://devcentr.org/.well-known/identity/rundock.json"
+    },
+    {
+      "id": "packagehub",
+      "name": "PackageHub",
+      "relation": "product",
+      "url": "https://packagehub.dev/.well-known/identity.json"
     }
   ]
 }
