@@ -1,0 +1,16 @@
+= Gent Mail refresh and RepoDrive in the suite
+:page-last-edited: 2026-12-28
+
+=== Gent Mail marketing refresh
+
+* Replaced schema-heavy copy on `/gent-mail` with outcome-focused sales prose (local follow-up inbox, per-harness routing, optional managed subdomains).
+* Added hero Envelope-Fold Bowtie treatment, per-harness icons under `public/apps/harnesses/`, interactive UI preview panels, and a fixed preview/light-dark toggle on the product page.
+* Adopted the Envelope-Fold Bowtie mark in `public/apps/logos/gent-mail.svg`.
+
+=== RepoDrive catalog wiring
+
+* Added **RepoDrive** (`dev-centr/repo-drive`) to `src/lib/suite-apps.ts` and `src/lib/apps-catalog.ts` with logo `public/apps/logos/repo-drive.svg` — zero-checkout virtual repo drive for Git history, branches, worktrees, and forge repos.
+
+=== Naming consistency
+
+* Swept public copy to use **DevHome** and **Vibrato** names consistently (replacing mixed “Orchestrator” / “DevCentr app” phrasing where users still hit those strings).

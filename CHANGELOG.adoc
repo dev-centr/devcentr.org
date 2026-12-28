@@ -1,6 +1,20 @@
 = Changelog
 :toclevels: 3
 
+== 2026-12-23
+
+=== Gent Mail product page
+
+* Added `/gent-mail` with harness icons, address preview, managed subdomain pricing (`VITE_GENT_MAIL_CHECKOUT_*`), and catalog listings in `src/lib/apps-catalog.ts` and `src/lib/suite-apps.ts`.
+
+== 2026-12-28
+
+=== Gent Mail refresh and RepoDrive in the suite
+
+* Refreshed `/gent-mail` marketing copy, harness icon grid, UI preview panels, and Envelope-Fold Bowtie logo; optional checkout URLs still override via `VITE_GENT_MAIL_CHECKOUT_*`.
+* Added **RepoDrive** to `src/lib/suite-apps.ts` and `src/lib/apps-catalog.ts` with `public/apps/logos/repo-drive.svg`.
+* Normalized public copy to **DevHome** and **Vibrato** naming instead of legacy Orchestrator labels.
+
 == 2026-12-24
 
 === Codified web design system (CSS, prose, and KDL)

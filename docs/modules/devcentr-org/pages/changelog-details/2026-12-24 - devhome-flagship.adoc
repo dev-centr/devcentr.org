@@ -1,0 +1,11 @@
+= DevHome flagship and Vibrato under the suite
+:page-last-edited: 2026-12-24
+
+Promoted **DevHome** (DevCentr Home) as the suite flagship and aligned Vibrato as a first-class sub-app:
+
+* Homepage hero, system map center star, footer, `/orchestrator` redirect (→ `/devhome`), status probes, help links, Stack Advisor copy, WebMCP entry points, and apps catalog all point at DevHome instead of the retired single-app “Orchestrator” framing.
+* `/devhome` markets installer downloads and lists every standalone suite app with authentic per-repo SVG icons (`src/lib/suite-apps.ts`), not in-app approximations from DevHome itself.
+* `/vibrato` sits under DevHome (`DevCentr / DevHome / Vibrato` trail), with copy for the standalone AI workspace modules; removed the outdated pre-split screenshot.
+* Mirrored `devhome` `latest.json` at `public/updates/devhome/latest.json` and wired `DEVHOME_DOWNLOADS` / portable helpers in `src/lib/product-downloads.ts`.
+* CI checks out `dev-centr/devhome` (replacing `dev-centr/devcentr`) and maps `--themed-svg-freecli-diagram-color-*` host tokens so themed diagram Playwright coverage passes.
+* Fixed `/gent-mail` `PageTrail` prop name (`crumbs`).

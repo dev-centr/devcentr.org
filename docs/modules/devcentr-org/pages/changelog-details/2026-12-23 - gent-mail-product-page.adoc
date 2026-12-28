@@ -1,0 +1,8 @@
+= Gent Mail product page
+:page-last-edited: 2026-12-23
+
+Added a first-party marketing route for Gent Mail (`src/routes/gent-mail.tsx`):
+
+* Product sheet at link:https://devcentr.org/gent-mail[/gent-mail] with harness icons, address-format preview, loopback HTML report server explanation, and optional managed-subdomain pricing (`VITE_GENT_MAIL_CHECKOUT_*` env overrides with mailto fallbacks).
+* Registered the route in `scripts/site-routes.mjs` for prerender/sitemap coverage.
+* Listed Gent Mail in `src/lib/apps-catalog.ts` (products) and `src/lib/suite-apps.ts` as a featured AI app with logo at `public/apps/logos/gent-mail.svg`.

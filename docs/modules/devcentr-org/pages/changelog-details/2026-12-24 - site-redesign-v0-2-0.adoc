@@ -1,0 +1,11 @@
+= Site redesign (v0.2.0)
+:page-last-edited: 2026-12-24
+
+Shipped the public marketing shell for package version `0.2.0`:
+
+* Dual-theme semantic tokens (`Plus Jakarta Sans`, `Space Grotesk`, `Source Code Pro`), flat sticky header, single-row mobile drawer, and Cloudflare-style footer hierarchy (see xref:changelog-details/2026-12-24 - design-system-codification.adoc[design system codification] for the token contract).
+* Interactive `OrbitalShowcase` on the homepage, a five-area `DevHomeWorkbench` replica, wabi-sabi suite directory on `/` and `/devhome`, and live search on catalog listings.
+* Header **Get DevHome** and mobile **Download DevHome** link to `/devhome` so download controls stay in view at `scrollY = 0`.
+* `dedupe-external-solid` and `resolve.dedupe` in `app.config.ts` so the sibling `stack-advisor` bundle shares the host `solid-js` instance (fixes `/stack-advisor` client runtime crashes).
+* `/devhome` platform `<select>` uses `appearance-none`, symmetric padding, and an optically centered chevron; inputs stay `16px` below `xl:` to avoid mobile zoom.
+* Netlify preview `noindex` headers removed before promoting the redesign to `main`; `netlify.toml` remains for branch previews and sibling-repo path resolution.

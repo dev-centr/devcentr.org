@@ -3,12 +3,36 @@
 
 Timeline of notable documentation and site changes in the devcentr.org repository.
 
+== 2026-12-28
+
+=== Gent Mail refresh and RepoDrive in the suite
+
+* Refreshed link:https://devcentr.org/gent-mail[Gent Mail] copy, harness previews, and Envelope-Fold Bowtie branding; added **RepoDrive** to the suite and products catalog; normalized **DevHome** / **Vibrato** naming on public surfaces.
+* Detail: xref:changelog-details/2026-12-28 - gent-mail-refresh-and-repodrive.adoc[Gent Mail refresh and RepoDrive].
+
 == 2026-12-24
 
 === Codified web design system
 
 * Extracted the framework-agnostic `v0.2.0` (`minimal` tier) token contract into `src/styles/design-system.css`, rewrote `DESIGN.md`, synced `public/.well-known/design-system.kdl`, and added `.devcentr/file-ownership.kdl`.
 * Detail: xref:changelog-details/2026-12-24 - design-system-codification.adoc[Codified web design system].
+
+=== Site redesign (v0.2.0)
+
+* Rebuilt the marketing shell (`OrbitalShowcase`, `DevHomeWorkbench`, suite directory, catalog search), fixed Stack Advisor `solid-js` deduplication, and polished DevHome download UX.
+* Detail: xref:changelog-details/2026-12-24 - site-redesign-v0-2-0.adoc[Site redesign v0.2.0].
+
+=== DevHome flagship and Vibrato integration
+
+* Promoted DevHome across hero, redirects, and catalogs; shipped `/devhome` and updated `/vibrato`; mirrored `devhome` update feeds and fixed CI sibling checkouts.
+* Detail: xref:changelog-details/2026-12-24 - devhome-flagship.adoc[DevHome flagship].
+
+== 2026-12-23
+
+=== Gent Mail product page
+
+* Shipped link:https://devcentr.org/gent-mail[/gent-mail] with harness routing preview, managed subdomain pricing hooks, and catalog entries.
+* Detail: xref:changelog-details/2026-12-23 - gent-mail-product-page.adoc[Gent Mail product page].
 
 == 2026-12-05
 
