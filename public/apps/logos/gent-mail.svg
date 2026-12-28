@@ -1,58 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="gmMarkTitle gmMarkDesc">
-  <title id="gmMarkTitle">Gent Mail</title>
-  <desc id="gmMarkDesc">App icon tile: deep obsidian slate rounded square framing a cool-mist folded envelope whose recessed flap crease cradles an indigo-blue routed signal chevron pointing toward a luminous pulse dot.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="gmB1mTitle gmB1mDesc">
+  <title id="gmB1mTitle">GentMail</title>
+  <desc id="gmB1mDesc">App icon tile: obsidian-slate rounded square framing a cool-mist folded envelope whose recessed left and right fold triangles form a dark tuxedo bowtie joined by a cobalt center knot.</desc>
   <defs>
-    <radialGradient id="gmMarkTile" gradientUnits="userSpaceOnUse" cx="64" cy="24" r="118">
+    <radialGradient id="gmB1mTile" gradientUnits="userSpaceOnUse" cx="64" cy="24" r="118">
       <stop offset="0" stop-color="#17223B"/>
       <stop offset="1" stop-color="#0F172A"/>
     </radialGradient>
-    <linearGradient id="gmMarkRim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="128">
+    <linearGradient id="gmB1mRim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="128">
       <stop offset="0" stop-color="#334155" stop-opacity="0.72"/>
       <stop offset="0.35" stop-color="#1E293B"/>
       <stop offset="1" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="gmMarkFlap" gradientUnits="userSpaceOnUse" x1="64" y1="26" x2="64" y2="62">
+    <linearGradient id="gmB1mEnv" gradientUnits="userSpaceOnUse" x1="64" y1="22" x2="64" y2="106">
       <stop offset="0" stop-color="#FFFFFF"/>
       <stop offset="1" stop-color="#E2E8F0"/>
     </linearGradient>
-    <linearGradient id="gmMarkSideL" gradientUnits="userSpaceOnUse" x1="10" y1="42" x2="64" y2="100">
-      <stop offset="0" stop-color="#F1F5F9"/>
+    <linearGradient id="gmB1mTop" gradientUnits="userSpaceOnUse" x1="64" y1="22" x2="64" y2="64">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="gmB1mBot" gradientUnits="userSpaceOnUse" x1="64" y1="64" x2="64" y2="106">
+      <stop offset="0" stop-color="#E2E8F0"/>
       <stop offset="1" stop-color="#CBD5E1"/>
     </linearGradient>
-    <linearGradient id="gmMarkSideR" gradientUnits="userSpaceOnUse" x1="118" y1="42" x2="64" y2="100">
-      <stop offset="0" stop-color="#CBD5E1"/>
-      <stop offset="1" stop-color="#94A3B8"/>
+    <linearGradient id="gmB1mWingL" gradientUnits="userSpaceOnUse" x1="14" y1="33" x2="56" y2="85">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="0.55" stop-color="#17223B"/>
+      <stop offset="1" stop-color="#0F172A"/>
     </linearGradient>
-    <linearGradient id="gmMarkBottom" gradientUnits="userSpaceOnUse" x1="64" y1="68" x2="64" y2="102">
-      <stop offset="0" stop-color="#F8FAFC"/>
-      <stop offset="1" stop-color="#E2E8F0"/>
+    <linearGradient id="gmB1mWingR" gradientUnits="userSpaceOnUse" x1="114" y1="33" x2="72" y2="85">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="0.48" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
     </linearGradient>
-    <linearGradient id="gmMarkChevron" gradientUnits="userSpaceOnUse" x1="38" y1="54" x2="100" y2="44">
-      <stop offset="0" stop-color="#3B82F6"/>
-      <stop offset="0.55" stop-color="#3B82F6"/>
-      <stop offset="1" stop-color="#60A5FA"/>
-    </linearGradient>
-    <linearGradient id="gmMarkDot" gradientUnits="userSpaceOnUse" x1="101" y1="24" x2="119" y2="44">
+    <linearGradient id="gmB1mKnot" gradientUnits="userSpaceOnUse" x1="54" y1="51" x2="74" y2="77">
       <stop offset="0" stop-color="#60A5FA"/>
-      <stop offset="1" stop-color="#3B82F6"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
     </linearGradient>
-    <clipPath id="gmMarkPocketClip">
-      <path d="M 10.00 38.93 Q 10.00 34.33 13.67 37.10 L 27.49 47.50 C 32.28 51.11 29.87 54.31 34.67 57.92 L 58.59 75.94 A 9.00 9.00 0 0 0 69.41 75.94 L 104.84 49.25 A 15.00 15.00 0 0 0 118.00 48.45 L 118.00 87.00 A 14.00 14.00 0 0 1 104.00 101.00 L 24.00 101.00 A 14.00 14.00 0 0 1 10.00 87.00 Z"/>
+    <clipPath id="gmB1mEnvClip">
+      <path d="M 6 36 A 14 14 0 0 1 20 22 L 108 22 A 14 14 0 0 1 122 36 L 122 92 A 14 14 0 0 1 108 106 L 20 106 A 14 14 0 0 1 6 92 L 6 36 Z"/>
     </clipPath>
   </defs>
-
-  <!-- Deep obsidian slate rounded-square tile with thin rim and subtle top hairline -->
-  <rect width="128" height="128" rx="28" fill="url(#gmMarkTile)"/>
-  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="url(#gmMarkRim)" stroke-width="2"/>
+  <rect width="128" height="128" rx="28" fill="url(#gmB1mTile)"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="url(#gmB1mRim)" stroke-width="2"/>
   <path d="M 29 2 L 99 2" fill="none" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
-
-  <!-- Centered routed envelope emblem (shared geometry) -->
-  <g transform="translate(64 64) scale(0.84) translate(-65.00 -63.50)">
-    <path fill="url(#gmMarkSideL)" d="M 10.00 38.93 Q 10.00 34.33 13.67 37.10 L 27.49 47.50 C 32.28 51.11 29.87 54.31 34.67 57.92 L 58.59 75.94 A 9.00 9.00 0 0 0 69.41 75.94 L 104.84 49.25 A 15.00 15.00 0 0 0 118.00 48.45 L 118.00 87.00 A 14.00 14.00 0 0 1 104.00 101.00 L 24.00 101.00 A 14.00 14.00 0 0 1 10.00 87.00 Z"/>
-    <path fill="url(#gmMarkSideR)" fill-opacity="0.42" clip-path="url(#gmMarkPocketClip)" d="M 64.00 76.01 L 118.00 31.00 L 118.00 101.00 L 64.00 101.00 Z"/>
-    <path fill="url(#gmMarkBottom)" clip-path="url(#gmMarkPocketClip)" d="M 8.00 103.00 L 64.00 70.01 L 120.00 103.00 Z"/>
-    <path fill="url(#gmMarkFlap)" d="M 31.29 31.00 L 92.44 31.00 A 3.20 3.20 0 0 1 95.63 34.41 A 15.00 15.00 0 0 0 95.70 37.11 L 67.61 58.27 A 6.00 6.00 0 0 1 60.39 58.27 L 43.81 45.78 C 39.02 42.17 36.61 45.36 31.82 41.75 L 28.53 39.27 A 4.60 4.60 0 0 1 31.29 31.00 Z"/>
-    <path fill="url(#gmMarkChevron)" d="M 45.02 50.82 L 64.00 65.12 L 92.92 43.34 A 4.30 4.30 0 0 1 98.09 50.21 L 66.59 73.93 A 4.30 4.30 0 0 1 61.41 73.93 L 39.85 57.69 A 4.30 4.30 0 0 1 45.02 50.82 Z"/>
-    <path fill="url(#gmMarkDot)" d="M 101.20 35.40 A 9.40 9.40 0 1 0 120.00 35.40 A 9.40 9.40 0 1 0 101.20 35.40 Z"/>
+  <g transform="translate(64 64) scale(0.80) translate(-64 -64)">
+    <path fill="url(#gmB1mEnv)" d="M 6 36 A 14 14 0 0 1 20 22 L 108 22 A 14 14 0 0 1 122 36 L 122 92 A 14 14 0 0 1 108 106 L 20 106 A 14 14 0 0 1 6 92 L 6 36 Z"/>
+    <g clip-path="url(#gmB1mEnvClip)">
+      <path fill="url(#gmB1mTop)" d="M 6 22 L 122 22 L 64 64 Z"/>
+      <path fill="url(#gmB1mBot)" d="M 6 106 L 64 64 L 122 106 Z"/>
+      <path d="M 14 28 L 64 64 L 114 28" fill="none" stroke="#CBD5E1" stroke-opacity="0.58" stroke-width="1.5"/>
+      <path d="M 14 100 L 64 64 L 114 100" fill="none" stroke="#94A3B8" stroke-opacity="0.38" stroke-width="1.5"/>
+    </g>
+    <path fill="url(#gmB1mWingL)" d="M 14 41.44 A 5 5 0 0 1 21.4 37.05 L 54.44 55.15 A 3 3 0 0 1 56 57.78 L 56 70.22 A 3 3 0 0 1 54.44 72.85 L 21.4 90.95 A 5 5 0 0 1 14 86.56 L 14 41.44 Z"/>
+    <path fill="url(#gmB1mWingR)" d="M 106.6 37.05 A 5 5 0 0 1 114 41.44 L 114 86.56 A 5 5 0 0 1 106.6 90.95 L 73.56 72.85 A 3 3 0 0 1 72 70.22 L 72 57.78 A 3 3 0 0 1 73.56 55.15 L 106.6 37.05 Z"/>
+    <path d="M 16 36 L 54 57" fill="none" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M 112 36 L 74 57" fill="none" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
+    <path fill="url(#gmB1mKnot)" d="M 54 57 A 6 6 0 0 1 60 51 L 68 51 A 6 6 0 0 1 74 57 L 74 71 A 6 6 0 0 1 68 77 L 60 77 A 6 6 0 0 1 54 71 L 54 57 Z"/>
+    <path d="M 59 54 L 69 54" fill="none" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
   </g>
 </svg>
