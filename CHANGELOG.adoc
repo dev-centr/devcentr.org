@@ -1,12 +1,6 @@
 = Changelog
 :toclevels: 3
 
-== 2026-12-23
-
-=== Gent Mail product page
-
-* Added `/gent-mail` with harness icons, address preview, managed subdomain pricing (`VITE_GENT_MAIL_CHECKOUT_*`), and catalog listings in `src/lib/apps-catalog.ts` and `src/lib/suite-apps.ts`.
-
 == 2026-12-28
 
 === Gent Mail refresh and RepoDrive in the suite
@@ -41,6 +35,12 @@
 * Mirrored `devhome` `v0.7.0` `latest.json` at `public/updates/devhome/latest.json` and wired `DEVHOME_DOWNLOADS` / `DEVHOME_PORTABLE`.
 * Fixed the broken `CI` Playwright diagram test by mapping `--themed-svg-freecli-diagram-color-*` host tokens in `src/app.css` and updating `ci.yml` / build scripts from `dev-centr/devcentr` to `dev-centr/devhome`.
 * Fixed the `/gent-mail` `PageTrail` prop name (`crumbs`).
+
+== 2026-12-23
+
+=== Gent Mail product page
+
+* Added `/gent-mail` with harness icons, address preview, managed subdomain pricing (`VITE_GENT_MAIL_CHECKOUT_*`), and catalog listings in `src/lib/apps-catalog.ts` and `src/lib/suite-apps.ts`.
 
 == 2026-11-16 -- Ibex on the apps catalog
 

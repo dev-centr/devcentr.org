@@ -13,7 +13,7 @@
 
 `/extensions` searches the extensions catalog and filters by kind. Rules templates are the kind included now. Install appends `install.pointer` and does not store the template body.
 
-The catalog file is `src/data/extensions-catalog.json`, copied from `dev-centr/devcentr` `catalog/extensions.json` when that checkout is next to this repo. The schema notes live in the DevCentr app repository.
+The catalog file is `src/data/extensions-catalog.json`, copied from a sibling `dev-centr/devhome` checkout (`catalog/extensions.json` via `scripts/sync-extensions-catalog.mjs`). Schema notes live in the DevHome repository.
 
 `/demos` indexes the same editor.
 
