@@ -119,6 +119,7 @@ export default function Vibrato() {
                   <CopyCommand
                     command="winget install DevCentr.Vibrato"
                     label="Copy WinGet command for Vibrato"
+                    note="Pending approval by Microsoft"
                   />
                 </div>
               </div>

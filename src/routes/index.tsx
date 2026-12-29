@@ -151,6 +151,7 @@ export default function Home() {
               <CopyCommand
                 command="winget install DevCentr.DevHome"
                 label="Copy WinGet install command for DevHome"
+                note="Pending approval by Microsoft"
               />
             </div>
           </div>
