@@ -244,6 +244,15 @@ export const products: CatalogItem[] = [
     tags: "DevHome sub-app · Version control",
   },
   {
+    id: "graphwiki",
+    name: "GraphWiki",
+    summary:
+      "Brand-neutral, graph-powered federated wiki engine with Modern Fluent and Classic Vector 2022 interfaces, D1/Turso/SQLite adapters, and multi-provider plain-text backups.",
+    href: "/graphwiki",
+    logo: "/apps/logos/graphwiki.svg",
+    tags: "Knowledge graph · Federated wiki",
+  },
+  {
     id: "uniprovider",
     name: "UniProvider",
     summary:
