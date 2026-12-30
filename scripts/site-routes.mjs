@@ -32,6 +32,7 @@ const STATIC_ROUTES = [
   "/devhome",
   "/vibrato",
   "/gent-mail",
+  "/graphwiki",
   "/orchestrator",
   "/apps",
   "/apps/products",
