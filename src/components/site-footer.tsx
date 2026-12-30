@@ -31,6 +31,7 @@ const columns = [
     heading: "Resources",
     links: [
       { label: "Documentation", href: "https://docs.devcentr.org", external: true },
+      { label: "Git-GUD", href: "https://git-gud.devcentr.org", external: true },
       { label: "News", href: "/news" },
       { label: "Blog", href: "/blog" },
       { label: "Changelog", href: "/changelog" },

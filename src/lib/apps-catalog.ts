@@ -305,6 +305,15 @@ export const services: CatalogItem[] = [
     ideaSlug: "provider-mirror-backups",
     tags: "Vision · Data · Portability",
   },
+  {
+    id: "git-gud",
+    name: "Git-GUD",
+    summary:
+      "Git Guided Usage Document — a calm, plain-English Git reference with common commands first.",
+    href: "https://git-gud.devcentr.org",
+    external: true,
+    tags: "Reference · Git · Docs",
+  },
 ];
 
 export const standards: CatalogItem[] = [
