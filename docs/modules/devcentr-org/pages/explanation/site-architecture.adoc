@@ -19,16 +19,19 @@ devcentr.org is a **static** SolidStart (Vinxi) application.
 | Path | Purpose
 
 | `/`
-| Landing — hero, ecosystem copy, toolchain diagram, apps teaser
+| Landing — `OrbitalShowcase`, `DevHomeWorkbench` replica, suite directory with live search, toolchain diagram
 
 | `/devhome`
-| Flagship DevHome (DevCentr Home) marketing page, installer download, and showcase of all 14 standalone sub-apps
+| Flagship DevHome marketing page, installer download, and showcase of all standalone suite apps (`src/lib/suite-apps.ts`)
 
 | `/vibrato`
-| DevCentr Vibrato AI workspace sub-app under DevHome (`/orchestrator` redirects to `/devhome`)
+| Vibrato AI workspace product page under DevHome (`/orchestrator` redirects to `/devhome`)
+
+| `/gent-mail`
+| Gent Mail agent inbox product page — harness routing preview, loopback report server, managed subdomain pricing
 
 | `/news`, `/blog`
-| News index and posts (`/blog` is an SEO alias)
+| News (outward) and blog (inward craft) indexes and AsciiDoc posts
 
 | `/changelog`
 | Changelog mirror from Antora sibling repos
@@ -61,7 +64,7 @@ Catalogue and nested article pages (`PageTrail`) show the access path as `Sectio
 
 `pnpm run build` runs, in order:
 
-. `prebuild` — `scripts/sync-advisor-catalog.mjs`, `scripts/sync-bootstrap-profiles.mjs`, then `scripts/build-news.mjs`
+. `prebuild` — playtime + semantic diagram sync, `scripts/sync-advisor-catalog.mjs`, `scripts/sync-bootstrap-profiles.mjs`, `scripts/sync-extensions-catalog.mjs`, then `scripts/build-news.mjs`
 . `vinxi build` — static route artifacts
 . `postbuild` — `scripts/spa-fallback.mjs` for client-side routing on Pages
 

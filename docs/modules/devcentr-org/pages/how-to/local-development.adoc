@@ -30,7 +30,7 @@ For `/changelog`, `/stack-advisor`, and `/skills` with live sibling data, clone 
 cd ..
 git clone https://github.com/dev-centr/stack-advisor.git
 git clone https://github.com/dev-centr/agent-rules.git
-git clone https://github.com/dev-centr/devcentr.git
+git clone https://github.com/dev-centr/devhome.git devhome
 git clone https://github.com/dev-centr/general-knowledge.git
 git clone https://github.com/dev-centr/docs.git
 cd devcentr.org

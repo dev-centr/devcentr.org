@@ -133,7 +133,8 @@ pnpm dev
 * `src/lib/news-posts.generated.json` / `changelog-entries.generated.json` — build outputs from `pnpm news:build`
 * `app.config.ts` — SolidStart/Vinxi configuration
 * `docs/` — Antora component (published on link:https://docs.devcentr.org/platforms/devcentr-org/[docs.devcentr.org])
-* `DESIGN.md` — Design philosophy and guidelines
+* `DESIGN.md` — Design philosophy and guidelines (kept in sync with `src/styles/design-system.css` and `public/.well-known/design-system.kdl`)
+* `src/lib/suite-apps.ts` — on-site suite directory data (`/devhome`, `/gent-mail`, `/vibrato`, and external GitHub apps)
 
 == Site Generation
 

@@ -18,7 +18,7 @@ The extensions store at `/extensions` is one catalog with a kind filter. Rules t
 
 The rules editor is the Rules page in the DevCentr desktop app. This site does not host that editor. **Install template** on a store row saves `install.pointer` in this browser. It does not save the template text. The desktop list of templates on this computer reads `%USERPROFILE%\.dev-center\extensions\catalog.json`.
 
-The field names are documented with the desktop app: `dev-centr/devcentr`, `docs/modules/specifications/pages/extensions-catalog.adoc`. They are the Antora Supplemental extensions catalog names (`id`, `name`, `description`, `repository`, `version`, `tags`, `type`, `install`).
+The field names are documented with the desktop app: `dev-centr/devhome`, `docs/modules/specifications/pages/extensions-catalog.adoc`. They are the Antora Supplemental extensions catalog names (`id`, `name`, `description`, `repository`, `version`, `tags`, `type`, `install`). `scripts/sync-extensions-catalog.mjs` copies `catalog/extensions.json` from a sibling `devhome` checkout into `src/data/extensions-catalog.json`.
 
 The default entry is `docs-default`, the file `templates/docs-default.md` in `dev-centr/agent-rules`. The pointer is the same URL orgs record as `DOCS_TEMPLATE`.
 
