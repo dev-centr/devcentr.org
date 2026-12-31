@@ -5,7 +5,7 @@ import { DownloadCta } from "~/components/download-cta";
 import { PageTrail } from "~/components/page-trail";
 import { ProductIcon, StatusChip } from "~/components/product-icon";
 import { SiteFooter } from "~/components/site-footer";
-import { HOME_DOWNLOADS, HOME_PORTABLE } from "~/lib/product-downloads";
+import { DEVHOME_DOWNLOADS, DEVHOME_PORTABLE } from "~/lib/product-downloads";
 import { findProduct, productPath, statusLabel, type Product } from "~/lib/products";
 
 const secondaryBtn =
@@ -154,8 +154,8 @@ export function ProductPage(props: { product: Product }) {
                 label={p().install.label}
                 owner="dev-centr"
                 repo="vibrato"
-                downloads={HOME_DOWNLOADS}
-                portables={HOME_PORTABLE}
+                downloads={DEVHOME_DOWNLOADS}
+                portables={DEVHOME_PORTABLE}
                 anchor="get-home"
               />
               <Show when={p().install.note}>
