@@ -85,8 +85,8 @@ export default function KeywardPage() {
             <h2 class="text-base font-semibold">Zero-delay shell startup</h2>
             <p class="mt-2 text-sm text-[var(--text-muted)]">
               Launch <code class="text-xs">keywardd --on-shell-open</code> detached from PowerShell/pwsh with
-              <code class="text-xs">CreateNoWindow = $true</code>. New terminals open instantly without blocking on
-              OpenSSH or printing stale banners.
+              <code class="text-xs">UseShellExecute = $true; WindowStyle = Hidden</code>. New terminals open instantly without blocking on
+              OpenSSH, inheriting stdout pipes, or printing stale banners.
             </p>
           </div>
           <div class="rounded-xl border border-[var(--border-subtle)] p-5">
