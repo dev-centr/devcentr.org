@@ -3,6 +3,11 @@
 
 == 2026-12-24
 
+=== Promoted editorial web design system (v0.3.0)
+
+* Merged the two-accent `editorial` design system (cool steel neutrals + Teal primary + Warm Copper/Amber landmark accent) from the `redesign` branch into `main` while retaining `--themed-svg-freecli-diagram-color-*` host mappings and all post-Dec-24 product/catalog additions.
+* Updated `src/styles/design-system.css`, `DESIGN.md`, and `public/.well-known/design-system.kdl` to `version "0.3.0"` (`complexity "editorial"`).
+
 === Codified web design system (CSS, prose, and KDL)
 
 * Extracted the framework-agnostic `v0.2.0` (`minimal` tier: cool steel neutrals + Teal signal) token and primitive contract into `src/styles/design-system.css`, imported first by `src/app.css` while moving `.eyebrow` into `@layer components` so utility color overrides stay clean.

@@ -15,6 +15,20 @@
       "kind": "changelog"
     },
     {
+      "id": "general-knowledge-2026-12-24-web-design-system-bootstrap-algorithm",
+      "date": "2026-12-24",
+      "title": "Web design system bootstrap algorithm",
+      "bullets": [
+        "Added Bootstrap a web design system with AI and themed orientation diagram web-design-system-loop.svg (.mmd source, .theme.json, .fixed.svg, .host.svg) documenting the 5-step loop: evaluate domain, confirm complexity tier (minimal, editorial, expressive, system) with the user, generate bounded WCAG AA light/dark swatches, stress-test one anchor slice, infer utility roles, and codify CSS tokens + DESIGN.md (+ optional design-system.kdl).",
+        "Updated Constrained AI web design, AI site design contract, Tighten an AI-built site, nav.adoc, and how-to/index.adoc.",
+        "Detail: Web design system bootstrap algorithm."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
       "id": "general-knowledge-2026-12-22-in-app-changelog-standard-what-s-new",
       "date": "2026-12-22",
       "title": "In-app changelog standard (What's new)",

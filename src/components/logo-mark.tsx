@@ -62,9 +62,9 @@ export function LogoMark(props: { class?: string; title?: string }) {
         cy="256"
         r="82"
         fill="none"
-        stroke="currentColor"
+        stroke="var(--accent-warm, currentColor)"
         stroke-width="10"
-        opacity="0.45"
+        opacity="0.5"
       />
       <g transform="translate(256 256) rotate(45)">
         <g
@@ -75,7 +75,7 @@ export function LogoMark(props: { class?: string; title?: string }) {
             "animation-delay": hubDelay,
           }}
         >
-          <rect x="-36" y="-36" width="72" height="72" rx="10" fill="currentColor" />
+          <rect x="-36" y="-36" width="72" height="72" rx="10" fill="var(--accent-warm, currentColor)" />
         </g>
       </g>
     </svg>

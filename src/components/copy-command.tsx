@@ -21,7 +21,7 @@ export function CopyCommand(props: {
   return (
     <div class={`inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 ${props.class ?? ""}`}>
       <div class="inline-flex max-w-full items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2">
-        <span class="select-none font-mono text-xs text-[var(--accent)]" aria-hidden="true">
+        <span class="select-none font-mono text-xs text-[var(--accent-warm)]" aria-hidden="true">
           $
         </span>
         <code class="min-w-0 truncate font-mono text-xs text-[var(--text-primary)] sm:text-[13px]">
