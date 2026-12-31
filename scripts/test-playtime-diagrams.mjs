@@ -109,8 +109,8 @@ for (const role of [
 for (const role of ["surface-primary", "surface-secondary", "text-primary", "border-primary", "edge"]) {
   assert.match(
     siteCss,
-    new RegExp(`--themed-svg-openshell-diagram-color-${role}:`),
-    `${role}: OpenShell host palette mapping`,
+    new RegExp(`--themed-svg-freecli-diagram-color-${role}:`),
+    `${role}: FreeCLI host palette mapping`,
   );
 }
 for (const component of ["toolchain-architecture-diagram.tsx", "sibling-ownership-diagram.tsx"]) {
