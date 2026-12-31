@@ -10,6 +10,14 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 * Extracted and promoted the two-accent (`editorial` tier: cool steel neutrals + Teal primary + Warm Copper/Amber landmark accent) token contract into `src/styles/design-system.css`, rewrote `DESIGN.md`, synced `public/.well-known/design-system.kdl` (`version "0.3.0"`), and added `.devcentr/file-ownership.kdl`.
 * Detail: xref:changelog-details/2026-12-24 - design-system-codification.adoc[Codified web design system].
 
+
+== 2026-12-22
+
+=== Product pages index and template
+
+* Added /products index, product page template, 15 product data records, and crawler HTML generation (scripts/product-seo.mjs).
+* Detail: xref:changelog-details/2026-12-22 - product-pages.adoc[Product pages].
+
 == 2026-12-05
 
 === Footer nav links raised to 16px

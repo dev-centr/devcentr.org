@@ -33,6 +33,7 @@ const STATIC_ROUTES = [
   "/vibrato",
   "/gent-mail",
   "/graphwiki",
+  "/products",
   "/orchestrator",
   "/apps",
   "/apps/products",
@@ -68,6 +69,18 @@ function collectIdeaSlugs() {
   return [...text.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 
+
+function collectProductSlugs() {
+  const file = join(rootDir, "src", "data", "products.json");
+  if (!existsSync(file)) return [];
+  try {
+    const data = JSON.parse(readFileSync(file, "utf8"));
+    const list = Array.isArray(data) ? data : (data.products ?? []);
+    return list.map((p) => p.slug).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
 /** @returns {string[]} */
 export function getPrerenderRoutes() {
   const newsRoutes = collectSlugs(["src", "lib", "news-posts.generated.json"], ["content", "news"]).map(
@@ -77,7 +90,8 @@ export function getPrerenderRoutes() {
     (slug) => `/blog/${slug}`,
   );
   const ideaRoutes = collectIdeaSlugs().map((slug) => `/ideas/${slug}`);
-  return [...new Set([...STATIC_ROUTES, ...newsRoutes, ...blogRoutes, ...ideaRoutes])];
+  const productRoutes = collectProductSlugs().map((slug) => `/products/${slug}`);
+  return [...new Set([...STATIC_ROUTES, ...newsRoutes, ...blogRoutes, ...ideaRoutes, ...productRoutes])];
 }
 
 export const HTML_FALLBACK = {

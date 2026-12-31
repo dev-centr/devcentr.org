@@ -1,6 +1,7 @@
 import { NavTreeDropdown } from "~/components/nav-tree-dropdown";
 
 const assetChildren = [
+  { href: "/products", label: "Products" },
   { href: "/apps", label: "Apps" },
   { href: "/skills", label: "Skills" },
   { href: "/extensions", label: "Extensions" },
@@ -18,3 +19,4 @@ export function AssetsNav() {
     />
   );
 }
+
