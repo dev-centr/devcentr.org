@@ -6,6 +6,7 @@ import { SiteFooter } from "~/components/site-footer";
 import { categoryLabel } from "~/lib/apps-catalog";
 
 const SITE_URL = "https://graphwiki.dev";
+const DEMO_URL = "https://demo.graphwiki.dev";
 const PRICING_URL = "https://graphwiki.dev/?tab=pricing";
 const REPO_URL = "https://github.com/dev-centr/graphwiki";
 
@@ -38,7 +39,7 @@ const HIGHLIGHTS = [
   {
     eyebrow: "Portability & Backups",
     title: "Multi-database and plain-text backups",
-    body: "Runs on Cloudflare D1, Turso/libSQL, or Node 24 node:sqlite with one async adapter. Export schema, relationships, and history to Git, EC2, or cloud drives.",
+    body: "Runs on Cloudflare D1, Turso/libSQL, or Node 24 node:sqlite by default — with an optional connected second-model GraphStore (Kuzu, FalkorDB, Neo4j, SurrealDB) when you cross 100k+ nodes or 5+ hop queries. Export schema, relationships, and history to Git, EC2, or cloud drives.",
   },
   {
     eyebrow: "Federation & Licensing",
@@ -108,6 +109,17 @@ export default function GraphWikiIntroPage() {
             class="rounded-md"
           >
             Open graphwiki.dev ↗
+          </Button>
+          <Button
+            as="a"
+            href={DEMO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            size="lg"
+            class="rounded-md"
+          >
+            Live Demo (Ocean Wiki) ↗
           </Button>
           <Button
             as="a"

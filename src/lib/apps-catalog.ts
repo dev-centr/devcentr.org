@@ -275,8 +275,7 @@ export const products: CatalogItem[] = [
     name: "Harness",
     summary:
       "Local multi-agent workspace runtime with persistent task graphs, model routing, automatic coworker change notifications, and a browser desk UI.",
-    href: "https://github.com/dev-centr/harness",
-    external: true,
+    href: "/harness",
     tags: "AI · Agent runtime",
   },
   {

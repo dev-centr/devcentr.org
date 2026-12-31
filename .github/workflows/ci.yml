@@ -114,6 +114,8 @@ jobs:
           test -f .output/public/devhome/index.html
           test -f .output/public/vibrato/index.html
           test -f .output/public/gent-mail/index.html
+          test -f .output/public/graphwiki/index.html
+          test -f .output/public/harness/index.html
           test -f .output/public/ideas/equivalence-engine/index.html
           test -f .output/public/ideas/uniconfig/index.html
 
