@@ -244,6 +244,15 @@ export const products: CatalogItem[] = [
     tags: "DevHome sub-app · Version control",
   },
   {
+    id: "keyward",
+    name: "Keyward",
+    summary:
+      "Zero-delay SSH agent monitor daemon with 10-minute auto-expiring notifications and a native desktop suite for keys and ~/.ssh/config hosts.",
+    href: "/keyward",
+    logo: "/apps/logos/keyward.svg",
+    tags: "DevHome sub-app · SSH · Daemon",
+  },
+  {
     id: "graphwiki",
     name: "GraphWiki",
     summary:

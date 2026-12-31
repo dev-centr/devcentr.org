@@ -198,6 +198,16 @@ export const SUITE_APPS: SuiteApp[] = [
     logo: "/apps/logos/repo-drive.svg",
     external: true,
   },
+  {
+    id: "keyward",
+    name: "Keyward",
+    role: "SSH agent & keys",
+    category: "toolchain",
+    summary:
+      "Zero-delay SSH agent monitor daemon with 10-minute expiring notifications and a native GUI for keys and ~/.ssh/config hosts.",
+    href: "/keyward",
+    logo: "/apps/logos/keyward.svg",
+  },
 ];
 
 export const FEATURED_SUITE_APPS = SUITE_APPS.filter((a) => a.featured);
