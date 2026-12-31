@@ -18,7 +18,7 @@ export const DEVHOME_APP: SuiteApp = {
   role: "Development Orchestration Suite",
   category: "workspace",
   summary:
-    "Desktop launcher and orchestration hub for configuring machines, managing toolchains, monitoring storage, and opening every DevCentr app.",
+    "Desktop launcher and orchestration hub for configuring machines, managing toolchains, tracking cross-repo dependency health, monitoring storage, and opening every DevCentr app.",
   href: "/devhome",
   logo: "/apps/logos/devhome.svg",
   featured: true,
@@ -39,7 +39,7 @@ export const SUITE_APPS: SuiteApp[] = [
     role: "AI workspace",
     category: "ai",
     summary:
-      "Standalone AI and vibe-coding workspace with Rules Editor, Chat Atlas search, agent task list, extensions catalog, and AI stack config.",
+      "Standalone AI workspace with rules editor, past chat search, live agent search trace maps, agent task list, extensions catalog, and AI stack config.",
     href: "/vibrato",
     logo: "/apps/logos/vibrato.svg",
     featured: true,
@@ -116,7 +116,7 @@ export const SUITE_APPS: SuiteApp[] = [
     role: "Chat search",
     category: "ai",
     summary:
-      "Hybrid keyword (FTS5) and dense vector search across local AI coding harnesses and chat service exports.",
+      "Fast search and automatic summary trees across your local AI coding chats, exported transcripts, and project repositories.",
     href: "https://github.com/dev-centr/chat-atlas",
     logo: "/apps/logos/chat-atlas.svg",
     external: true,

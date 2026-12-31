@@ -18,20 +18,25 @@ const capabilities = [
   {
     n: "02",
     title: "Chat Search (Chat Atlas)",
-    body: "Embedded hybrid keyword and dense vector search across local AI coding harnesses and chat transcripts via Chat Atlas IPC.",
+    body: "Search past conversations and automatic summary trees across your local AI coding tools, chat exports, and project repositories.",
   },
   {
     n: "03",
+    title: "Trace Search",
+    body: "Watch an interactive map of every file and symbol an AI agent searched, kept, or skipped in real time—and expand skipped branches with a click.",
+  },
+  {
+    n: "04",
     title: "Agent Task List (Dropin)",
     body: "Track queued, active, and finished agent tasks from a calm local control plane without scattering notes across terminals.",
   },
   {
-    n: "04",
+    n: "05",
     title: "AI Stack & Providers",
     body: "Configure AI clients, compose role topologies, manage providers, submit Context7 documentation, and generate AI changelogs.",
   },
   {
-    n: "05",
+    n: "06",
     title: "Native DevHome Integration",
     body: "Launches straight from DevHome with frame-synced light and dark themes, UniConfig handoff, and standardized updates and diagnostics.",
     href: "/devhome",
@@ -41,7 +46,8 @@ const capabilities = [
 
 const modulesPreview = [
   { name: "Rules", detail: "Layered agent rules & templates", status: "Active" },
-  { name: "Chat Search", detail: "Chat Atlas FTS5 + vector IPC", status: "Connected" },
+  { name: "Chat Search", detail: "Search past chats & summaries", status: "Connected" },
+  { name: "Trace Search", detail: "Live agent search trace map", status: "Ready" },
   { name: "Task list", detail: "Dropin local queue", status: "Idle" },
   { name: "Extensions", detail: "Upstream catalog pointers", status: "Synced" },
 ];
@@ -52,7 +58,7 @@ export default function Vibrato() {
       <Title>Vibrato — DevHome — DevCentr</Title>
       <Meta
         name="description"
-        content="Vibrato is the standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration."
+        content="Vibrato is the standalone AI workspace inside DevHome — rules editor, past chat search, live agent search traces, agent task list, extensions catalog, and AI stack configuration."
       />
 
       <section class="architectural-grid border-b border-[var(--border-subtle)] bg-[var(--surface-primary)]">
@@ -94,8 +100,8 @@ export default function Vibrato() {
                 >
                   DevHome
                 </a>{" "}
-                focused on agent rules, chat history search, task lists, extensions, and AI stack
-                configuration.
+                focused on agent rules, chat history search, live agent search traces, task lists,
+                extensions, and AI stack configuration.
               </p>
 
               <div class="mt-8">

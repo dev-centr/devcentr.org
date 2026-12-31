@@ -32,7 +32,7 @@ export const products: CatalogItem[] = [
     id: "devhome",
     name: "DevHome",
     summary:
-      "Our flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, monitoring storage, and launching standalone DevCentr apps.",
+      "Our flagship Development Orchestration Suite and desktop launcher for configuring machines, managing toolchains, tracking cross-repo dependency health, monitoring storage, and launching standalone DevCentr apps.",
     href: "/devhome",
     logo: "/apps/logos/devhome.svg",
     tags: "Flagship · Desktop suite",
@@ -59,7 +59,7 @@ export const products: CatalogItem[] = [
     id: "vibrato",
     name: "Vibrato",
     summary:
-      "Standalone AI and vibe-coding workspace inside DevHome — rules editor, Chat Atlas search, agent task list, extensions catalog, and AI stack configuration.",
+      "Standalone AI workspace inside DevHome — rules editor, past chat search, live agent search trace maps, agent task list, extensions catalog, and AI stack configuration.",
     href: "/vibrato",
     logo: "/apps/logos/vibrato.svg",
     tags: "DevHome sub-app · AI workspace",
@@ -98,7 +98,7 @@ export const products: CatalogItem[] = [
     id: "chat-atlas",
     name: "Chat Atlas",
     summary:
-      "Hybrid keyword (FTS5) and dense vector search across local AI coding harnesses and chat service exports.",
+      "Fast search and automatic summary trees across your local AI coding chats, exported transcripts, and project repositories.",
     href: "https://github.com/dev-centr/chat-atlas",
     external: true,
     logo: "/apps/logos/chat-atlas.svg",
@@ -260,6 +260,42 @@ export const products: CatalogItem[] = [
     href: "/ideas/uniprovider",
     ideaSlug: "uniprovider",
     tags: "Tooling · Inference",
+  },
+  {
+    id: "harness",
+    name: "Harness",
+    summary:
+      "Local multi-agent workspace runtime with persistent task graphs, model routing, automatic coworker change notifications, and a browser desk UI.",
+    href: "https://github.com/dev-centr/harness",
+    external: true,
+    tags: "AI · Agent runtime",
+  },
+  {
+    id: "trace-search",
+    name: "Trace Search",
+    summary:
+      "Single-turn codebase search engine for AI agents that gathers related files and symbols in one call and streams a live visual trace.",
+    href: "https://github.com/dev-centr/trace-search",
+    external: true,
+    tags: "AI · Code search",
+  },
+  {
+    id: "vgraph",
+    name: "Vgraph",
+    summary:
+      "In-memory scratchpad workspace for AI agents that keeps speculative file edits isolated until reviewed and flushed safely to disk.",
+    href: "https://github.com/dev-centr/vgraph",
+    external: true,
+    tags: "AI · Workspaces",
+  },
+  {
+    id: "engram-logic",
+    name: "Engram-Logic",
+    summary:
+      "Self-updating codebase rules memory for AI agents that remembers past bug fixes, catches regressions, and avoids repeating the same mistakes.",
+    href: "https://github.com/dev-centr/engram-logic",
+    external: true,
+    tags: "AI · Agent memory",
   },
 ];
 

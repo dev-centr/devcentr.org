@@ -38,6 +38,11 @@ const coreAreas = [
   },
   {
     n: "05",
+    title: "Dependency Status Graph",
+    body: "See when a library or package update makes downstream repositories outdated or broken, follow alerts straight to the affected node, and audit every change in the Activity Log.",
+  },
+  {
+    n: "06",
     title: "Shared Chrome & Theme Sync",
     body: "Frame-synced light/dark and accent preferences, launch overlays, UniConfig handoff, and standardized updates and diagnostics.",
   },
@@ -53,7 +58,7 @@ const SCHEMA_LD = JSON.stringify({
   url: "https://devcentr.org/devhome",
   downloadUrl: "https://github.com/dev-centr/devhome/releases/latest",
   description:
-    "Flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, monitoring storage, and launching standalone DevCentr apps.",
+    "Flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, tracking cross-repo dependency health, monitoring storage, and launching standalone DevCentr apps.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 });
 
@@ -71,7 +76,7 @@ export default function DevHome() {
       <Title>DevHome — DevCentr</Title>
       <Meta
         name="description"
-        content="DevHome is our flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, monitoring storage, and launching standalone DevCentr apps."
+        content="DevHome is our flagship Development Orchestration Suite and desktop launcher for configuring developer machines, managing toolchains, tracking cross-repo dependency health, monitoring storage, and launching standalone DevCentr apps."
       />
       <script type="application/ld+json">{SCHEMA_LD}</script>
 
@@ -104,8 +109,9 @@ export default function DevHome() {
                 One calm launcher for everything around your code.
               </p>
               <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
-                Configure developer machines, manage toolchains and environments, watch drive
-                pressure, and launch every standalone DevCentr app from one place—including{" "}
+                Configure developer machines, manage toolchains and environments, watch
+                cross-repo dependency health and drive pressure, and launch every standalone
+                DevCentr app from one place—including{" "}
                 <a
                   class="font-medium text-[var(--accent)] underline underline-offset-4"
                   href="/vibrato"
