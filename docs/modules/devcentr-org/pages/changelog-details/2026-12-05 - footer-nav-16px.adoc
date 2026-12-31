@@ -1,0 +1,12 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Footer nav links raised to 16px
+
+The site's footer still set both the navigation links and the column labels to 12px in a muted color. That followed an earlier floor of 12px, but it did not match the later footer default: links about 16px at normal body contrast, with smaller, muted column labels so the links stay the louder element.
+
+The links are now 16px at body contrast, with no underline at rest. Hover and focus-visible add an underline and a shift to the signal color. The column labels stay 12px and muted. The wordmark next to the mark is 16px so it does not sit smaller than the links.
+
+Contact:: DevCentr.org — support@devcentr.org

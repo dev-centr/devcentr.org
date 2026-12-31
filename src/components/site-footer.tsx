@@ -4,7 +4,7 @@ import { LogoMark } from "~/components/logo-mark";
 import { SLACK_INVITE_URL } from "~/lib/site-links";
 
 const footerLinkClass =
-  "inline-block py-1 text-[0.95rem] leading-snug text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent)] hover:underline focus-visible:text-[var(--accent)] focus-visible:underline";
+  "inline-block py-1 text-base leading-snug text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent)] hover:underline focus-visible:text-[var(--accent)] focus-visible:underline";
 
 const columns = [
   {

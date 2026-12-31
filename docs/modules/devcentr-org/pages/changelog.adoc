@@ -12,6 +12,12 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2026-12-05
 
+=== Footer nav links raised to 16px
+
+* Raised footer navigation links to 16px at body contrast; column labels stay 12px and muted.
+* Detail: xref:changelog-details/2026-12-05 - footer-nav-16px.adoc[Footer nav links raised to 16px].
+
+
 === GPU API essay rewrite
 
 * Rewrote link:https://devcentr.org/blog/2026-12-01-your-gpu-is-not-a-single-api[Your GPU is not a single API] with full scene-and-explanation prose, first-class WebGPU coverage, and updated links to the three-part GPU programming series, lookup reference, and browser tutorial in General Knowledge.
