@@ -1,6 +1,7 @@
 = devcentr.org
 :description: Organization landing site for Dev-Centr — SolidStart marketing shell, news, changelog mirror, and public tools.
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-aliases: home::tools/devcentr-org.adoc
 
 link:https://devcentr.org[devcentr.org] is the public organization landing page for link:https://github.com/dev-centr[Dev-Centr].
 It is a static SolidStart site deployed to GitHub Pages on every push to `main`.
