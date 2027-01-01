@@ -96,7 +96,7 @@ export default function DevHome() {
                   class="mt-1 size-14 shrink-0 rounded-[var(--radius-panel)] object-contain sm:size-16"
                 />
                 <div class="min-w-0">
-                  <p class="eyebrow text-[var(--accent-warm)]">
+                  <p class="eyebrow text-[var(--accent)]">
                     Development Orchestration Suite
                   </p>
                   <h1 class="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
@@ -135,7 +135,7 @@ export default function DevHome() {
                         href="https://docs.devcentr.org"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        class="inline-flex h-11 items-center justify-center rounded-[var(--radius-button)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
                         Docs ↗
                       </a>
@@ -143,7 +143,7 @@ export default function DevHome() {
                         href="https://github.com/dev-centr/devhome"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        class="inline-flex h-11 items-center justify-center rounded-[var(--radius-button)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
                         GitHub ↗
                       </a>
@@ -161,12 +161,12 @@ export default function DevHome() {
             </div>
 
             {/* Technical spec sheet panel */}
-            <aside class="anchor-panel border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-warm)] bg-[var(--surface-elevated)] p-6">
-              <p class="eyebrow text-[var(--accent-warm)]">Release facts</p>
+            <aside class="anchor-panel border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6">
+              <p class="eyebrow">Release facts</p>
               <dl class="mt-5 divide-y divide-[var(--border-subtle)] text-sm">
                 <div class="flex items-baseline justify-between gap-4 py-3">
                   <dt class="text-[var(--text-muted)]">Current release</dt>
-                  <dd class="font-mono font-medium text-[var(--accent-warm)]">v0.7.0</dd>
+                  <dd class="font-mono font-medium text-[var(--text-primary)]">v0.7.0</dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-4 py-3">
                   <dt class="text-[var(--text-muted)]">WinGet ID</dt>
@@ -199,7 +199,7 @@ export default function DevHome() {
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
           <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-2xl">
-              <p class="eyebrow text-[var(--accent-warm)]">Suite apps</p>
+              <p class="eyebrow">Suite apps</p>
               <h2
                 id="suite-apps-heading"
                 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl"
@@ -224,7 +224,7 @@ export default function DevHome() {
                       type="button"
                       aria-pressed={active()}
                       onClick={() => setFilter(cat.id)}
-                      class={`inline-flex min-h-9 items-center rounded-[var(--radius-control)] border px-3 text-xs font-medium transition-colors ${
+                      class={`inline-flex min-h-9 items-center rounded-[var(--radius-button)] border px-3 text-xs font-medium transition-colors ${
                         active()
                           ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
                           : "border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:border-[var(--accent)]"
@@ -290,7 +290,7 @@ export default function DevHome() {
       {/* Core built-in areas */}
       <section class="bg-[var(--surface-primary)]" aria-labelledby="core-areas-heading">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-10">
-          <p class="eyebrow text-[var(--accent-warm)]">Built into DevHome</p>
+          <p class="eyebrow">Built into DevHome</p>
           <h2
             id="core-areas-heading"
             class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl"
@@ -301,7 +301,7 @@ export default function DevHome() {
             <For each={coreAreas}>
               {(area) => (
                 <li class="border-t border-[var(--border-subtle)] pt-5">
-                  <p class="font-mono text-xs font-medium text-[var(--accent-warm)]">{area.n}</p>
+                  <p class="font-mono text-xs font-medium text-[var(--accent)]">{area.n}</p>
                   <h3 class="mt-2 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">
                     {area.title}
                   </h3>

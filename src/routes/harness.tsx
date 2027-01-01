@@ -83,7 +83,7 @@ export default function HarnessIntroPage() {
             target="_blank"
             rel="noopener noreferrer"
             size="lg"
-            class="rounded-md"
+            class="rounded-full"
           >
             GitHub repo ↗
           </Button>
@@ -94,7 +94,7 @@ export default function HarnessIntroPage() {
             rel="noopener noreferrer"
             variant="outline"
             size="lg"
-            class="rounded-md"
+            class="rounded-full"
           >
             Skill Router Docs ↗
           </Button>

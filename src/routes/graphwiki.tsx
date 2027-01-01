@@ -106,7 +106,7 @@ export default function GraphWikiIntroPage() {
             target="_blank"
             rel="noopener noreferrer"
             size="lg"
-            class="rounded-md"
+            class="rounded-full"
           >
             Open graphwiki.dev ↗
           </Button>
@@ -117,7 +117,7 @@ export default function GraphWikiIntroPage() {
             rel="noopener noreferrer"
             variant="outline"
             size="lg"
-            class="rounded-md"
+            class="rounded-full"
           >
             Live Demo (Ocean Wiki) ↗
           </Button>
@@ -128,7 +128,7 @@ export default function GraphWikiIntroPage() {
             rel="noopener noreferrer"
             variant="outline"
             size="lg"
-            class="rounded-md"
+            class="rounded-full"
           >
             Pricing &amp; Enterprise ↗
           </Button>
@@ -139,7 +139,7 @@ export default function GraphWikiIntroPage() {
             rel="noopener noreferrer"
             variant="ghost"
             size="lg"
-            class="rounded-md text-muted-foreground"
+            class="rounded-full text-muted-foreground"
           >
             GitHub repo ↗
           </Button>

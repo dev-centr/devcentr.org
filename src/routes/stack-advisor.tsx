@@ -31,7 +31,7 @@ export default function StackAdvisorPage() {
               href={STANDALONE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-md"
+              class="rounded-full"
             >
               Open standalone app
             </Button>
@@ -39,7 +39,7 @@ export default function StackAdvisorPage() {
               as={A}
               href="/"
               variant="outline"
-              class="rounded-md border-border/70"
+              class="rounded-full border-border/70"
             >
               Home
             </Button>
@@ -48,7 +48,7 @@ export default function StackAdvisorPage() {
               href="https://github.com/dev-centr/stack-advisor"
               target="_blank"
               variant="ghost"
-              class="rounded-md text-muted-foreground"
+              class="rounded-full text-muted-foreground"
             >
               Definitions and source
             </Button>

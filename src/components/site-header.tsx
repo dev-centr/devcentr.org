@@ -121,7 +121,7 @@ export function SiteHeader() {
 
           <a
             href="/devhome"
-            class="hidden h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-control)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline transition-opacity hover:opacity-90 lg:inline-flex"
+            class="hidden h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-button)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline transition-opacity hover:opacity-90 lg:inline-flex"
           >
             Get DevHome
           </a>
@@ -132,7 +132,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen()}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMenuOpen((v) => !v)}
-            class="inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] lg:hidden"
+            class="inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-button)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] lg:hidden"
           >
             <Show
               when={menuOpen()}
@@ -164,7 +164,7 @@ export function SiteHeader() {
           <a
             href="/devhome"
             onClick={() => setMenuOpen(false)}
-            class="mb-6 flex h-11 w-full items-center justify-center rounded-[var(--radius-control)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline"
+            class="mb-6 flex h-11 w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline"
           >
             Download DevHome
           </a>

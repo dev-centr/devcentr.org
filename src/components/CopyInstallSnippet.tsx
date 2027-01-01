@@ -21,7 +21,7 @@ export const CopyInstallSnippet: Component<{ label?: string; text: string }> = (
         <span class="install-snippet-label">{props.label ?? "Agent prompt"}</span>
         <Button
           variant="outline"
-          class="rounded-md"
+          class="rounded-full"
           onClick={() => void copy()}
         >
           {copied() ? "Copied" : "Copy"}

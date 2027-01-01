@@ -9,9 +9,9 @@ import { DEVHOME_DOWNLOADS, DEVHOME_PORTABLE } from "~/lib/product-downloads";
 import { findProduct, productPath, statusLabel, type Product } from "~/lib/products";
 
 const secondaryBtn =
-  "inline-flex h-11 items-center justify-center rounded-md border border-border/80 bg-background/40 px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground";
+  "inline-flex h-11 items-center justify-center rounded-full border border-border/80 bg-background/40 px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground";
 const primaryBtn =
-  "inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90";
+  "inline-flex h-11 items-center justify-center rounded-full bg-primary px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90";
 
 function isExternal(href: string) {
   return /^https?:/.test(href);

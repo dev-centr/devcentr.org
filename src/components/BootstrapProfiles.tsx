@@ -149,7 +149,7 @@ const BootstrapProfiles: Component = () => {
             {(err) => (
               <>
                 <p class="advisor-error">{err()}</p>
-                <Button variant="outline" class="mt-2 rounded-sm" onClick={() => void reload()}>
+                <Button variant="outline" class="mt-2 rounded-full" onClick={() => void reload()}>
                   Retry
                 </Button>
               </>

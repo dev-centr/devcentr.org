@@ -107,7 +107,7 @@ export function DownloadCta(props: Props) {
   };
 
   const btnClass =
-    "inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
+    "inline-flex h-11 items-center justify-center rounded-full bg-primary px-8 font-mono text-xs font-medium caps tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
   return (
     <div id={props.anchor} class={`flex flex-col items-start gap-2 ${props.class ?? ""}`}>

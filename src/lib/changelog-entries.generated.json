@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "id": "devcentr-2026-12-31-depend-on-dui-0-8-15-and-dew-0-1-31",
+      "date": "2026-12-31",
+      "title": "Depend on dui 0.8.15 and dew 0.1.31",
+      "bullets": [
+        "Bumped the DUB pins to dui ~>0.8.15 and dew ~>0.1.31.",
+        "Pinned devcentr-ui to 0.4.3 and configui-dui to 0.5.1.",
+        "Detail: Depend on dui 0.8.15 and dew 0.1.31."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
       "id": "devcentr-2026-12-31-keep-the-win32-ui-thread-responsive-during-autoscroll",
       "date": "2026-12-31",
       "title": "Keep the Win32 UI thread responsive during autoscroll",

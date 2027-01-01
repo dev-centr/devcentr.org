@@ -203,19 +203,19 @@ export default function GentMailPage() {
             <div class="mt-7 flex flex-wrap gap-3">
               <a
                 href={RELEASES}
-                class="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 text-sm font-semibold text-primary-foreground no-underline transition hover:opacity-90"
+                class="inline-flex h-11 items-center justify-center rounded-[var(--radius-button)] bg-primary px-5 text-sm font-semibold text-primary-foreground no-underline transition hover:opacity-90"
               >
                 Download GentMail (Free)
               </a>
               <a
                 href="#pricing"
-                class="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-border bg-card px-5 text-sm font-semibold text-foreground no-underline transition hover:bg-muted"
+                class="inline-flex h-11 items-center justify-center rounded-[var(--radius-button)] border border-border bg-card px-5 text-sm font-semibold text-foreground no-underline transition hover:bg-muted"
               >
                 Skip DNS setup — Pricing
               </a>
               <a
                 href={REPO}
-                class="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-border px-5 text-sm font-medium text-muted-foreground no-underline transition hover:bg-muted hover:text-foreground"
+                class="inline-flex h-11 items-center justify-center rounded-[var(--radius-button)] border border-border px-5 text-sm font-medium text-muted-foreground no-underline transition hover:bg-muted hover:text-foreground"
               >
                 Source on GitHub
               </a>
@@ -242,7 +242,7 @@ export default function GentMailPage() {
                   type="button"
                   aria-pressed={slugMode() === "opaque"}
                   onClick={() => setSlugMode("opaque")}
-                  class={`rounded-[var(--radius-control)] px-2.5 py-1 font-medium whitespace-nowrap transition-colors ${
+                  class={`rounded-[var(--radius-button)] px-2.5 py-1 font-medium whitespace-nowrap transition-colors ${
                     slugMode() === "opaque"
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -254,7 +254,7 @@ export default function GentMailPage() {
                   type="button"
                   aria-pressed={slugMode() === "vanity"}
                   onClick={() => setSlugMode("vanity")}
-                  class={`rounded-[var(--radius-control)] px-2.5 py-1 font-medium whitespace-nowrap transition-colors ${
+                  class={`rounded-[var(--radius-button)] px-2.5 py-1 font-medium whitespace-nowrap transition-colors ${
                     slugMode() === "vanity"
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -578,13 +578,13 @@ export default function GentMailPage() {
             <div class="flex flex-wrap gap-3">
               <a
                 href="#pricing"
-                class="inline-flex h-10 items-center justify-center rounded-[var(--radius-control)] bg-primary px-4 text-sm font-semibold text-primary-foreground no-underline transition hover:opacity-90"
+                class="inline-flex h-10 items-center justify-center rounded-[var(--radius-button)] bg-primary px-4 text-sm font-semibold text-primary-foreground no-underline transition hover:opacity-90"
               >
                 See managed plans
               </a>
               <a
                 href={RELEASES}
-                class="inline-flex h-10 items-center justify-center rounded-[var(--radius-control)] border border-border bg-background px-4 text-sm font-semibold text-foreground no-underline transition hover:bg-muted"
+                class="inline-flex h-10 items-center justify-center rounded-[var(--radius-button)] border border-border bg-background px-4 text-sm font-semibold text-foreground no-underline transition hover:bg-muted"
               >
                 Download free
               </a>
@@ -621,7 +621,7 @@ export default function GentMailPage() {
               </ul>
               <a
                 href={RELEASES}
-                class="mt-6 inline-flex h-10 items-center justify-center rounded-[var(--radius-control)] border border-border bg-background px-4 text-sm font-semibold text-foreground no-underline hover:bg-muted"
+                class="mt-6 inline-flex h-10 items-center justify-center rounded-[var(--radius-button)] border border-border bg-background px-4 text-sm font-semibold text-foreground no-underline hover:bg-muted"
               >
                 Download free
               </a>
@@ -650,7 +650,7 @@ export default function GentMailPage() {
               </ul>
               <a
                 href={INDIVIDUAL_URL}
-                class="mt-6 inline-flex h-10 items-center justify-center rounded-[var(--radius-control)] bg-primary px-4 text-sm font-semibold text-primary-foreground no-underline hover:opacity-90"
+                class="mt-6 inline-flex h-10 items-center justify-center rounded-[var(--radius-button)] bg-primary px-4 text-sm font-semibold text-primary-foreground no-underline hover:opacity-90"
               >
                 Get Managed Subdomain
               </a>
@@ -674,7 +674,7 @@ export default function GentMailPage() {
               </ul>
               <a
                 href={TEAM_URL}
-                class="mt-6 inline-flex h-10 items-center justify-center rounded-[var(--radius-control)] border border-border bg-background px-4 text-sm font-semibold text-foreground no-underline hover:bg-muted"
+                class="mt-6 inline-flex h-10 items-center justify-center rounded-[var(--radius-button)] border border-border bg-background px-4 text-sm font-semibold text-foreground no-underline hover:bg-muted"
               >
                 Start Team Plan
               </a>

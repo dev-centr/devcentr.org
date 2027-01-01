@@ -1,0 +1,11 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Cool steel palette restored
+
+* The public site is back on the `minimal` cool-steel + teal contract (`DESIGN.md` `v0.2.1`).
+* Warm copper/amber landmark color, two-tone brand-core fills, and warm eyebrow/badge tints are off the live pages.
+* Product pages, catalog entries, and demo routes added after the preview merge stay in place.
+* `src/styles/design-system.css`, `DESIGN.md`, and `public/.well-known/design-system.kdl` are synced to this palette.

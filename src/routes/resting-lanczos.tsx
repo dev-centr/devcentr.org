@@ -75,7 +75,7 @@ export default function RestingLanczosDemoPage() {
             href={REPO}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-md"
+            class="rounded-full"
           >
             GitHub repo
           </Button>
@@ -85,7 +85,7 @@ export default function RestingLanczosDemoPage() {
             target="_blank"
             rel="noopener noreferrer"
             variant="ghost"
-            class="rounded-md text-muted-foreground"
+            class="rounded-full text-muted-foreground"
           >
             Docs note
           </Button>

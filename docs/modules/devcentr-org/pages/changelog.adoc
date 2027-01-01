@@ -5,6 +5,17 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2027-01-01
 
+=== Cool steel palette restored
+
+* Restored the live site to the `minimal` cool-steel + teal design system (`v0.2.1`) after the warm copper/amber preview landed on `main`.
+* Kept later product pages, catalog updates, and demo routes from after that preview.
+* Detail: xref:changelog-details/2027-01-01 - cool-steel-palette-restored.adoc[Cool steel palette restored].
+
+=== Fully rounded buttons
+
+* Buttons and CTA links now use `--radius-button` (`9999px`) so controls read as pills. Inputs and panels keep the earlier control and panel radii.
+* Detail: xref:changelog-details/2027-01-01 - fully-rounded-buttons.adoc[Fully rounded buttons].
+
 === Agent Rules Manager looks demo
 
 * `/demos/agent-rules-manager-material` compares the current Agent Rules Manager window with a Material redesign.

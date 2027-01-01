@@ -1,0 +1,10 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Fully rounded buttons
+
+* Buttons and CTA links use `--radius-button` (`9999px`).
+* Header `Get DevHome`, hero actions, download controls, copy buttons, and filter chips are pills.
+* Text fields, selects, and panel frames keep `--radius-control` and `--radius-panel`.
