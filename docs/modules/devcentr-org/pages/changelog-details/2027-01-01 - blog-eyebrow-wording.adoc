@@ -1,0 +1,8 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Blog eyebrow wording
+
+* The blog index at `/blog` uses the eyebrow *Musings and Thoughts*.

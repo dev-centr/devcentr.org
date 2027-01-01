@@ -5,6 +5,11 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2027-01-01
 
+=== Blog eyebrow wording
+
+* The `/blog` index eyebrow now reads *Musings and Thoughts*.
+* Detail: xref:changelog-details/2027-01-01 - blog-eyebrow-wording.adoc[Blog eyebrow wording].
+
 === Cool steel palette restored
 
 * Restored the live site to the `minimal` cool-steel + teal design system (`v0.2.1`) after the warm copper/amber preview landed on `main`.

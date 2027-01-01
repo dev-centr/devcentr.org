@@ -17,7 +17,7 @@ export default function BlogIndex() {
       />
       <Meta name="keywords" content="DevCentr, blog, essay, craft, tooling" />
       <main class="mx-auto max-w-6xl px-6 pb-24 pt-6 md:px-10 md:pt-10">
-        <p class="eyebrow text-primary">Thinking</p>
+        <p class="eyebrow text-primary">Musings and Thoughts</p>
         <h1 class="mt-3 font-display text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Blog</h1>
         <p class="mt-4 max-w-2xl text-muted-foreground">
           Craft notes, investigations, and tool orientations — things that are not official News yet.

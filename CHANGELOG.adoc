@@ -3,6 +3,10 @@
 
 == 2027-01-01
 
+=== Blog eyebrow wording
+
+* The `/blog` index eyebrow now reads *Musings and Thoughts*.
+
 === Cool steel palette restored
 
 * Restored the live site to the cool-steel + teal `minimal` design after the warm copper preview reached `main`.
