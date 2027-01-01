@@ -40,7 +40,7 @@ export function ArmDemoChrome(props: {
           <div>
             <div class="arm-demo-harness-label">Demo controls</div>
             <p class="mt-1 text-sm text-muted-foreground">
-              These knobs change the preview only. The installed Agent Rules Manager window stays as it is.
+              These knobs change the preview only. They do not restyle the installed Agent Rules Manager window.
             </p>
           </div>
           <div class="arm-demo-harness-actions">

@@ -50,8 +50,8 @@ export function ArmWindow(props: { look: ArmLook; scheme: ArmScheme }) {
           <strong>Agent Rules Manager</strong>
         </div>
         <div class="arm-caption-actions">
-          <button type="button" class="arm-btn" onClick={() => act("Install Agent")}>
-            Install Agent
+          <button type="button" class="arm-btn" onClick={() => act("Bootstrap an Agent")}>
+            Bootstrap an Agent
           </button>
           <div class="arm-win-controls" aria-hidden="true">
             <span>—</span>

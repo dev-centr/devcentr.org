@@ -7,4 +7,5 @@
 
 * Added `/demos/agent-rules-manager-material` so a visitor can compare the current Agent Rules Manager window with a Material redesign of the same Overview, Harnesses, and Rules screens.
 * The current preview keeps leather colors, Inter, a compact title bar, and a text sidebar. The Material preview uses tonal surfaces, Roboto, a navigation rail, and filled buttons.
-* The installed Agent Rules Manager app is unchanged. The demo is a picture and interactive facsimile only.
+* The facsimile title-bar action reads Bootstrap an Agent, matching the desktop window.
+* The demo is a picture and interactive facsimile. The Material look is not applied to the installed app.
