@@ -89,7 +89,7 @@ Source strings stay in **sentence case**. Uppercase styling comes exclusively fr
 
 - **Radius scale:**
   - `--radius-button: 9999px` — buttons and CTA links (`Get DevHome`, hero CTAs, `DownloadCta`, copy buttons, filter chips, header/menu actions). Fully rounded / pill.
-  - `--radius-control: 6px` — inputs, `<select>`, `CopyCommand` chrome, non-button chips, compact thumbnails.
+  - `--radius-control: 6px` — inputs, `<select>`, `CopyCommand` chrome, non-button chips, compact thumbnails, and in-window tabs on the homepage DevHome replica (that replica is a product demo with its own control chrome).
   - `--radius-panel: 14px` — workbench frame, showcase telemetry bar, suite cards, diagram containers, release-facts sheet.
   - Status capsules, icon `ModeToggle`, progress tracks, and tiny indicator dots stay pill/circle.
   - **Wabi-sabi anchor break (`.anchor-panel`):** `border-radius: var(--radius-panel) 6px var(--radius-panel) 10px` — reserved sparingly for distinct anchor panels (featured companions vs. ledger on `/`, release-facts `<aside>` on `/devhome`) to visually separate non-peer regions. Never apply it to uniform peer grids.

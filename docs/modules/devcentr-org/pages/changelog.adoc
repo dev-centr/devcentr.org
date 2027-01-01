@@ -5,6 +5,18 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2027-01-01
 
+=== DevHome preview height
+
+* The homepage DevHome preview keeps one window height while switching Home, Tools, Environments, Storage, and Vibrato.
+* The replica’s in-window tabs keep the demo’s `--radius-control` corners.
+* Detail: xref:changelog-details/2027-01-01 - devhome-preview-height.adoc[DevHome preview height].
+
+=== Homepage juggling mark
+
+* The homepage toolchain band keeps *Stop juggling version managers* and uses a juggling mark in place of the architecture diagram.
+* The toolchain architecture diagram now sits on `/devhome`.
+* Detail: xref:changelog-details/2027-01-01 - homepage-juggling-mark.adoc[Homepage juggling mark].
+
 === Mobile download button
 
 * The hamburger menu’s **Download DevHome** control is a compact centered pill: black fill, teal border, and the DevHome mark on the left.

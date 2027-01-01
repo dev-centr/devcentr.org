@@ -3,6 +3,14 @@
 
 == 2027-01-01
 
+=== DevHome preview height
+
+* The homepage DevHome preview keeps one window height across tab changes, and its in-window tabs keep the demo’s modest corners.
+
+=== Homepage juggling mark
+
+* The homepage toolchain band uses a juggling mark. The architecture diagram moved to `/devhome`.
+
 === Mobile download button
 
 * The hamburger menu’s Download DevHome control is a compact centered black pill with a teal border and the DevHome mark.

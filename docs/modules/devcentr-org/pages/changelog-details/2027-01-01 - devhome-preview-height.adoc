@@ -1,0 +1,10 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== DevHome preview height
+
+* The homepage DevHome replica keeps a constant window height when the visitor changes tabs.
+* Each pane stays in the layout, and the shell sizes to the tallest pane.
+* The replica’s area tabs use `--radius-control`, matching the demo window rather than the site’s pill buttons.
