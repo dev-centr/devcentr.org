@@ -61,14 +61,14 @@ export default function ArmLooksHub() {
             <a href="/demos/agent-rules-manager-material/material" class="block no-underline">
               <img
                 src="/demos/arm-material-hero.png"
-                alt="Material redesign of Agent Rules Manager with Roboto type, a navigation rail, and filled buttons."
+                alt="Material redesign of Agent Rules Manager with Roboto type, a navigation drawer, and filled buttons."
                 width={1122}
                 height={585}
                 class="pointer-events-none w-full rounded-md border border-border/60"
               />
               <span class="mt-3 block font-display text-xl font-semibold">Material look</span>
               <p class="mt-2 text-sm text-muted-foreground">
-                Tonal surfaces, Roboto, a navigation rail, and Material filled buttons.
+                Tonal surfaces, Roboto, a navigation drawer, and Material filled buttons.
               </p>
             </a>
           </li>

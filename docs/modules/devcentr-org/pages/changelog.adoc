@@ -19,6 +19,7 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 === Agent Rules Manager looks demo
 
 * `/demos/agent-rules-manager-material` compares the current Agent Rules Manager window with a Material redesign.
+* The Material preview keeps a labeled drawer and the Engine status box, and can collapse that drawer to a rail.
 * Detail: xref:changelog-details/2027-01-01 - agent-rules-manager-looks-demo.adoc[Agent Rules Manager looks demo].
 
 == 2026-12-31

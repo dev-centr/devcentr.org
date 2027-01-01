@@ -39,11 +39,18 @@ function NavIcon(props: { id: ArmView }) {
 export function ArmWindow(props: { look: ArmLook; scheme: ArmScheme }) {
   const [view, setView] = createSignal<ArmView>("overview");
   const [notice, setNotice] = createSignal("");
+  const [navMode, setNavMode] = createSignal<"drawer" | "rail">("drawer");
 
   const act = (label: string) => setNotice(`${label} stays a preview in this demo.`);
+  const drawerOpen = () => props.look === "material" && navMode() === "drawer";
 
   return (
-    <div class="arm-window" data-look={props.look} data-scheme={props.scheme}>
+    <div
+      class="arm-window"
+      data-look={props.look}
+      data-scheme={props.scheme}
+      data-nav={props.look === "material" ? navMode() : undefined}
+    >
       <header class="arm-caption">
         <div class="arm-brand">
           <img src="/brand/agent-rules-manager-glyph.svg" alt="" />
@@ -63,6 +70,20 @@ export function ArmWindow(props: { look: ArmLook; scheme: ArmScheme }) {
 
       <div class="arm-body">
         <aside class="arm-rail">
+          <Show when={props.look === "material"}>
+            <button
+              type="button"
+              class="arm-nav-toggle"
+              aria-expanded={drawerOpen()}
+              aria-label={drawerOpen() ? "Collapse navigation" : "Expand navigation"}
+              onClick={() => setNavMode(navMode() === "drawer" ? "rail" : "drawer")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 7h14M5 12h14M5 17h14" />
+              </svg>
+              <span class="arm-nav-toggle-label">Menu</span>
+            </button>
+          </Show>
           <nav class="arm-nav" aria-label="Main navigation">
             <For each={NAV}>
               {(item) => (
