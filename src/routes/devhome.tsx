@@ -5,6 +5,7 @@ import { CopyCommand } from "~/components/copy-command";
 import { DownloadCta } from "~/components/download-cta";
 import { PageTrail } from "~/components/page-trail";
 import { SiteFooter } from "~/components/site-footer";
+import { ToolchainArchitectureDiagram } from "~/components/toolchain-architecture-diagram";
 import { DEVHOME_DOWNLOADS, DEVHOME_PORTABLE } from "~/lib/product-downloads";
 import {
   DEVHOME_APP,
@@ -318,6 +319,27 @@ export default function DevHome() {
               )}
             </For>
           </ol>
+        </div>
+      </section>
+
+      <section class="border-t border-[var(--border-subtle)] bg-[var(--surface-muted)]" aria-labelledby="toolchain-architecture-heading">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[0.88fr_1.12fr] lg:px-10">
+          <div>
+            <p class="eyebrow">How toolchains should work</p>
+            <h2
+              id="toolchain-architecture-heading"
+              class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl"
+            >
+              One official entrypoint per language
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
+              DevHome expects each language’s official command to resolve the project pin, install
+              the runtime if it is missing, and leave the machine default alone.
+            </p>
+          </div>
+          <div class="rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 sm:p-6">
+            <ToolchainArchitectureDiagram />
+          </div>
         </div>
       </section>
 

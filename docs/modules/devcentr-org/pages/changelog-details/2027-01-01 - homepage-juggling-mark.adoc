@@ -1,0 +1,10 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Homepage juggling mark
+
+* The homepage section *Stop juggling version managers* shows a juggling mark beside the heading.
+* The toolchain architecture diagram moved from `/` to `/devhome`.
+* The partnership news post still renders the same diagram.

@@ -5,7 +5,6 @@ import { CopyCommand } from "~/components/copy-command";
 import { DevHomeWorkbench } from "~/components/devhome-workbench";
 import { OrbitalShowcase } from "~/components/orbital-showcase";
 import { SiteFooter } from "~/components/site-footer";
-import { ToolchainArchitectureDiagram } from "~/components/toolchain-architecture-diagram";
 import { getPosts as getBlogPosts } from "~/lib/blog";
 import { getChangelogEntries } from "~/lib/changelog";
 import { getPosts as getNewsPosts } from "~/lib/news";
@@ -322,10 +321,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Band 5: Engineering thesis + canonical themed-svg diagram */}
+      {/* Band 5: Engineering thesis + juggling mark */}
       <section class="border-b border-[var(--border-subtle)] bg-[var(--surface-primary)]">
-        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[0.88fr_1.12fr] lg:px-10">
-          <div>
+        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:flex-row sm:items-start sm:gap-10 sm:px-6 md:py-24 lg:px-10">
+          <svg
+            viewBox="0 0 72 72"
+            class="size-16 shrink-0 text-[var(--accent)] sm:mt-1 sm:size-[4.5rem]"
+            aria-hidden="true"
+          >
+            <circle cx="16" cy="24" r="7" fill="currentColor" opacity="0.72" />
+            <circle cx="36" cy="12" r="7" fill="currentColor" />
+            <circle cx="56" cy="24" r="7" fill="currentColor" opacity="0.72" />
+            <path
+              d="M18 50c5-11 12-15 18-15s13 4 18 15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M14 58h12M46 58h12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="max-w-2xl">
             <p class="eyebrow">How toolchains should work</p>
             <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] md:text-4xl">
               Stop juggling version managers
@@ -354,10 +376,6 @@ export default function Home() {
                 Entrypoint Dispatch ↗
               </a>
             </div>
-          </div>
-
-          <div class="rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 sm:p-6">
-            <ToolchainArchitectureDiagram />
           </div>
         </div>
       </section>

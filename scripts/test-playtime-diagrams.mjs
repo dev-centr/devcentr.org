@@ -234,7 +234,7 @@ try {
   await host.close();
 
   const semantic = await browser.newPage();
-  await semantic.goto(`${base}/`);
+  await semantic.goto(`${base}/devhome/`);
   await semantic.waitForFunction(() => {
     const element = [...document.querySelectorAll("themed-svg")].find((candidate) =>
       candidate.getAttribute("src")?.endsWith("/toolchain-architecture.host.svg"),
