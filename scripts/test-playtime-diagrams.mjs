@@ -86,7 +86,7 @@ for (const forbidden of [".mmd", ".theme.json"]) {
     `${forbidden} remains canonical in General Knowledge`,
   );
 }
-assert.equal(packageJson.dependencies["@dev-centr/themed-svg"], "0.1.1", "runtime version must stay pinned");
+assert.equal(packageJson.dependencies["@devcentr/themed-svg"], "0.1.1", "runtime version must stay pinned");
 for (const role of [
   "canvas",
   "surface-primary",
