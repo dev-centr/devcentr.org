@@ -1,6 +1,13 @@
 = Changelog
 :toclevels: 3
 
+== 2026-12-31
+
+=== Hung window essay
+
+* Published the blog essay *A hung window should still move*.
+* Canonical timeline: `docs/modules/devcentr-org/pages/changelog.adoc`.
+
 == 2026-12-24
 
 === Promoted editorial web design system (v0.3.0)

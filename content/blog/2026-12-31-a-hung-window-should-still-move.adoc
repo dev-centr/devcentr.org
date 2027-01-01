@@ -1,0 +1,118 @@
+= A hung window should still move
+:author: Ryan Johnson
+:description: When an app freezes on Windows, its window often will not drag until the desktop waits five seconds. The compositor already has the last picture. The missing split is frame interaction, and a single process can have it.
+:revdate: 2026-12-31
+:keywords: blog, hung window, DWM, ghost window, compositor, custom chrome, Wayland, WindowServer
+:page-audience: Developers
+:page-usage-context: Thinking-in-public essay on the DevCentr blog
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Build; model=Composer
+:page-last-edited: 2026-12-31
+
+You middle-click a page to scroll, and the window stops answering.
+Clicks land late.
+You grab the title bar to shove the window aside so you can keep working.
+The window does not move.
+
+That is the moment the desktop feels broken.
+The app is busy.
+The window is a rectangle of glass on your screen.
+You should still be able to put that rectangle somewhere else.
+
+Windows already knows the window is in trouble.
+It just waits.
+If the window thread leaves a message unread for about five seconds, the Desktop Window Manager hides the real window and puts up a ghost.
+The ghost can move.
+The ghost can close.
+Until those five seconds pass, the frozen app still owns the drag.
+
+== The desktop already kept the picture
+
+After Vista, Windows stopped asking every app to repaint just because another window slid across it.
+DWM keeps a redirected buffer.
+If your editor hangs, the pixels can stay on screen while you drag a different window over them.
+
+That is composition.
+It solved the blank-rectangle problem.
+It did not solve the stuck-window problem.
+
+Move and close still travel through the app's message queue.
+A click on Close becomes `WM_CLOSE`.
+A drag on a custom title bar becomes a hit test the app has to answer.
+If the thread is stuck in a long paint, a lock, or a middle-click path that never returns, those messages sit there.
+The window looks present and behaves like a poster glued to the glass.
+
+Ghosting is the apology for that design.
+It is useful.
+It is also late, and it is a second window pretending to be the first.
+
+== Other desktops already split the frame
+
+macOS can drag a native title bar while the app beachballs.
+WindowServer has an internal bit whose own comment says the server will move the window from its dragging rectangles when the app stalls.
+When Firefox drew tabs into the title bar, a busy Firefox window stopped moving.
+The drag had gone back into the app.
+
+Wayland made the compositor the owner of placement.
+If the compositor also draws the title bar, a hung client can still be moved.
+If the client draws its own title bar, the drag usually starts in the client, and the split leaks.
+People on those desktops fall back to Alt-drag.
+In 2011 the Wayland list already sketched the repair: the client publishes a drag rectangle and a close rectangle, and the compositor uses them when the client goes quiet.
+
+None of this is a secret kernel paper waiting to be discovered.
+The pieces are sitting in shipping desktops.
+Windows assembled composition and a delayed ghost.
+It did not make frame interaction independent of the app thread in the steady state, and custom chrome makes that omission obvious.
+
+== One process is enough for a hang
+
+The tempting fix is two binaries.
+One binary paints into a buffer.
+The other binary owns the HWND, blits the last frame, and keeps the title bar live.
+That split is real, and it buys crash isolation.
+If the renderer dies, the host window can stay up.
+
+A hang does not need that second process.
+The process is still alive.
+The buffer is still there.
+What failed is the thread that was supposed to answer "is this pixel the title bar?"
+
+A kernel contract can keep that answer off the app thread:
+
+* The app publishes the last frame.
+* The app publishes drag, close, minimize, maximize, and resize rectangles.
+* The compositor hit-tests those rectangles immediately.
+* Frame gestures stay with the compositor.
+* Content clicks still go to the app.
+
+Custom chrome can stay custom.
+The app still draws the title bar it wants.
+It just tells the desktop which pixels are allowed to move the window, and the desktop honors that map even when the app is stuck.
+
+== Crash isolation is a different promise
+
+If the process crashes, its windows die with it.
+A compositor cannot keep a dead process's HWND alive by being clever about hit tests.
+That is when two processes earn their cost: shared memory or a GPU shared handle, a thin host, and a renderer that is allowed to fail.
+
+Threads inside one process sit in the middle.
+If the window thread stays short, a worker can hang and the window can still move, as long as the window thread itself keeps pumping.
+If the process crashes, those threads go with it.
+
+So the architecture is a ladder, not a slogan.
+
+Keep the window thread short.
+Ask the desktop to own frame interaction.
+Use two binaries when a crash must not trap the window.
+
+== The five-second wait is the tell
+
+The ghost proves Windows already accepts the user's claim.
+A hung window should still move.
+The system just withholds that right until the hang is official.
+
+A better contract would grant it on the first stalled frame.
+The last picture is already in DWM's hands.
+The title bar rectangles can be too.
+
+The design note, with the OS comparison table and sources, is on the docs hub: https://docs.devcentr.org/general-knowledge/explanation/when-a-hung-window-still-cannot-move/[When a hung window still cannot move].

@@ -1,0 +1,9 @@
+= 2026-12-31
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Hung window essay
+
+* Published the blog essay `content/blog/2026-12-31-a-hung-window-should-still-move.adoc` (*A hung window should still move*): Windows already composites the last frame, then still waits about five seconds before a hung window can move.
+* The essay points at the General Knowledge design note *When a hung window still cannot move*.

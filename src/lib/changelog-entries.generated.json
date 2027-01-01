@@ -1,6 +1,224 @@
 {
   "entries": [
     {
+      "id": "devcentr-2026-12-31-keep-the-win32-ui-thread-responsive-during-autoscroll",
+      "date": "2026-12-31",
+      "title": "Keep the Win32 UI thread responsive during autoscroll",
+      "bullets": [
+        "Stopped idle onAnimTick from calling requestRebuild() on every frame, which cancelled smooth scrolling and rebuilt the homepage tree while middle-click autoscroll was active.",
+        "Acknowledge VBlank frame-pacer ticks on scope(exit), pause the pacer during window move/resize, and keep blink-only carets off the 60 Hz pacer.",
+        "Coalesce queued WM_MOUSEMOVE events and queue WM_PAINT from frame ticks instead of painting synchronously with RedrawWindow(RDW_UPDATENOW), so caption hit-testing and clicks can run while autoscroll is painting.",
+        "Detail: Keep the Win32 UI thread responsive during autoscroll."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-31-sdlang-language-reference-lives-on-the-wiki",
+      "date": "2026-12-31",
+      "title": "SDLang language reference lives on the wiki",
+      "bullets": [
+        "The SDLang language page now lives on wiki:Reference:SDLang[SDLang].",
+        "SDLang when KDL cannot carry the document keeps the house default and the decision table.",
+        "Detail: SDLang language reference lives on the wiki."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "general-knowledge-2026-12-31-format-reference-pages-live-on-the-wiki",
+      "date": "2026-12-31",
+      "title": "Format reference pages live on the wiki",
+      "bullets": [
+        "KDL, SDLang, and CentrMark each have a living wiki page with a short explanation and official links.",
+        "The Antora URLs for those three references stay as wiki-callout:: bridges. Comparison pages still say which format to pick.",
+        "Detail: Format reference pages live on the wiki."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "general-knowledge-2026-12-31-hung-window-interaction-design-note",
+      "date": "2026-12-31",
+      "title": "Hung window interaction design note",
+      "bullets": [
+        "Added When a hung window still cannot move: why a frozen Windows app can leave its window stuck, what DWM ghosting already does, and the compositor split that keeps frame interaction independent of the app thread.",
+        "Detail: Hung window interaction design note."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "docs-portal-2026-12-31-removed-duplicate-home-tools-portal-stubs",
+      "date": "2026-12-31",
+      "title": "Removed duplicate /home/tools/* portal stubs",
+      "bullets": [
+        "Deleted 20 orphan portal stub pages under home/tools/ for products that moved into the tools component tree (plus devcentr-org under platforms). Integrated unique stub highlights into each canonical component index.adoc and added :page-aliases: so legacy /home/tools/<product>/ URLs emit noindex static redirects excluded from sitemaps and nav trees."
+      ],
+      "sourceId": "docs-portal",
+      "sourceLabel": "Org-wide Changelog",
+      "docsUrl": "https://docs.devcentr.org/home/changelog/org/",
+      "kind": "changelog"
+    },
+    {
+      "id": "general-knowledge-2026-12-28-living-developer-reference-offloaded-to-devcentr-wiki",
+      "date": "2026-12-28",
+      "title": "Living developer reference offloaded to DevCentr Wiki",
+      "bullets": [
+        "Offloaded 27 fast-moving reference pages (web UI designs, GPU API lookup, email providers, Cloudflare Email Routing/Sending, package registries, agent tool protocols, AI studio tooling catalog, mojibake signatures, Git GUIs/management/performance, .gitignore sources, VCS profiles, GitHub Actions templates, shell isolation, Windows EOL & PATH truncation, modern web platform, GCP OAuth map, pnpm/npm managers, recommended tools, rendering engines, WSL distros, decentralized video, and curated watching lists) into 25 living MediaWiki/AsciiDoc articles on https://wiki.devcentr.org[DevCentr Wiki].",
+        "Every source page remains at its original Antora URL as an anchor-preserving wiki-callout:: bridge pointer so external deep links, xref:s, and nav.adoc stay intact."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-26-launch-what-s-new-in-its-own-window",
+      "date": "2026-12-26",
+      "title": "Launch What's new in its own window",
+      "bullets": [
+        "After an update, DevHome opens What's new in the shared edgeless close-only window instead of Settings → What's new. Settings still keeps What's new for later visits.",
+        "Depends on dui ~>0.7.3."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-agent-drivable-cli-skill-status-repos-tasks-tools-helpers",
+      "date": "2026-12-25",
+      "title": "Agent-drivable CLI & Skill (status, repos, tasks, tools, helpers)",
+      "bullets": [
+        "Added headless FreeCLI commands in Vibrato.exe (status, repos, tasks path|list|add|set|clear, tools, helpers status|check, open) with --json output and zero-window console attachment so coding agents drive Vibrato without an MCP daemon.",
+        "Added skills/vibrato/SKILL.md for progressive disclosure and bumped vibrato-version.txt to 0.2.6."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-glassy-layered-card-backgrounds-dui-engine-defaults-uniconfig-standalone-font-br",
+      "date": "2026-12-25",
+      "title": "Glassy layered card backgrounds, DUI Engine Defaults, UniConfig & standalone Font Browser IPC",
+      "bullets": [
+        "Adopted vello-d 0.1.8, dew 0.1.22, dui 0.1.20, uniconfig-core 0.2.0, and configui-binders:configui-dui 0.3.2.",
+        "Switched Home action cards to layered dew.background.Background (BackgroundLayer.solid + translucent BackgroundLayer.image at brightness = 0.2f, opacity = 0.55f dark / 0.25f light) so dark cards read sleek and glassy instead of iced over.",
+        "Applied versioned DuiEngineDefaults (loadAndApplyDuiEngineDefaults) on startup and added kernel-event ConfigFileWatcher hot-reload for defaults-v0.1.kdl and ui-settings.json (atomic lock-safe writes via atomicWriteFile).",
+        "Added UniConfig entry points in both the top bar and sidebar footer, bundled schemas/vibrato-settings.schema.json, and registered DevCentr Vibrato and DUI Engine Defaults idempotently in apps-registry.sdl.",
+        "Added bidirectional protorpc IPC (pipe://devcentr-vibrato-fonts via font_rpc_bridge.d) to launch and sync with the standalone DevCentr Font Browser (dev-centr/font-browser), plus surgical \"Change font…\" actions for detected font blocks in Repository Details."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-hive-root-env-is-code-root-only",
+      "date": "2026-12-25",
+      "title": "Hive root env is CODE_ROOT only",
+      "bullets": [
+        "Project recognizer and playtime sync read CODE_ROOT only."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-home-layout-bundled-google-sans-font-lab-scripting-lab-singleton-mode",
+      "date": "2026-12-25",
+      "title": "Home layout, bundled Google Sans, Font Lab, Scripting Lab & singleton mode",
+      "bullets": [
+        "Equalized Home action card heights, scaled Home/card Lucide icons to 44px with subtle diagonal 20% opacity vector backdrops, and kept Sidebar + BreadcrumbBar visible across Home and subpages.",
+        "Bundled SIL OFL Google Sans typography (GoogleSans.ttf, GoogleSans-Italic.ttf), added Font Lab, added Scripting & Resample Lab (script-runtime-d Julia/DLang + dew:resample profiling), and wired async PlaceholderCard loading slots with named-pipe reconnect in Chat Search.",
+        "Fixed foreach closure capture across 12 UI modules and enforced Win32 single-instance activation (acquireVibratoSingleInstance) with launch-argument handoff."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-host-cleartype-rendering-policy-lucide-chrome-icons-double-click-fix-zero-resize",
+      "date": "2026-12-25",
+      "title": "Host ClearType rendering policy, Lucide chrome icons, double-click fix & zero resize FOUC",
+      "bullets": [
+        "Adopted dew 0.1.14 and dui 0.1.12 from DUB, inheriting host OS ClearType/subpixel font smoothing by default and adding the reusable RenderingSettingsCard in Settings.",
+        "Eliminated the duplicate pointer click() dispatch in the Win32 host (fixing dead/double-toggling switches and custom buttons), unified chrome icons on Lucide (lucideSun, lucideMoon, lucideSettings), and synchronized DWM/window background brushes + WM_ERASEBKGND + synchronous WM_SIZE redraws to eliminate white resize/startup FOUC."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-unified-44px-top-bar-themetogglebutton-dui-kit-gdi-high-zoom-fallback-display-zo",
+      "date": "2026-12-25",
+      "title": "Unified 44px top bar, ThemeToggleButton, dui.kit, GDI+ high-zoom fallback & display zoom bounds",
+      "bullets": [
+        "Standardized top bar height to 44px (StandardTopBarHeight / topBarHeightPx re-exported from dui.components) across main, Settings, and Font Browser windows.",
+        "Adopted icon-only ThemeToggleButton in buildTopBar() and re-exported unified dui.kit helpers (Col, Row, WideRow, LongCol, ClickRow, PageHeader, ButtonWrap) from ui.kit.",
+        "Wired dew.backend.win32_text (registerWin32SmoothFontFile + drawWin32SmoothTextW) into the Win32 GdiBackend fallback for px >= 28 so variable fonts stay smooth at high UI zoom levels.",
+        "Added WM_DISPLAYCHANGE and monitor-resolution syncing (dew.App.setDisplayResolution) on window creation, WM_DPICHANGED, and WM_DISPLAYCHANGE so high-DPI/4K/8K displays get extended UI zoom bounds.",
+        "Pinned dew (v0.1.22), dui (v0.1.20), and vello-d (0.1.8)."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-update-dew-and-dui-to-0-1-23",
+      "date": "2026-12-25",
+      "title": "Update dew and dui to 0.1.23",
+      "bullets": [
+        "Updated dew (~>0.1.23) and dui (~>0.1.23) to pick up layout centering, theme/paint refinements, waveform/grid/media widgets, and high-contrast meter tracks."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "devcentr-2026-12-25-zero-stretch-dx12-resize-settings-polish-font-browser-window-smooth-wheel-scroll",
+      "date": "2026-12-25",
+      "title": "Zero-stretch DX12 resize, Settings polish, Font Browser window & smooth wheel scroll",
+      "bullets": [
+        "Adopted vello-d 0.1.7, dew 0.1.19, and dui 0.1.18: native Windows DX12 IDXGISwapChain3 (DXGI_SCALING_NONE, synced background color, 256px-bucketed swapchain/target textures, GPU image cache override), O(1) subtree layout & text-wrap interval caching, lazy OS font loading with variable-font bold weight, and opaque pre-baked Home card backdrops with resize-rebuild short-circuiting for fast zero-stretch 2-axis resizes.",
+        "Polished the Settings window: enabled GPU Vello rendering and 2D grayscale anti-aliasing for 18px+ display titles, removed the redundant Done button, made code font and terminal shell changes instant-apply without manual Save buttons, moved search icons inside search/filter inputs, and updated placeholders to \"Find <Topic> settings…\".",
+        "Moved the Font Browser into a separate window (DevCentrVibratoFontBrowserWindow) with real OS typeface rendering, \"Install to Machine\", and active-project-gated \"Install to Project\" stack-tailored setup instructions.",
+        "Enabled 0.1s (100ms) linear smooth wheel-scroll transitions across interactive windows."
+      ],
+      "sourceId": "devcentr",
+      "sourceLabel": "DevCentr",
+      "docsUrl": "https://docs.devcentr.org/platforms/devcentr/changelog/",
+      "kind": "changelog"
+    },
+    {
+      "id": "general-knowledge-2026-12-25-hive-root-examples-use-code-root",
+      "date": "2026-12-25",
+      "title": "Hive root examples use CODE_ROOT",
+      "bullets": [
+        "Bootstrap Cursor skills now junctions from $env:CODE_ROOT.",
+        "Detail: Hive root examples use CODE_ROOT."
+      ],
+      "sourceId": "general-knowledge",
+      "sourceLabel": "General Knowledge",
+      "docsUrl": "https://docs.devcentr.org/general-knowledge/changelog/",
+      "kind": "changelog"
+    },
+    {
       "id": "general-knowledge-2026-12-24-readme-internationalization-standard",
       "date": "2026-12-24",
       "title": "README internationalization standard",
@@ -1827,9 +2045,9 @@
         "Spatial web windows — multi-window desktop web UX for UI-heavy and WASM apps: lite palettes, SharedWorker hubs, intent routing. HCI Nerdz essay When the browser flattens working memory; docs Spatial web windows; demo desk. Developer notes: Spatial windows and lite palettes. Browser fork: Desktop-Tooling/spatial-browser (prototype repository not publicly reachable).",
         "Graphics rendering engines — general-knowledge explanation for desktop UI stacks, large-document patterns, and post-Skia pipelines (Graphite, Impeller, Vello). Essay: After Skia: where rendering is headed. Wired into DevCentr toolchain advisor and docs nav. Explanation.",
         "Fonts / Appearance — DevCentr can pick and install five OS coding fonts for *this app* (Cascadia Mono default). Project Fontsource lock is later; a Suitcase-style manager is a different product -- recorded, not forgotten. Public spec: Appearance (code font). Member orientation: team-docs *Font lock*.",
-        "Toolchain Framework (TCF) — Practice kit (schemas, adapters, validators) wired into this hub. CI used to fail because pnpm/action-setup duplicated package.json packageManager. portal · component.",
+        "Toolchain Framework (TCF) — Practice kit (schemas, adapters, validators) wired into this hub. CI used to fail because pnpm/action-setup duplicated package.json packageManager. component.",
         "RepoLab — Dev-Centr product under the RepoLabs org (RepoLab-dev): one browser frontend for GitHub, other git hosts, and other VCS backends. Product site repolab.dev; docs docs.repolab.dev. portal · devcentr.org catalog.",
-        "UniConfig Config Panel -- Schema-driven desktop panel for other people's config files (INI, YAML, TOML, SDLang, tfvars). Engine uniconfig-core; app uniconfig. Wired into this hub. portal · component.",
+        "UniConfig Config Panel -- Schema-driven desktop panel for other people's config files (INI, YAML, TOML, SDLang, tfvars). Engine uniconfig-core; app uniconfig. Wired into this hub. component.",
         "devcentr.org on this hub -- Marketing site Antora component (devcentr-org): architecture, news/changelog pipelines, Toolchain Advisor, agent skills. Registered in the playbooks. devcentr.org · live devcentr.org.",
         "Fast org bootstrap -- GitHub org identity (About, public .github profile, site, docs hub) as a Cursor skill, named SDLang profiles (SolidStart static + solid-ui defaults), and a Business Bootstrap tutorial. Capability-area literature (email, vault, chat, infra) is unchanged. Fast org bootstrap · skill bootstrap-org in dev-centr/agent-rules.",
         "Abstract playbooks / PlayTime -- Write intents, not a bash-to-PowerShell blender. Scriptbook + Equivalence Engine wired into this hub. Encyclopedia Abstract playbooks. Essay: Intents, not shell translation. OpenShellOrg cousins on docs.opensh.org. PlayTime stays in scriptbook while it is built.",
@@ -1852,21 +2070,21 @@
         "Studio MCP install strategies — Documented Composio’s Cursor install ladder (marketplace plugin, deeplink, mcp.json, skills, thin/fat MCP) as a reusable option for AI-studio tooling; master list AI studio tooling catalog. Wired into DevCentr AI Config / AI Workflow Arrangement specs. Explanation.",
         "Composio MCP — Connector plane for Cursor/CLI agents (Gmail, GitHub, Vercel, …). How-to + stack explanation in general-knowledge; hub stub under Tools. Setup · Stack placement · portal.",
         "Software Product Essentials — auxiliary templates — general-knowledge gained desktop/web/mobile auxiliary feature matrices (Help, About, updates, diagnostics, connectivity, privacy) plus macOS/Linux update apply guidance (quit/replace, package timers, AppImage). Auxiliary features · Delivery classes · Unix/macOS auto-updates.",
-        "Rules Manager — Compose/watch daemon + tray for agent-rules (dev-centr/rules-manager); Antora component on the hub. Rules Manager docs · portal · https://docs.devcentr.org/tools/rules-manager/",
+        "Rules Manager — Compose/watch daemon + tray for agent-rules (dev-centr/rules-manager); Antora component on the hub. Rules Manager docs · https://docs.devcentr.org/tools/rules-manager/",
         "Admonition TIP Antora green — DevCentr no longer remaps tip to brand teal; TIP pill + card stay on --tip-color / --valentus-admonition-tip (Antora #41af46). Tip inline code keeps charcoal/coral with a rounded gray border.",
         "Admonition TIP one green — TIP pill and card tint both follow --valentus-admonition-tip (no second emerald on the body). Brand overlay clears stale cell washes; Valentus / antora-dark-mode ship the token wiring.",
         "Admonition TIP card — TIP/NOTE label now sits *inside* the bordered card (table chrome). Prior overlay/fix only cleared the green wash and left the border on the body.",
         "Theme toggle timing — Light↔dark animation was uneven: View Transitions (0.28s) raced Valentus --valentus-transition paint rules (0.2s). Fixed upstream in antora-dark-mode (html.valentus-theme-vt + :active-view-transition); docs brand overlay uses the CSS-only suppress until rolling v2 updates.",
         "Admonition dark TIP wash — Earlier fix cleared type-tint wash on the TIP label cell (antora-dark-mode 1.4.1 / valentus-theme 2.0.6); superseded by the card-wrap fix above.",
-        "RepoDrive — Standalone forge virtual drive (dev-centr/repo-drive): GUI + tray, sparse mount, Ibex installers; wired into Antora hub. RepoDrive docs · portal · https://docs.devcentr.org/tools/repo-drive/",
+        "RepoDrive — Standalone forge virtual drive (dev-centr/repo-drive): GUI + tray, sparse mount, Ibex installers; wired into Antora hub. RepoDrive docs · https://docs.devcentr.org/tools/repo-drive/",
         "Switchyard — New Windows file-association switchyard (dev-centr/switchyard): snapshot open/icon tracks, planned icon lock; Antora component on the hub. Switchyard docs.",
-        "agent-rules, ver, issues-browser — Registered three Antora components on the hub (PR #1): Agent Rules, Ver, and Issues Browser (renamed from issue-tracker; redirect stub retained). Playbooks point at the three repos.",
+        "agent-rules, ver, issues-browser — Registered three Antora components on the hub (PR #1): Agent Rules, Ver, and Issues Browser (renamed from issue-tracker; redirect alias retained). Playbooks point at the three repos.",
         "valentus-theme head-meta sync — Restored font-size FOUC + site-font-size.css in the supplemental head-meta.hbs overlay (was missing after brand fork). Condensed A/A/A control hides on desktop again and scales doc text on mobile. Playbooks already use rolling v2.",
         "valentus-theme product topic — This repo (and other Valentus playbooks) tagged with GitHub topic valentus-theme for dependency rediscovery; convention documented upstream.",
         "DOS naming — Public category stays Development Orchestration Suite; DevOps framed as one facet of the suite; *Dev OS* as quiet mental model only. Sites + DevCentr vision/capabilities docs updated.",
-        "Ibex — Rebrand of Easy Installer (ibex CLI): Install Builder EXtension. winget DevCentr.Ibex, Homebrew tap, Scoop. Ibex docs · portal.",
+        "Ibex — Rebrand of Easy Installer (ibex CLI): Install Builder EXtension. winget DevCentr.Ibex, Homebrew tap, Scoop. Ibex docs.",
         "Easy Installer CI emit — emit-ci / ci-runner.sdl writes GitHub Actions, GitLab, Azure, Jenkins, CircleCI, and Bitbucket workflows plus CI-INSTALLER.adoc without a local package build. DevCentr: --mode=emit-ci and New Installer CI pipeline menu. How-to: emit CI.",
-        "Easy Installer — Host for in-place PATH, installer.kdl projects, plugin backends (zip/NSIS/Inno/MSI/MSIX/AppImage), and file-manager menus (now Ibex). Ibex docs · portal.",
+        "Easy Installer — Host for in-place PATH, installer.kdl projects, plugin backends (zip/NSIS/Inno/MSI/MSIX/AppImage), and file-manager menus (now Ibex). Ibex docs.",
         "msi-generator v0.2 — Real OLE2 CFB, uncompressed CAB, and core MSI tables; multi-file MSIX with placeholder assets. MSI Generator docs."
       ],
       "sourceId": "docs-portal",
@@ -2009,7 +2227,7 @@
         "2026-09-03 — Internet Reliability diagram alt — Quote commas in the three-altitudes.svg image alt on the Reliability index so AsciiDoc no longer emits height=\"internet\" (asset was already at _images/). Hub redeploy picks up general-knowledge. Internet Reliability.",
         "2026-09-03 — MarkView Markdown viewer — Recommended MarkView (markview.io) as free local Markdown *viewer only* (no edit) for end-user machines; DevCentr keeps Antora / in-app rendering. Screenshot of Biome Extension README. Markdown editors · news.",
         "2026-09-02 — Provider search and mirror backups — Encyclopedia vision: provider-native fuzzy/vector search + API-compatible consumer mirrors; near-term wedge .issues + Issues Browser; gh --attach filing skills. HCI *Host-held history*. Idea catalog /ideas/provider-mirror-backups. Encyclopedia · Issues Browser · catalog · HCI.",
-        "2026-09-02 — SoloMD + OPR / UniProvider — Recommended SoloMD for Markdown-on-disk; Open Provider Registry draft + UniProvider PoC; tentative online directory skeleton opr-directory (providers.devcentr.org unset). Prior art: OpenAI-compat wire ≠ registration; OpenRouter/LiteLLM/Olla/UPP do not retire a neutral runner self-registration format. Markdown editors · OPR · portal · directory · catalog.",
+        "2026-09-02 — SoloMD + OPR / UniProvider — Recommended SoloMD for Markdown-on-disk; Open Provider Registry draft + UniProvider PoC; tentative online directory skeleton opr-directory (providers.devcentr.org unset). Prior art: OpenAI-compat wire ≠ registration; OpenRouter/LiteLLM/Olla/UPP do not retire a neutral runner self-registration format. Markdown editors · OPR · UniProvider · directory · catalog.",
         "2026-09-01 — DevCentr Activity Log retired — Removed duplicate DevCentr component activity log from nav; stub redirects here (org-wide) and DevCentr Changelog. Timelines documents the split.",
         "2026-09-01 — Activity log search keywords — Home activity log: :keywords: for changelog-style Lunr queries; intro clarifies org-wide changelog vs per-component changelogs.",
         "2026-09-01 — Diátaxis nav typology (inheritance + detection fix) — URL path wins over title prefix (Reference reliability under /explanation/ no longer gets reference icon). Unlinked section headers inherit parent Diátaxis typology; sidebar labels nowrap with horizontal scroll; icons top-align to first line. Hub supplemental + @antora-supplemental/nav-typology v0.1.3.",

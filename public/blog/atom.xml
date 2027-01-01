@@ -4,8 +4,16 @@
   <link href="https://devcentr.org/blog" rel="alternate"/>
   <link href="https://devcentr.org/blog/atom.xml" rel="self"/>
   <id>https://devcentr.org/blog</id>
-  <updated>2026-12-11T12:00:00Z</updated>
+  <updated>2026-12-31T12:00:00Z</updated>
   <subtitle>Craft, investigations, and orientations from Dev-Centr.</subtitle>
+  <entry>
+    <title>A hung window should still move</title>
+    <link href="https://devcentr.org/blog/2026-12-31-a-hung-window-should-still-move" rel="alternate"/>
+    <id>https://devcentr.org/blog/2026-12-31-a-hung-window-should-still-move</id>
+    <updated>2026-12-31T12:00:00Z</updated>
+    <summary>When an app freezes on Windows, its window often will not drag until the desktop waits five seconds. The compositor already has the last picture. The missing split is frame interaction, and a single process can have it.</summary>
+    <category term="blog"/>
+  </entry>
   <entry>
     <title>Rules that stop at the checkout</title>
     <link href="https://devcentr.org/blog/2026-12-11-rules-that-stop-at-the-checkout" rel="alternate"/>
