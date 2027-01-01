@@ -138,7 +138,7 @@
     --diagram-ok-soft: hsl(168 35% 90%);
     --diagram-font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
-    /* Canonical diagram roles consumed by @dev-centr/themed-svg host output. */
+    /* Canonical diagram roles consumed by @devcentr/themed-svg host output. */
     --themed-svg-diagram-color-canvas: hsl(var(--background));
     --themed-svg-diagram-color-surface-primary: hsl(var(--card));
     --themed-svg-diagram-color-surface-secondary: hsl(var(--accent));

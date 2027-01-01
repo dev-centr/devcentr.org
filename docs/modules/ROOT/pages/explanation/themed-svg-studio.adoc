@@ -48,7 +48,7 @@ Fixed mode ignores the toggle and always shows light values.
 
 == Relationship to site diagrams
 
-News and architecture diagrams on devcentr.org use `@dev-centr/themed-svg` for progressive host/adaptive delivery (see xref:changelog-details/2026-09-08 - themed-playtime-news-diagrams.adoc[2026-09-08 themed PlayTime diagrams]).
+News and architecture diagrams on devcentr.org use `@devcentr/themed-svg` for progressive host/adaptive delivery (see xref:changelog-details/2026-09-08 - themed-playtime-news-diagrams.adoc[2026-09-08 themed PlayTime diagrams]).
 Themed SVG Studio is the **authoring** surface for that class of artifact — binding existing SVG presentation properties to semantic tokens before export.
 
 == Build and deploy
