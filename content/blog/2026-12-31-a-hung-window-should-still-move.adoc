@@ -95,9 +95,16 @@ If the process crashes, its windows die with it.
 A compositor cannot keep a dead process's HWND alive by being clever about hit tests.
 That is when two processes earn their cost: shared memory or a GPU shared handle, a thin host, and a renderer that is allowed to fail.
 
-Threads inside one process sit in the middle.
+Threads inside one process sit on one rung of that ladder.
 If the window thread stays short, a worker can hang and the window can still move, as long as the window thread itself keeps pumping.
 If the process crashes, those threads go with it.
+
+The old name for a cheaper worker was *lightweight process*.
+Solaris used LWP for the kernel-schedulable piece under user threads, then made every thread its own LWP.
+Linux kept the letters in `ps` and used them for thread ids.
+The word drifted until it meant "thread."
+The unused meaning is still the interesting one: a kernel-scheduled sibling that shares the frame buffer and keeps its own crash domain.
+That is closer to Plan 9 `rfork` with selected sharing, or to Singularity's software-isolated processes, than to `pthread_create`.
 
 So the architecture is a ladder, not a slogan.
 

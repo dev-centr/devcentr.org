@@ -7,3 +7,4 @@
 
 * Published the blog essay `content/blog/2026-12-31-a-hung-window-should-still-move.adoc` (*A hung window should still move*): Windows already composites the last frame, then still waits about five seconds before a hung window can move.
 * The essay points at the General Knowledge design note *When a hung window still cannot move*.
+* A later paragraph notes that *lightweight process* now usually means thread, while crash isolation still wants a separate fault domain that can share the last frame.

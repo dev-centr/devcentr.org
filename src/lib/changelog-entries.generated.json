@@ -49,7 +49,8 @@
       "title": "Hung window interaction design note",
       "bullets": [
         "Added When a hung window still cannot move: why a frozen Windows app can leave its window stuck, what DWM ghosting already does, and the compositor split that keeps frame interaction independent of the app thread.",
-        "Detail: Hung window interaction design note."
+        "Detail: Hung window interaction design note.",
+        "The same note now records how *lightweight process* came to mean thread, and why crash isolation still needs a separate fault domain."
       ],
       "sourceId": "general-knowledge",
       "sourceLabel": "General Knowledge",

@@ -8,6 +8,7 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 === Hung window essay
 
 * Published the blog essay link:https://devcentr.org/blog/2026-12-31-a-hung-window-should-still-move[A hung window should still move].
+* The essay notes that *lightweight process* now usually means thread.
 * Detail: xref:changelog-details/2026-12-31 - hung-window-should-still-move.adoc[Hung window essay].
 
 == 2026-12-24
