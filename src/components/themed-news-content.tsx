@@ -1,4 +1,4 @@
-import { hostSvgSource, upgradeThemedSvgImages } from "@dev-centr/themed-svg/register";
+import { hostSvgSource, upgradeThemedSvgImages } from "@devcentr/themed-svg/register";
 import { onMount } from "solid-js";
 
 export function ThemedNewsContent(props: { html: string }) {
