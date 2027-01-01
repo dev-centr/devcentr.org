@@ -3,6 +3,10 @@
 
 == 2027-01-01
 
+=== PkgPublish cube-and-arrow mark
+
+* Suite cards use the teal isometric cube with a rising publish arrow.
+
 === Rundock icon from DevHome
 
 * Suite cards and the Rundock product page use the indigo-and-cyan Rundock tile from DevHome.

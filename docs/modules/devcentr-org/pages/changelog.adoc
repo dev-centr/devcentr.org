@@ -5,6 +5,11 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2027-01-01
 
+=== PkgPublish cube-and-arrow mark
+
+* Suite cards and the PkgPublish product logo now use the teal isometric cube with a rising publish arrow, instead of the earlier cube with a small lid arrow.
+* Detail: xref:changelog-details/2027-01-01 - pkgpublish-cube-arrow.adoc[PkgPublish cube-and-arrow mark].
+
 === Rundock icon from DevHome
 
 * Suite cards, the homepage DevHome preview, and the Rundock product page now use the same indigo-and-cyan Rundock tile DevHome paints on Home, instead of the earlier cyan-blue gradient.

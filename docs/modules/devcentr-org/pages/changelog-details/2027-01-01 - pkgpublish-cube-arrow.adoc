@@ -1,0 +1,9 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== PkgPublish cube-and-arrow mark
+
+* `/apps/logos/pkgpublish.svg` now shows the teal isometric cube with a rising publish arrow on the dark rounded tile.
+* The homepage suite list and PkgPublish product cards read that file.
