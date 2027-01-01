@@ -3,6 +3,10 @@
 
 == 2027-01-01
 
+=== Rundock icon from DevHome
+
+* Suite cards and the Rundock product page use the indigo-and-cyan Rundock tile from DevHome.
+
 === DevHome preview height
 
 * The homepage DevHome preview keeps one window height across tab changes, and its in-window tabs keep the demo’s modest corners.

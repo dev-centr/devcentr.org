@@ -490,7 +490,7 @@
         }
       ],
       "platforms": "Windows x64 (preview installer)",
-      "logo": "",
+      "logo": "/apps/logos/rundock.svg",
       "screenshot": null,
       "install": {
         "label": "Download Rundock",

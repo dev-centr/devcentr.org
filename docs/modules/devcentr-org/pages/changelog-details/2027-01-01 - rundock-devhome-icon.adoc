@@ -1,0 +1,10 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Rundock icon from DevHome
+
+* `/apps/logos/rundock.svg` now matches the Rundock tile DevHome paints on Home: indigo rounded square, cyan top pill, hard color break, white play triangle, and white dock tray.
+* The homepage orbit, suite list, DevHome preview, and Rundock product page all read that file.
+* Meditation already used the charcoal Meditation mark on those same surfaces.

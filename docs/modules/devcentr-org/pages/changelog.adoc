@@ -5,6 +5,11 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2027-01-01
 
+=== Rundock icon from DevHome
+
+* Suite cards, the homepage DevHome preview, and the Rundock product page now use the same indigo-and-cyan Rundock tile DevHome paints on Home, instead of the earlier cyan-blue gradient.
+* Detail: xref:changelog-details/2027-01-01 - rundock-devhome-icon.adoc[Rundock icon from DevHome].
+
 === DevHome preview height
 
 * The homepage DevHome preview keeps one window height while switching Home, Tools, Environments, Storage, and Vibrato.
