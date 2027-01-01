@@ -5,6 +5,11 @@ Timeline of notable documentation and site changes in the devcentr.org repositor
 
 == 2027-01-01
 
+=== Mobile download button
+
+* The hamburger menu’s **Download DevHome** control is a compact centered pill: black fill, teal border, and the DevHome mark on the left.
+* Detail: xref:changelog-details/2027-01-01 - mobile-download-button.adoc[Mobile download button].
+
 === Blog eyebrow wording
 
 * The `/blog` index eyebrow now reads *Musings and Thoughts*.

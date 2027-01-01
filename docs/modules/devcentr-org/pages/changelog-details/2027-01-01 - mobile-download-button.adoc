@@ -1,0 +1,9 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Mobile download button
+
+* The mobile navigation drawer’s **Download DevHome** link is sized to its label and centered.
+* The control uses a black fill, a teal border, and the DevHome mark on the left.

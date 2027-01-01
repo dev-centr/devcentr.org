@@ -3,6 +3,10 @@
 
 == 2027-01-01
 
+=== Mobile download button
+
+* The hamburger menu’s Download DevHome control is a compact centered black pill with a teal border and the DevHome mark.
+
 === Blog eyebrow wording
 
 * The `/blog` index eyebrow now reads *Musings and Thoughts*.

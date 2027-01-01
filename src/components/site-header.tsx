@@ -161,13 +161,16 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
           class="absolute inset-x-0 top-14 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-[var(--border-strong)] bg-[var(--surface-primary)] px-4 pb-8 pt-5 lg:hidden"
         >
-          <a
-            href="/devhome"
-            onClick={() => setMenuOpen(false)}
-            class="mb-6 flex h-11 w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] no-underline"
-          >
-            Download DevHome
-          </a>
+          <div class="mb-6 flex justify-center">
+            <a
+              href="/devhome"
+              onClick={() => setMenuOpen(false)}
+              class="inline-flex h-9 items-center gap-2 rounded-[var(--radius-button)] border border-[var(--accent)] bg-black px-3 text-sm font-semibold text-white no-underline transition-opacity hover:opacity-90"
+            >
+              <img src="/apps/logos/devhome.svg" alt="" class="size-5 shrink-0 rounded-[4px]" />
+              Download DevHome
+            </a>
+          </div>
           <div class="grid gap-6 sm:grid-cols-3">
             <For each={drawerGroups}>
               {(group) => (
