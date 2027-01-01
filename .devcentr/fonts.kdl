@@ -3,4 +3,7 @@ fonts {
   role ui_sans face "plus-jakarta-sans" tier oss install web
   role display face "space-grotesk" tier oss install web
   role ui_mono face "source-code-pro" tier oss install web
+  role demo_arm_sans face "inter" tier oss install web
+  role demo_material_sans face "roboto" tier oss install web
+  role demo_arm_mono face "jetbrains-mono" tier oss install web
 }

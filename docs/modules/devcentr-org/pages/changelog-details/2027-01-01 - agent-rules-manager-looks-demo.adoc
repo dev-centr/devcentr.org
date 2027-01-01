@@ -1,0 +1,10 @@
+= 2027-01-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Agent Rules Manager looks demo
+
+* Added `/demos/agent-rules-manager-material` so a visitor can compare the current Agent Rules Manager window with a Material redesign of the same Overview, Harnesses, and Rules screens.
+* The current preview keeps leather colors, Inter, a compact title bar, and a text sidebar. The Material preview uses tonal surfaces, Roboto, a navigation rail, and filled buttons.
+* The installed Agent Rules Manager app is unchanged. The demo is a picture and interactive facsimile only.

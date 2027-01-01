@@ -22,6 +22,14 @@ export default function DemosIndex() {
               </p>
             </a>
           </li>
+          <li>
+            <a href="/demos/agent-rules-manager-material" class="block py-6 no-underline">
+              <span class="font-display text-xl font-semibold">Agent Rules Manager looks</span>
+              <p class="mt-2 max-w-xl text-sm text-muted-foreground">
+                Compare the current Agent Rules Manager window with a Material redesign of the same Overview screen.
+              </p>
+            </a>
+          </li>
         </ul>
       </main>
       <SiteFooter />
